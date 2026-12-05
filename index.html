@@ -256,11 +256,18 @@
             .hero .clinical-network > svg { max-height: clamp(460px, calc(100svh - var(--nav-height) - 10rem), 760px); }
         }
         .clinical-network .wire { fill: none; stroke-width: 1.25; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-        .hero .clinical-network .edge[data-links~="familia"] { stroke: #b38361; }
-        .hero .clinical-network .edge[data-links~="individual"] { stroke: #4b8b76; }
-        .hero .clinical-network .edge[data-links~="grupal"] { stroke: #7886ad; }
+        .hero .clinical-network .edge[data-links~="familia"] { --flow-route-color: #b38361; stroke: var(--flow-route-color); }
+        .hero .clinical-network .edge[data-links~="individual"] { --flow-route-color: #4b8b76; stroke: var(--flow-route-color); }
+        .hero .clinical-network .edge[data-links~="grupal"] { --flow-route-color: #7886ad; stroke: var(--flow-route-color); }
+        .clinical-network .flow-dot { fill: var(--flow-route-color, #396b56); stroke: none; pointer-events: none; }
+        .clinical-network .edge.muted .flow-dot { display: none; }
+        @media (prefers-reduced-motion: reduce) { .clinical-network .flow-dot { display: none; } }
         .clinical-network .node { cursor: pointer; }
-        .clinical-network .node:focus-visible .outline, .clinical-network .node[aria-pressed="true"] .outline { stroke: #173c3b; stroke-width: 4; }
+        .clinical-network svg .node:focus:not(:focus-visible) { outline: none; }
+        .clinical-network .node[aria-pressed="true"] .outline { stroke: var(--sage-900); stroke-width: 4; }
+        .clinical-network .node:is(:hover, :focus-visible) .outline {
+            stroke: var(--sage-700); stroke-width: 3; filter: drop-shadow(0 0 3px rgb(70 93 96 / 18%));
+        }
         .clinical-network .muted { opacity: .26; }
         .hero .clinical-network { position: relative; }
         figcaption { margin-top: .65rem; color: var(--ink-700); font-size: .85rem; line-height: 1.4; }
@@ -303,16 +310,27 @@
             background: radial-gradient(ellipse at 50% 0%, #e4efe8, transparent 64%), #f0f5f2; border-radius: 16px;
         }
         .cycle-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-        .cycle-lines .wire { stroke: var(--team-route-color, #89a99a); }
-        .cycle-lines .edge:is([data-links~="agendaLaura"], [data-links~="laura"]) { --team-route-color: #98613f; }
-        .cycle-lines .edge:is([data-links~="agendaAndres"], [data-links~="andres"]) { --team-route-color: #53668e; }
+        .cycle-lines .wire { stroke: var(--flow-route-color, #89a99a); }
+        .cycle-lines .edge:is([data-links~="agendaLaura"], [data-links~="laura"]) { --flow-route-color: #98613f; }
+        .cycle-lines .edge:is([data-links~="agendaAndres"], [data-links~="andres"]) { --flow-route-color: #53668e; }
         .cycle-map .node {
             display: flex; justify-self: center; align-items: center; gap: .55rem; width: max-content; max-width: 100%;
             padding: .45rem .85rem .45rem .45rem; color: #21473e; background: #fff; border: 1px solid #b6cbc1;
             border-radius: 15px; text-align: left; font: inherit; box-shadow: 0 2px 4px rgb(25 62 49 / 5%);
         }
-        .cycle-map .node:hover, .cycle-map .node[aria-pressed="true"] { border-color: #527c68; box-shadow: 0 0 0 2px #a9c5b5; }
+        .cycle-map .node[aria-pressed="true"] { border-color: #527c68; box-shadow: 0 0 0 2px #a9c5b5; }
         .cycle-map .node.muted { opacity: .62; }
+        .clinical-network .node:is(:hover, :focus-visible) { opacity: 1; }
+        .cycle-map .node:is(:hover, :focus-visible) {
+            border-color: var(--sage-700); outline: 1px solid var(--sage-700); outline-offset: 2px;
+            box-shadow: 0 0 0 4px rgb(70 93 96 / 12%);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .clinical-network .node-visual { transform-box: fill-box; transform-origin: center; }
+            .clinical-network .node-visual, .cycle-map .node { transition: scale 160ms ease-out; }
+            .clinical-network .node:is(:hover, :focus-visible) > .node-visual,
+            .cycle-map .node:is(:hover, :focus-visible) { scale: 1.04; }
+        }
         .cycle-map strong, .cycle-map small { display: block; line-height: 1.3; }
         .cycle-map small { font-size: .85rem; color: #495f55; }
         .cycle-faces { display: inline-flex; align-items: center; flex: none; }
@@ -494,7 +512,7 @@
             color:var(--plan-ink);
             box-shadow:0 16px 36px -32px rgb(39 48 49 / 28%);
         }
-        .pricing-card.is-team { --plan-surface:var(--surface-sage); }
+        .pricing-card.is-team { --plan-surface:var(--sage-900); --plan-ink:#EAF1EF; --plan-muted:#C4D4D2; --plan-accent:#B4C7C6; border-color:var(--sage-900); }
         .pricing-card h3 { margin:0 0 6px; color:var(--plan-ink); font-size:1.75rem; font-weight:600; letter-spacing:-.025em; line-height:1.2; }
         .pricing-audience { margin:0; color:var(--plan-muted); font-size:1rem; line-height:1.5; }
         .pricing-amount { margin:14px 0 4px; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:var(--plan-ink); line-height:1.2; }
@@ -506,7 +524,10 @@
         .pricing-terms { margin:0 0 22px; color:var(--plan-muted); font-size:.9rem; line-height:1.55; }
         .pricing-card .pricing-plan-action { min-height:48px; max-width:100%; margin-top:auto; padding:12px 20px; align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:12px; font-size:1rem; font-weight:500; line-height:1.4; text-align:center; white-space:normal; }
         .pricing-plan-action svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .pricing-card.is-team .pricing-plan-action { background:var(--surface); color:var(--sage-900); }
+        .pricing-card.is-team .pricing-plan-action:hover { background:#D6E9D8; }
         .pricing-card .pricing-plan-action:focus-visible { outline:2px solid var(--plan-accent); outline-offset:4px; }
+        .pricing-card.is-team .pricing-plan-action:focus-visible { outline-color:#fff; }
         .pricing-legal { margin:22px 0 0; color:var(--ink-700); font-size:.9rem; line-height:1.6; }
         .pricing-legal p { margin:0 0 .25rem; }
         .pricing-legal-links { display:flex; flex-wrap:wrap; gap:4px 20px; }
@@ -1351,14 +1372,14 @@
         <a class="action nav-register" href="https://app.verdme.com/signup" data-login-link>Crear cuenta</a>
     </div>
 </nav>
-<div class="login-navigation-status" role="status" aria-live="polite" hidden>Abriendo Verdme…</div>
+<div class="login-navigation-status" role="status" aria-live="polite" hidden>Abriendo <span class="verdme-wordmark">Verd<span>me</span></span>…</div>
 <main id="contenido">
     <header class="hero" id="inicio">
         <div class="shell hero-grid">
             <div class="hero-copy">
                 <p class="kicker">Para psicólogos independientes, equipos y clínicas</p>
                 <h1>Pensado para todas las necesidades de tu práctica profesional</h1>
-                <p class="lead">Más que un software, Verdme te ofrece una gestión integral que tiene en cuenta las particularidades de la atención psicológica.</p>
+                <p class="lead">Más que un software, <span class="verdme-wordmark">Verd<span>me</span></span> te ofrece una gestión integral que tiene en cuenta las particularidades de la atención psicológica.</p>
                 <div class="actions">
                     <a class="action" href="https://app.verdme.com/signup" data-login-link>Soy profesional independiente</a
                     ><a class="action secondary" href="#centros">Tengo una clínica o un equipo</a>
@@ -1379,26 +1400,76 @@
         <defs><clipPath id="red-retrato"><circle r="33"/></clipPath></defs>
         <rect x="7" y="181" width="646" height="132" rx="18" fill="#edf2ef" aria-hidden="true"/>
         <g class="edge" data-links="ana lorena"><path class="wire" d="M158 420 H285" stroke="#a7aaa7"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#465d60">Madre e hija</text></g>
-        <g class="edge" data-links="psicologo familia"><path class="wire" d="M330 102 C330 155 113 135 113 205"/></g>
-        <g class="edge" data-links="psicologo individual"><path class="wire" d="M330 102 V205"/></g>
-        <g class="edge" data-links="psicologo grupal"><path class="wire" d="M330 102 C330 155 547 135 547 205"/></g>
-        <g class="edge" data-links="ana familia"><path class="wire" d="M113 298 V382"/></g>
-        <g class="edge" data-links="lorena familia"><path class="wire" d="M113 298 C113 345 290 325 290 382"/></g>
-        <g class="edge" data-links="lorena individual"><path class="wire" d="M330 298 V382"/></g>
-        <g class="edge" data-links="lorena grupal"><path class="wire" d="M547 298 C547 345 370 325 370 382"/></g>
-        <g class="edge" data-links="grupal carlos"><path class="wire" d="M570 298 C650 330 650 460 455 520"/></g>
-        <g class="edge" data-links="grupal sofia"><path class="wire" d="M580 298 C650 360 630 460 547 520"/></g>
-        <g class="edge" data-links="grupal david"><path class="wire" d="M590 298 C655 360 655 460 625 520"/></g>
-        <g class="node" data-id="psicologo" tabindex="0" role="button" aria-label="Psicólogo tratante" transform="translate(330 42)"><circle r="32.3" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.85)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#173c3b"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d9ad91"/><ellipse cy="-7" rx="13" ry="18" fill="#d9ad91"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#403934"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="52.3" text-anchor="middle" font-size="16" font-weight="650">Daniel · Psicólogo tratante</text><text y="67.3" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
-        <g class="node" data-id="ana" tabindex="0" role="button" aria-label="Ana" transform="translate(120 420)"><circle r="38" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#3e302d"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#edbf9f"/><ellipse cy="-7" rx="13" ry="18" fill="#edbf9f"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#3e302d"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="58" text-anchor="middle" font-size="16" font-weight="650">Ana</text><text y="73" text-anchor="middle" font-size="11" fill="#5d6c6d">Hija · 1 proceso</text></g>
-        <g class="node" data-id="lorena" tabindex="0" role="button" aria-label="Lorena" transform="translate(330 420)"><circle r="43.699999999999996" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1.15)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#604a40"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#efc2a6"/><ellipse cy="-7" rx="13" ry="18" fill="#efc2a6"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#604a40"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="63.699999999999996" text-anchor="middle" font-size="16" font-weight="650">Lorena</text><text y="78.69999999999999" text-anchor="middle" font-size="11" fill="#5d6c6d">3 procesos activos</text></g>
-        <g class="node" data-id="carlos" tabindex="0" role="button" aria-label="Carlos" transform="translate(455 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#8096ad"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d6a182"/><ellipse cy="-7" rx="13" ry="18" fill="#d6a182"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#393331"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Carlos</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
-        <g class="node" data-id="sofia" tabindex="0" role="button" aria-label="Sofía" transform="translate(547 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#382b25"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#c78f70"/><ellipse cy="-7" rx="13" ry="18" fill="#c78f70"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#382b25"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Sofía</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
-        <g class="node" data-id="david" tabindex="0" role="button" aria-label="David" transform="translate(625 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#e8b99a"/><ellipse cy="-7" rx="13" ry="18" fill="#e8b99a"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#594537"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">David</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
+        <g class="edge" data-links="psicologo familia">
+            <path id="clinical-flow-psicologo-familia" class="wire" d="M330 102 C330 155 113 135 113 205"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="0s" repeatCount="indefinite"><mpath href="#clinical-flow-psicologo-familia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="psicologo individual">
+            <path id="clinical-flow-psicologo-individual" class="wire" d="M330 102 V205"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#clinical-flow-psicologo-individual"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="psicologo grupal">
+            <path id="clinical-flow-psicologo-grupal" class="wire" d="M330 102 C330 155 547 135 547 205"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#clinical-flow-psicologo-grupal"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="ana familia">
+            <path id="clinical-flow-ana-familia" class="wire" d="M113 298 V382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="-4.2s" repeatCount="indefinite"><mpath href="#clinical-flow-ana-familia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="lorena familia">
+            <path id="clinical-flow-lorena-familia" class="wire" d="M113 298 C113 345 290 325 290 382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6.4s" begin="0s" repeatCount="indefinite"><mpath href="#clinical-flow-lorena-familia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="lorena individual">
+            <path id="clinical-flow-lorena-individual" class="wire" d="M330 298 V382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#clinical-flow-lorena-individual"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="lorena grupal">
+            <path id="clinical-flow-lorena-grupal" class="wire" d="M547 298 C547 345 370 325 370 382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#clinical-flow-lorena-grupal"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="grupal carlos">
+            <path id="clinical-flow-grupal-carlos" class="wire" d="M570 298 C650 330 650 460 455 520"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6.4s" begin="-4.2s" repeatCount="indefinite"><mpath href="#clinical-flow-grupal-carlos"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="grupal sofia">
+            <path id="clinical-flow-grupal-sofia" class="wire" d="M580 298 C650 360 630 460 547 520"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6s" begin="0s" repeatCount="indefinite"><mpath href="#clinical-flow-grupal-sofia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="grupal david">
+            <path id="clinical-flow-grupal-david" class="wire" d="M590 298 C655 360 655 460 625 520"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#clinical-flow-grupal-david"/></animateMotion>
+            </circle>
+        </g>
+        <g class="node" data-id="psicologo" tabindex="0" role="button" aria-label="Psicólogo tratante" transform="translate(330 42)"><g class="node-visual"><circle r="32.3" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.85)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#173c3b"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d9ad91"/><ellipse cy="-7" rx="13" ry="18" fill="#d9ad91"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#403934"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="52.3" text-anchor="middle" font-size="16" font-weight="650">Daniel · Psicólogo tratante</text><text y="67.3" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g class="node" data-id="ana" tabindex="0" role="button" aria-label="Ana" transform="translate(120 420)"><g class="node-visual"><circle r="38" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#3e302d"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#edbf9f"/><ellipse cy="-7" rx="13" ry="18" fill="#edbf9f"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#3e302d"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="58" text-anchor="middle" font-size="16" font-weight="650">Ana</text><text y="73" text-anchor="middle" font-size="11" fill="#5d6c6d">Hija · 1 proceso</text></g></g>
+        <g class="node" data-id="lorena" tabindex="0" role="button" aria-label="Lorena" transform="translate(330 420)"><g class="node-visual"><circle r="43.699999999999996" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1.15)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#604a40"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#efc2a6"/><ellipse cy="-7" rx="13" ry="18" fill="#efc2a6"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#604a40"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="63.699999999999996" text-anchor="middle" font-size="16" font-weight="650">Lorena</text><text y="78.69999999999999" text-anchor="middle" font-size="11" fill="#5d6c6d">3 procesos activos</text></g></g>
+        <g class="node" data-id="carlos" tabindex="0" role="button" aria-label="Carlos" transform="translate(455 547)"><g class="node-visual"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#8096ad"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d6a182"/><ellipse cy="-7" rx="13" ry="18" fill="#d6a182"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#393331"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Carlos</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g class="node" data-id="sofia" tabindex="0" role="button" aria-label="Sofía" transform="translate(547 547)"><g class="node-visual"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#382b25"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#c78f70"/><ellipse cy="-7" rx="13" ry="18" fill="#c78f70"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#382b25"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Sofía</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g class="node" data-id="david" tabindex="0" role="button" aria-label="David" transform="translate(625 547)"><g class="node-visual"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#e8b99a"/><ellipse cy="-7" rx="13" ry="18" fill="#e8b99a"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#594537"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">David</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
         <g data-node-group="procesos-clinicos" role="group" aria-label="Procesos clínicos">
-        <g class="node" data-id="familia" tabindex="0" role="button" aria-label="Proceso familiar"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text><text x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text><text x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g>
-        <g class="node" data-id="individual" tabindex="0" role="button" aria-label="Proceso individual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text><text x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g>
-        <g class="node" data-id="grupal" tabindex="0" role="button" aria-label="Proceso grupal empresarial"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal empresarial</text><text x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text><text x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g>
+        <g class="node" data-id="familia" tabindex="0" role="button" aria-label="Proceso familiar"><g class="node-visual"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text><text x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text><text x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g></g>
+        <g class="node" data-id="individual" tabindex="0" role="button" aria-label="Proceso individual"><g class="node-visual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text><text x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g></g>
+        <g class="node" data-id="grupal" tabindex="0" role="button" aria-label="Proceso grupal empresarial"><g class="node-visual"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal empresarial</text><text x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text><text x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g></g>
         </g><text x="547" y="614" text-anchor="middle" font-size="12" fill="#465d60">Compañeros de empresa</text>
     </svg>
                 <div id="hero-guide" class="cycle-guide" role="dialog" aria-labelledby="hero-step-title" aria-describedby="hero-step-count hero-step-copy" hidden>
@@ -1490,14 +1561,54 @@
                 </figcaption>
                 <div class="cycle-map">
                   <svg class="cycle-lines" aria-hidden="true"><defs><symbol id="team-a0" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#71918c"/><clipPath id="team-clip0"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip0)"><circle cx="60" cy="60" r="47" fill="#71918c" opacity=".18"/><g fill="#543c32"><path d="M34 54 Q23 15 60 17 Q95 16 88 62 L98 96 H25Z"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#71918c"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#e4b294"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#e4b294"/><g fill="#543c32"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a1" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#c58d7d"/><clipPath id="team-clip1"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip1)"><circle cx="60" cy="60" r="47" fill="#c58d7d" opacity=".18"/><g fill="#63442e"><path d="M36 42 Q15 42 23 80 L34 89 L41 54 M84 42 Q105 42 97 80 L86 89 L79 54"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#c58d7d"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc2a5"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc2a5"/><g fill="#63442e"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M34 43 L25 37 L25 49Z M86 43 L95 37 L95 49Z" fill="#c58d7d"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#548c80"/><clipPath id="team-clip2"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip2)"><circle cx="60" cy="60" r="47" fill="#548c80" opacity=".18"/><g fill="#593d2d"><path d="M34 54 Q23 15 60 17 Q95 16 88 62 L98 96 H25Z"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#548c80"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc0a0"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc0a0"/><g fill="#593d2d"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a3" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#b58b62"/><clipPath id="team-clip3"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip3)"><circle cx="60" cy="60" r="47" fill="#b58b62" opacity=".18"/><g fill="#302b28"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#b58b62"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#c99069"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#c99069"/><g fill="#302b28"><path d="M35 44 Q27 16 60 16 Q94 16 86 45 L76 28 Q52 39 40 30Z"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a4" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#8276a5"/><clipPath id="team-clip4"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip4)"><circle cx="60" cy="60" r="47" fill="#8276a5" opacity=".18"/><g fill="#a86c39"><circle cx="36" cy="34" r="16"/><circle cx="53" cy="23" r="16"/><circle cx="73" cy="26" r="16"/><circle cx="86" cy="43" r="16"/><circle cx="31" cy="56" r="16"/><circle cx="87" cy="66" r="16"/><circle cx="32" cy="77" r="16"/><circle cx="84" cy="86" r="16"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#8276a5"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#f0c5aa"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#f0c5aa"/><g fill="#a86c39"><circle cx="38" cy="31" r="10"/><circle cx="49" cy="23" r="10"/><circle cx="61" cy="22" r="10"/><circle cx="74" cy="26" r="10"/><circle cx="84" cy="38" r="10"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a5" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#55768e"/><clipPath id="team-clip5"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip5)"><circle cx="60" cy="60" r="47" fill="#55768e" opacity=".18"/><g fill="#302c28"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#55768e"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#a87555"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#a87555"/><g fill="#302c28"><circle cx="38" cy="31" r="10"/><circle cx="49" cy="23" r="10"/><circle cx="61" cy="22" r="10"/><circle cx="74" cy="26" r="10"/><circle cx="84" cy="38" r="10"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M38 61 Q60 90 82 61 L77 73 Q60 87 43 73Z" fill="#302c28"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a6" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#254a49"/><clipPath id="team-clip6"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip6)"><circle cx="60" cy="60" r="47" fill="#254a49" opacity=".18"/><g fill="#382c28"><circle cx="78" cy="19" r="17"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#254a49"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#e0ab8a"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#e0ab8a"/><g fill="#382c28"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a7" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#697d64"/><clipPath id="team-clip7"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip7)"><circle cx="60" cy="60" r="47" fill="#697d64" opacity=".18"/><g fill="#776456"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#697d64"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc3a7"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc3a7"/><g fill="#776456"><path d="M35 44 Q27 16 60 16 Q94 16 86 45 L76 28 Q52 39 40 30Z"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol></defs>
-                    <g class="edge" data-links="patient reception"><path class="wire"/></g>
-                    <g class="edge" data-links="reception cash"><path class="wire"/></g>
-                    <g class="edge" data-links="reception agendaLaura"><path class="wire"/></g>
-                    <g class="edge" data-links="reception agendaAndres"><path class="wire"/></g>
-                    <g class="edge" data-links="agendaLaura laura"><path class="wire"/></g>
-                    <g class="edge" data-links="agendaAndres andres"><path class="wire"/></g>
-                    <g class="edge" data-links="laura follow"><path class="wire"/></g>
-                    <g class="edge" data-links="andres follow"><path class="wire"/></g>
+                    <g class="edge" data-links="patient reception">
+                        <path id="team-flow-patient-reception" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="5.6s" begin="0s" repeatCount="indefinite"><mpath href="#team-flow-patient-reception"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="reception cash">
+                        <path id="team-flow-reception-cash" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#team-flow-reception-cash"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="reception agendaLaura">
+                        <path id="team-flow-reception-agendalaura" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#team-flow-reception-agendalaura"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="reception agendaAndres">
+                        <path id="team-flow-reception-agendaandres" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="5.6s" begin="-4.2s" repeatCount="indefinite"><mpath href="#team-flow-reception-agendaandres"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="agendaLaura laura">
+                        <path id="team-flow-agendalaura-laura" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6.4s" begin="0s" repeatCount="indefinite"><mpath href="#team-flow-agendalaura-laura"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="agendaAndres andres">
+                        <path id="team-flow-agendaandres-andres" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#team-flow-agendaandres-andres"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="laura follow">
+                        <path id="team-flow-laura-follow" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="5.6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#team-flow-laura-follow"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="andres follow">
+                        <path id="team-flow-andres-follow" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6.4s" begin="-4.2s" repeatCount="indefinite"><mpath href="#team-flow-andres-follow"/></animateMotion>
+                        </circle>
+                    </g>
                     <g class="edge" data-links="follow reception"><path class="wire"/></g>
                   </svg>
                   <button type="button" class="node cycle-patient" data-id="patient" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a0"></use></svg><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a1"></use></svg></span><span><strong>Lorena y Ana</strong><small>Solicitan atención</small></span></button>
@@ -1562,10 +1673,10 @@
             <div class="split">
                 <div class="copy">
                     <p class="kicker">Finanzas y cobros</p>
-                    <h2 id="finance-showcase-title">Verdme integra el cobro online</h2>
+                    <h2 id="finance-showcase-title"><span class="verdme-wordmark">Verd<span>me</span></span> integra el cobro online</h2>
                     <p>
                         Envía a tu paciente un enlace para pagar una sesión o un paquete. Cuando se aprueba el pago,
-                        Verdme lo registra en Finanzas para que veas cuánto has recibido y qué saldos quedan pendientes.
+                        <span class="verdme-wordmark">Verd<span>me</span></span> lo registra en Finanzas para que veas cuánto has recibido y qué saldos quedan pendientes.
                     </p>
                     <div class="payment-methods">
                         <p id="payment-methods-label">Medios de pago según tu configuración de Wompi Colombia</p>
@@ -1657,7 +1768,7 @@
                     </div>
 
                         <figcaption class="finance-preview-caption">
-                            Vista ilustrativa de Finanzas y Cobros en Verdme. Datos ficticios.
+                            Vista ilustrativa de Finanzas y Cobros en <span class="verdme-wordmark">Verd<span>me</span></span>. Datos ficticios.
                             <span id="finance-preview-description" hidden>Octubre de 2026. Ingresos de 240.000 pesos y 120.000 pesos por cobrar. Dos sesiones pagadas y una pendiente de pago.</span>
                         </figcaption>
                     </figure>
@@ -1736,7 +1847,7 @@
                 <p class="section-kicker">Seguridad en varios niveles</p>
                 <h2 id="security-title">Protege el acceso a tu cuenta y a la información de tus pacientes.</h2>
                 <p>
-                    Decide quién puede consultar o editar los registros clínicos de tu equipo. Si detectas un acceso que no reconoces, puedes revisarlo y cerrar la sesión desde Verdme.
+                    Decide quién puede consultar o editar los registros clínicos de tu equipo. Si detectas un acceso que no reconoces, puedes revisarlo y cerrar la sesión desde <span class="verdme-wordmark">Verd<span>me</span></span>.
                 </p>
             </div>
 
@@ -1757,7 +1868,7 @@
                     <div>
                         <h3>Datos clínicos cifrados</h3>
                         <p>
-                            Verdme cifra las notas clínicas, los detalles sensibles de la ficha del paciente y los archivos que almacenas.
+                            <span class="verdme-wordmark">Verd<span>me</span></span> cifra las notas clínicas, los detalles sensibles de la ficha del paciente y los archivos que almacenas.
                         </p>
                     </div>
                 </li>
@@ -1839,7 +1950,7 @@
             </div>
             <details class="pricing-legal">
                 <summary>Condiciones de Basic</summary>
-                <p>Cobro mensual recurrente, sin anualidad. Puedes activar y cancelar tu suscripción desde Verdme. Sin permanencia,
+                <p>Cobro mensual recurrente, sin anualidad. Puedes activar y cancelar tu suscripción desde <span class="verdme-wordmark">Verd<span>me</span></span>. Sin permanencia,
                         penalidades ni costos ocultos. Conservas el acceso hasta terminar el periodo pagado.</p>
                 <div class="pricing-legal-links">
                     <a href="https://app.verdme.com/legal/subscriptions/v5/terms">Términos de la suscripción</a>
@@ -1965,7 +2076,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h2>Verdme</h2>
+                    <h2><span class="verdme-wordmark">Verd<span>me</span></span></h2>
                     <ul>
                         <li><a href="https://app.verdme.com/signup" class="btn-create-account" data-login-link>Crear cuenta</a></li>
                         <li><a href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a></li>
@@ -1974,7 +2085,7 @@
                     </ul>
                 </div>
             </div>
-            <p class="footer-copyright">© 2026 Verdme. Todos los derechos reservados.</p>
+            <p class="footer-copyright">© 2026 <span class="verdme-wordmark">Verd<span>me</span></span>. Todos los derechos reservados.</p>
         </div>
     </footer>
     <script>
@@ -2145,6 +2256,13 @@
                     guide.classList.toggle('is-chip', Boolean(active));
                     for (const chip of chips) chip.setAttribute('aria-expanded', String(chip === active));
                 }
+                function setGuideCopy(copy) {
+                    const wordmark = document.querySelector('.logo .verdme-wordmark');
+                    const parts = copy.split(/(\bVerdme\b)/);
+                    guide.querySelector('.guide-copy').replaceChildren(
+                        ...parts.map(part => part === 'Verdme' ? wordmark.cloneNode(true) : part)
+                    );
+                }
                 function revealGuide() {
                     guide.hidden = false;
                     positionGuide();
@@ -2162,14 +2280,14 @@
                     map.classList.add('is-touring');
                     guide.querySelector('.guide-count').textContent = `Paso ${step + 1} de ${route.length}`;
                     heading.textContent = anchor.querySelector('strong')?.textContent || anchor.getAttribute('aria-label');
-                    guide.querySelector('.guide-copy').textContent = descriptions[id];
+                    setGuideCopy(descriptions[id]);
                     back.disabled = step === 0;
                     next.textContent = step === route.length - 1 ? 'Finalizar visita' : 'Siguiente';
                     revealGuide();
                 }
                 for (const chip of chips) {
-                    chip.addEventListener('click', () => {
-                        if (chip.getAttribute('aria-expanded') === 'true') return finish();
+                    chip.addEventListener('click', (event) => {
+                        if (chip.getAttribute('aria-expanded') === 'true') return finish(event);
                         opener = anchor = chip;
                         setChip(chip);
                         show('');
@@ -2177,25 +2295,30 @@
                         map.classList.remove('is-touring');
                         guide.querySelector('.guide-count').textContent = '';
                         heading.textContent = chip.getAttribute('aria-label');
-                        guide.querySelector('.guide-copy').textContent = chip.dataset.description;
+                        setGuideCopy(chip.dataset.description);
                         revealGuide();
                     });
                 }
-                function finish() {
+                function finish(event) {
+                    const keepScrollPosition = event.type === 'click' && event.detail > 0;
+                    const scrollTop = window.scrollY;
                     setChip(null);
                     guide.hidden = true;
                     leader.setAttribute('hidden', '');
                     map.classList.remove('is-touring');
                     play.hidden = false;
                     show('');
-                    opener.focus();
+                    opener.focus({ preventScroll: keepScrollPosition });
+                    if (keepScrollPosition && window.scrollY !== scrollTop) {
+                        window.scrollTo({ top: scrollTop, behavior: 'instant' });
+                    }
                 }
                 play.addEventListener('click', () => { opener = play; visit(0); });
                 back.addEventListener('click', () => visit(step - 1));
-                next.addEventListener('click', () => step + 1 < route.length ? visit(step + 1) : finish());
+                next.addEventListener('click', (event) => step + 1 < route.length ? visit(step + 1) : finish(event));
                 guide.querySelector('.guide-exit').addEventListener('click', finish);
                 figure.parentElement.addEventListener('keydown', event => {
-                    if (event.key === 'Escape' && !guide.hidden) finish();
+                    if (event.key === 'Escape' && !guide.hidden) finish(event);
                 });
                 for (const node of nodes) {
                     const openStep = () => {
@@ -2214,6 +2337,20 @@
                 }
                 play.hidden = false;
             }
+            function updateFlowSpeed(svg) {
+                const screenMatrix = svg.getScreenCTM();
+                if (!screenMatrix) return;
+
+                const screenScale = Math.hypot(screenMatrix.a, screenMatrix.b);
+                const pixelsPerSecond = 24;
+                for (const animation of svg.querySelectorAll('.flow-dot animateMotion')) {
+                    const path = animation.closest('.edge').querySelector('.wire');
+                    const screenLength = path.getTotalLength() * screenScale;
+                    if (screenLength > 0) {
+                        animation.setAttribute('dur', `${screenLength / pixelsPerSecond}s`);
+                    }
+                }
+            }
             function setupIndependentPractice(figure) {
                 const descriptions = {
                     psicologo: 'Daniel atiende a Lorena en tres procesos. Lorena comparte el proceso familiar con su hija Ana y el grupal con Carlos, Sofía y David, compañeros de su empresa.',
@@ -2227,6 +2364,9 @@
                     david: 'David completa el grupo de cuatro participantes que se reúnen con Daniel.'
                 };
                 setupTour(figure, figure, descriptions, Object.keys(descriptions));
+                const diagram = figure.querySelector(':scope > svg');
+                updateFlowSpeed(diagram);
+                new ResizeObserver(() => updateFlowSpeed(diagram)).observe(diagram);
             }
             function setupTeam(figure) {
                 const descriptions = {
@@ -2242,7 +2382,8 @@
                     access: 'Daniel administra usuarios, roles y permisos. La consulta clínica requiere los accesos correspondientes.'
                 };
                 const map = figure.querySelector('.cycle-map');
-                const connections = map.querySelectorAll('.edge');
+                const diagram = map.querySelector('.cycle-lines');
+                const connections = diagram.querySelectorAll('.edge');
                 function drawConnections() {
                     const bounds = map.getBoundingClientRect();
                     for (const edge of connections) {
@@ -2268,6 +2409,7 @@
                         }
                         edge.querySelector('.wire').setAttribute('d', path);
                     }
+                    updateFlowSpeed(diagram);
                 }
                 drawConnections();
                 new ResizeObserver(drawConnections).observe(map);
