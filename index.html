@@ -246,7 +246,7 @@
         .hero h1 span { display: block; color: var(--sage-700); }
         .hero .action { font-size: .96rem; }
         .clinical-network { min-width: 0; padding: clamp(10px, 1.2vw, 18px); background: #f4f7f6; border: 1px solid var(--line-strong); border-radius: 20px; }
-        .clinical-network figcaption { margin: 0; color: var(--sage-900); }
+        .clinical-network figcaption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; color: var(--sage-900); }
         .clinical-network figcaption strong, .clinical-network figcaption small { display: block; }
         .clinical-network figcaption strong { font-size: 1.2rem; }
         .clinical-network > svg { display: block; width: 100%; height: auto; }
@@ -255,15 +255,14 @@
             .hero-grid { width: min(calc(100% - var(--gutter) * 2), 1320px); padding-block: clamp(.75rem, 2svh, 1.5rem); }
             .hero .clinical-network > svg { max-height: clamp(460px, calc(100svh - var(--nav-height) - 10rem), 760px); }
         }
-        .clinical-network .wire { fill: none; stroke-width: 2; }
-        .clinical-network .pulse { fill: none; stroke-width: 3; stroke-dasharray: 5 110; stroke-linecap: round; animation: clinical-travel 4s linear 1; }
-        .clinical-network .edge.muted .pulse { display: none; }
-        @keyframes clinical-travel { to { stroke-dashoffset: -230; } }
+        .clinical-network .wire { fill: none; stroke-width: 1.25; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+        .hero .clinical-network .edge[data-links~="familia"] { stroke: #b38361; }
+        .hero .clinical-network .edge[data-links~="individual"] { stroke: #4b8b76; }
+        .hero .clinical-network .edge[data-links~="grupal"] { stroke: #7886ad; }
         .clinical-network .node { cursor: pointer; }
         .clinical-network .node:focus-visible .outline, .clinical-network .node[aria-pressed="true"] .outline { stroke: #173c3b; stroke-width: 4; }
         .clinical-network .muted { opacity: .26; }
         .hero .clinical-network { position: relative; }
-        @media (prefers-reduced-motion: reduce) { .clinical-network .pulse { display: none; } }
         figcaption { margin-top: .65rem; color: var(--ink-700); font-size: .85rem; line-height: 1.4; }
 
         .patient-showcase { width: min(calc(100% - var(--gutter) * 2), 1400px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: clamp(20px, 3vw, 48px); }
@@ -304,9 +303,9 @@
             background: radial-gradient(ellipse at 50% 0%, #e4efe8, transparent 64%), #f0f5f2; border-radius: 16px;
         }
         .cycle-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-        .cycle-lines .wire { stroke: #89a99a; stroke-width: 1.4; }
-        .cycle-lines .pulse { display: none; stroke: #396b56; }
-        .team-cycle.is-exploring .edge:not(.muted) .pulse { display: block; animation: clinical-travel 2s linear 1; }
+        .cycle-lines .wire { stroke: var(--team-route-color, #89a99a); }
+        .cycle-lines .edge:is([data-links~="agendaLaura"], [data-links~="laura"]) { --team-route-color: #98613f; }
+        .cycle-lines .edge:is([data-links~="agendaAndres"], [data-links~="andres"]) { --team-route-color: #53668e; }
         .cycle-map .node {
             display: flex; justify-self: center; align-items: center; gap: .55rem; width: max-content; max-width: 100%;
             padding: .45rem .85rem .45rem .45rem; color: #21473e; background: #fff; border: 1px solid #b6cbc1;
@@ -340,10 +339,27 @@
             .cycle-map :is(.cycle-laura,.cycle-andres,.cycle-director,.cycle-access,.cycle-reception,.cycle-cash,.cycle-agendaLaura,.cycle-agendaAndres) { flex-direction: column; text-align: center; padding: .5rem; width: 100%; }
             .cycle-faces svg { width: 36px; height: 36px; }
         }
-        .clinical-network figcaption:has(.cycle-play) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-        .clinical-network figcaption .cycle-play { flex: 0 0 auto; max-width: 45%; }
         .team-cycle .cycle-map { margin-bottom: 0; }
-        .cycle-play { max-width: 100%; min-height: 44px; padding: .45rem .7rem; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--sage-900); background: var(--surface); font: inherit; cursor: pointer; }
+        .tour-button {
+            padding: .3rem .65rem .3rem .4rem; gap: .4rem; border-radius: 999px;
+            border-color: var(--line-strong); color: var(--sage-900); background: #e4efe9;
+            font-family: inherit; font-size: .88rem; cursor: pointer;
+        }
+        .tour-button:hover { background: var(--paper-50); }
+        .tour-button-icon {
+            display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+            background: var(--surface); color: var(--sage-900);
+        }
+        .cycle-play { flex: 0 0 auto; max-width: 45%; }
+        .cycle-play[hidden] { display: none; }
+        @media (prefers-reduced-motion: no-preference) {
+            .cycle-play.is-in-view { animation: cycle-play-heartbeat 1.8s ease-in-out infinite; }
+        }
+        @keyframes cycle-play-heartbeat {
+            0%, 25%, 55%, 100% { transform: scale(1); }
+            12% { transform: scale(1.05); }
+            38% { transform: scale(1.03); }
+        }
         .hero-grid, .team-cycle-layout { position: relative; }
         .tour-leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; color: #42796a; }
         .tour-leader[hidden] { display: none; }
@@ -378,11 +394,9 @@
         .guide-exit { flex: 0 0 44px; height: 44px; margin: -.45rem -.65rem 0 0; background: transparent; border: 0; border-radius: 8px; color: var(--sage-700); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
         .guide-exit:hover { background: var(--paper-50); }
         .guide-actions button:disabled { opacity: .5; cursor: default; }
-        .cycle-play { background: #e4efe9; }
         .team-capabilities .centers-feature-icon { color: white; }
         .team-capabilities .centers-features p { color: var(--ink-700); }
         @media (max-width: 920px) { .team-cycle-layout { grid-template-columns: minmax(0,1fr); } }
-        @media (prefers-reduced-motion: reduce) { .team-cycle.is-exploring .edge .pulse { display: none; animation: none; } }
         .teams { background: var(--sage-900); color: var(--surface); }
         .teams .copy h2 { color: white; }
         .teams .kicker, .teams .copy > p:not(.kicker), .centers-features p, .team-example figcaption { color: #d0dfd9; }
@@ -1356,21 +1370,25 @@
             </div>
             <figure id="procesos" class="clinical-network" aria-labelledby="network-title">
     <figcaption><span><strong id="network-title">Un psicólogo, tres procesos clínicos</strong><small>Ejemplo con datos ficticios</small></span>
-        <button type="button" class="cycle-play" hidden>Iniciar visita guiada</button></figcaption>
+        <button type="button" class="action tour-button cycle-play" aria-haspopup="dialog" aria-controls="hero-guide" hidden>
+            <svg class="tour-button-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13 9.5v13l10-6.5z"/></svg>
+            <span>Iniciar visita guiada</span>
+        </button>
+    </figcaption>
     <svg viewBox="0 0 660 620" role="group" aria-label="Daniel, sus pacientes y sus tres procesos clínicos">
         <defs><clipPath id="red-retrato"><circle r="33"/></clipPath></defs>
         <rect x="7" y="181" width="646" height="132" rx="18" fill="#edf2ef" aria-hidden="true"/>
-        <g class="edge" data-links="ana lorena"><path d="M158 420 H285" stroke="#a7aaa7" stroke-dasharray="4 5" fill="none"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#465d60">Madre e hija</text></g>
-        <g class="edge" data-links="psicologo familia"><path class="wire" d="M330 102 C330 155 113 135 113 205" stroke="#173c3b"/><path class="pulse" d="M330 102 C330 155 113 135 113 205" stroke="#173c3b"/></g>
-        <g class="edge" data-links="psicologo individual"><path class="wire" d="M330 102 V205" stroke="#173c3b"/><path class="pulse" d="M330 102 V205" stroke="#173c3b"/></g>
-        <g class="edge" data-links="psicologo grupal"><path class="wire" d="M330 102 C330 155 547 135 547 205" stroke="#173c3b"/><path class="pulse" d="M330 102 C330 155 547 135 547 205" stroke="#173c3b"/></g>
-        <g class="edge" data-links="ana familia"><path class="wire" d="M113 298 V382" stroke="#b38361"/><path class="pulse" d="M113 298 V382" stroke="#b38361"/></g>
-        <g class="edge" data-links="lorena familia"><path class="wire" d="M113 298 C113 345 290 325 290 382" stroke="#b38361"/><path class="pulse" d="M113 298 C113 345 290 325 290 382" stroke="#b38361"/></g>
-        <g class="edge" data-links="lorena individual"><path class="wire" d="M330 298 V382" stroke="#4b8b76"/><path class="pulse" d="M330 298 V382" stroke="#4b8b76"/></g>
-        <g class="edge" data-links="lorena grupal"><path class="wire" d="M547 298 C547 345 370 325 370 382" stroke="#7886ad"/><path class="pulse" d="M547 298 C547 345 370 325 370 382" stroke="#7886ad"/></g>
-        <g class="edge" data-links="grupal carlos"><path class="wire" d="M570 298 C650 330 650 460 455 520" stroke="#7886ad"/><path class="pulse" d="M570 298 C650 330 650 460 455 520" stroke="#7886ad"/></g>
-        <g class="edge" data-links="grupal sofia"><path class="wire" d="M580 298 C650 360 630 460 547 520" stroke="#7886ad"/><path class="pulse" d="M580 298 C650 360 630 460 547 520" stroke="#7886ad"/></g>
-        <g class="edge" data-links="grupal david"><path class="wire" d="M590 298 C655 360 655 460 625 520" stroke="#7886ad"/><path class="pulse" d="M590 298 C655 360 655 460 625 520" stroke="#7886ad"/></g>
+        <g class="edge" data-links="ana lorena"><path class="wire" d="M158 420 H285" stroke="#a7aaa7"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#465d60">Madre e hija</text></g>
+        <g class="edge" data-links="psicologo familia"><path class="wire" d="M330 102 C330 155 113 135 113 205"/></g>
+        <g class="edge" data-links="psicologo individual"><path class="wire" d="M330 102 V205"/></g>
+        <g class="edge" data-links="psicologo grupal"><path class="wire" d="M330 102 C330 155 547 135 547 205"/></g>
+        <g class="edge" data-links="ana familia"><path class="wire" d="M113 298 V382"/></g>
+        <g class="edge" data-links="lorena familia"><path class="wire" d="M113 298 C113 345 290 325 290 382"/></g>
+        <g class="edge" data-links="lorena individual"><path class="wire" d="M330 298 V382"/></g>
+        <g class="edge" data-links="lorena grupal"><path class="wire" d="M547 298 C547 345 370 325 370 382"/></g>
+        <g class="edge" data-links="grupal carlos"><path class="wire" d="M570 298 C650 330 650 460 455 520"/></g>
+        <g class="edge" data-links="grupal sofia"><path class="wire" d="M580 298 C650 360 630 460 547 520"/></g>
+        <g class="edge" data-links="grupal david"><path class="wire" d="M590 298 C655 360 655 460 625 520"/></g>
         <g class="node" data-id="psicologo" tabindex="0" role="button" aria-label="Psicólogo tratante" transform="translate(330 42)"><circle r="32.3" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.85)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#173c3b"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d9ad91"/><ellipse cy="-7" rx="13" ry="18" fill="#d9ad91"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#403934"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="52.3" text-anchor="middle" font-size="16" font-weight="650">Daniel · Psicólogo tratante</text><text y="67.3" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
         <g class="node" data-id="ana" tabindex="0" role="button" aria-label="Ana" transform="translate(120 420)"><circle r="38" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#3e302d"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#edbf9f"/><ellipse cy="-7" rx="13" ry="18" fill="#edbf9f"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#3e302d"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="58" text-anchor="middle" font-size="16" font-weight="650">Ana</text><text y="73" text-anchor="middle" font-size="11" fill="#5d6c6d">Hija · 1 proceso</text></g>
         <g class="node" data-id="lorena" tabindex="0" role="button" aria-label="Lorena" transform="translate(330 420)"><circle r="43.699999999999996" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1.15)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#604a40"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#efc2a6"/><ellipse cy="-7" rx="13" ry="18" fill="#efc2a6"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#604a40"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="63.699999999999996" text-anchor="middle" font-size="16" font-weight="650">Lorena</text><text y="78.69999999999999" text-anchor="middle" font-size="11" fill="#5d6c6d">3 procesos activos</text></g>
@@ -1465,19 +1483,22 @@
             <figure class="clinical-network team-cycle">
                 <figcaption>
                     <span><strong>De la primera cita al seguimiento</strong><small>Ejemplo ficticio de una configuración de roles</small></span>
-                    <button type="button" class="cycle-play" hidden>Iniciar visita guiada</button>
+                    <button type="button" class="action tour-button cycle-play" aria-haspopup="dialog" aria-controls="team-guide" hidden>
+                        <svg class="tour-button-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13 9.5v13l10-6.5z"/></svg>
+                        <span>Iniciar visita guiada</span>
+                    </button>
                 </figcaption>
                 <div class="cycle-map">
                   <svg class="cycle-lines" aria-hidden="true"><defs><symbol id="team-a0" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#71918c"/><clipPath id="team-clip0"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip0)"><circle cx="60" cy="60" r="47" fill="#71918c" opacity=".18"/><g fill="#543c32"><path d="M34 54 Q23 15 60 17 Q95 16 88 62 L98 96 H25Z"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#71918c"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#e4b294"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#e4b294"/><g fill="#543c32"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a1" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#c58d7d"/><clipPath id="team-clip1"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip1)"><circle cx="60" cy="60" r="47" fill="#c58d7d" opacity=".18"/><g fill="#63442e"><path d="M36 42 Q15 42 23 80 L34 89 L41 54 M84 42 Q105 42 97 80 L86 89 L79 54"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#c58d7d"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc2a5"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc2a5"/><g fill="#63442e"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M34 43 L25 37 L25 49Z M86 43 L95 37 L95 49Z" fill="#c58d7d"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#548c80"/><clipPath id="team-clip2"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip2)"><circle cx="60" cy="60" r="47" fill="#548c80" opacity=".18"/><g fill="#593d2d"><path d="M34 54 Q23 15 60 17 Q95 16 88 62 L98 96 H25Z"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#548c80"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc0a0"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc0a0"/><g fill="#593d2d"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a3" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#b58b62"/><clipPath id="team-clip3"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip3)"><circle cx="60" cy="60" r="47" fill="#b58b62" opacity=".18"/><g fill="#302b28"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#b58b62"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#c99069"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#c99069"/><g fill="#302b28"><path d="M35 44 Q27 16 60 16 Q94 16 86 45 L76 28 Q52 39 40 30Z"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a4" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#8276a5"/><clipPath id="team-clip4"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip4)"><circle cx="60" cy="60" r="47" fill="#8276a5" opacity=".18"/><g fill="#a86c39"><circle cx="36" cy="34" r="16"/><circle cx="53" cy="23" r="16"/><circle cx="73" cy="26" r="16"/><circle cx="86" cy="43" r="16"/><circle cx="31" cy="56" r="16"/><circle cx="87" cy="66" r="16"/><circle cx="32" cy="77" r="16"/><circle cx="84" cy="86" r="16"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#8276a5"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#f0c5aa"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#f0c5aa"/><g fill="#a86c39"><circle cx="38" cy="31" r="10"/><circle cx="49" cy="23" r="10"/><circle cx="61" cy="22" r="10"/><circle cx="74" cy="26" r="10"/><circle cx="84" cy="38" r="10"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a5" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#55768e"/><clipPath id="team-clip5"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip5)"><circle cx="60" cy="60" r="47" fill="#55768e" opacity=".18"/><g fill="#302c28"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#55768e"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#a87555"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#a87555"/><g fill="#302c28"><circle cx="38" cy="31" r="10"/><circle cx="49" cy="23" r="10"/><circle cx="61" cy="22" r="10"/><circle cx="74" cy="26" r="10"/><circle cx="84" cy="38" r="10"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M38 61 Q60 90 82 61 L77 73 Q60 87 43 73Z" fill="#302c28"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a6" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#254a49"/><clipPath id="team-clip6"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip6)"><circle cx="60" cy="60" r="47" fill="#254a49" opacity=".18"/><g fill="#382c28"><circle cx="78" cy="19" r="17"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#254a49"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#e0ab8a"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#e0ab8a"/><g fill="#382c28"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a7" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#697d64"/><clipPath id="team-clip7"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip7)"><circle cx="60" cy="60" r="47" fill="#697d64" opacity=".18"/><g fill="#776456"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#697d64"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc3a7"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc3a7"/><g fill="#776456"><path d="M35 44 Q27 16 60 16 Q94 16 86 45 L76 28 Q52 39 40 30Z"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol></defs>
-                    <g class="edge" data-links="patient reception"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="reception cash"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="reception agendaLaura"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="reception agendaAndres"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="agendaLaura laura"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="agendaAndres andres"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="laura follow"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="andres follow"><path class="wire"/><path class="pulse"/></g>
-                    <g class="edge" data-links="follow reception"><path class="wire"/><path class="pulse"/></g>
+                    <g class="edge" data-links="patient reception"><path class="wire"/></g>
+                    <g class="edge" data-links="reception cash"><path class="wire"/></g>
+                    <g class="edge" data-links="reception agendaLaura"><path class="wire"/></g>
+                    <g class="edge" data-links="reception agendaAndres"><path class="wire"/></g>
+                    <g class="edge" data-links="agendaLaura laura"><path class="wire"/></g>
+                    <g class="edge" data-links="agendaAndres andres"><path class="wire"/></g>
+                    <g class="edge" data-links="laura follow"><path class="wire"/></g>
+                    <g class="edge" data-links="andres follow"><path class="wire"/></g>
+                    <g class="edge" data-links="follow reception"><path class="wire"/></g>
                   </svg>
                   <button type="button" class="node cycle-patient" data-id="patient" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a0"></use></svg><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a1"></use></svg></span><span><strong>Lorena y Ana</strong><small>Solicitan atención</small></span></button>
                   <button type="button" class="node cycle-reception" data-id="reception" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a2"></use></svg></span><span><strong>Camila</strong><small>Recepción y agenda</small></span></button>
@@ -1493,7 +1514,7 @@
                   <button type="button" class="node cycle-director" data-id="director" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a6"></use></svg></span><span><strong>Valentina</strong><small>Operación y finanzas</small></span></button>
                   </div>
                 </div>
-                <div class="cycle-guide" role="dialog" aria-labelledby="cycle-step-title" aria-describedby="cycle-step-count cycle-step-copy" hidden>
+                <div id="team-guide" class="cycle-guide" role="dialog" aria-labelledby="cycle-step-title" aria-describedby="cycle-step-count cycle-step-copy" hidden>
                     <div class="guide-title">
                         <div><span class="guide-count" id="cycle-step-count"></span>
                     <strong class="guide-heading" id="cycle-step-title" tabindex="-1"></strong></div>
@@ -2055,8 +2076,6 @@
                         node.classList.toggle('muted', !!id && !transversal && !node.closest('.cycle-support') && !related.has(node.dataset.id) && !groupSelected);
                         node.setAttribute('aria-pressed', String(node.dataset.id === id));
                     }
-                    figure.classList.toggle('is-exploring', !!id && !transversal);
-
                 }
                 const desktopLayout = matchMedia(figure.matches('.team-cycle') ? '(min-width: 921px)' : '(min-width: 741px)');
                 const shell = figure.parentElement;
@@ -2247,7 +2266,7 @@
                             const ey = end.top + end.height / 2 - bounds.top;
                             path = 'M' + (start[port] - bounds.left) + ' ' + sy + ' H' + lane + ' V' + ey + ' H' + (end[port] - bounds.left);
                         }
-                        edge.querySelectorAll('path').forEach(line => line.setAttribute('d', path));
+                        edge.querySelector('.wire').setAttribute('d', path);
                     }
                 }
                 drawConnections();
@@ -2257,6 +2276,16 @@
             }
             setupIndependentPractice(document.querySelector('.hero .clinical-network'));
             setupTeam(document.querySelector('.team-cycle'));
+
+            if ('IntersectionObserver' in window) {
+                const threshold = .75;
+                const playObserver = new IntersectionObserver(entries => {
+                    for (const { intersectionRatio, target } of entries) {
+                        target.classList.toggle('is-in-view', intersectionRatio >= threshold);
+                    }
+                }, { threshold });
+                document.querySelectorAll('.cycle-play').forEach(button => playObserver.observe(button));
+            }
         })();
     </script>
 </body>
