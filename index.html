@@ -13,11 +13,7 @@
     <meta property="og:url" content="https://verdme.com/">
     <meta property="og:title" content="Verdme | Software para psicólogos y clínicas psicológicas">
     <meta property="og:description" content="Software para psicólogos y clínicas psicológicas en Colombia. Gestiona varios procesos por paciente, atención individual y grupal, agenda y cobros online.">
-    <meta property="og:image" content="https://verdme.com/img/verdme-procesos.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Verdme. Ejemplo de los procesos individual, familiar y grupal vinculados a Mateo.">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -164,6 +160,7 @@
             --paper-100: #f4f7f6;
             --app-background: var(--paper-100);
             --surface: #fcfdfd;
+            --surface-sage: #e8f1ed;
             --line-soft: #dce6e4;
             --line-strong: #b4c7c6;
             --shadow-soft: 0 12px 32px rgb(39 48 49 / 6%);
@@ -221,7 +218,9 @@
         /* Navegación */
         .site-nav { position: sticky; z-index: 10; top: 0; background: var(--surface); border-bottom: 1px solid var(--line-soft); }
         .nav-shell { min-height: 70px; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.8rem); }
-        .logo, .footer-brand { display: inline-flex; align-items: center; color: var(--sage-900); font-size: 1.68rem; letter-spacing: -.065em; font-weight: 600; text-decoration: none; }
+        .logo, .footer-brand { display: inline-flex; align-items: center; font-size: 1.68rem; text-decoration: none; }
+        .verdme-wordmark { color: var(--ink-900); font-weight: 600; letter-spacing: -.045em; }
+        .verdme-wordmark > span { color: var(--sage-700); }
         .logo { margin-right: auto; min-height: 44px; }
         .logo-icon, .footer-brand svg { width: 40px; height: 43px; }
         .desktop-link, .nav-mobile summary, .nav-register { font-size: .92rem; }
@@ -258,7 +257,6 @@
         }
         .clinical-network .wire { fill: none; stroke-width: 2; }
         .clinical-network .pulse { fill: none; stroke-width: 3; stroke-dasharray: 5 110; stroke-linecap: round; animation: clinical-travel 4s linear 1; }
-        .hero .clinical-network .pulse { animation-iteration-count: infinite; }
         .clinical-network .edge.muted .pulse { display: none; }
         @keyframes clinical-travel { to { stroke-dashoffset: -230; } }
         .clinical-network .node { cursor: pointer; }
@@ -266,11 +264,6 @@
         .clinical-network .muted { opacity: .26; }
         .hero .clinical-network { position: relative; }
         @media (prefers-reduced-motion: reduce) { .clinical-network .pulse { display: none; } }
-        @media (max-width: 520px) {
-            .clinical-network .node text[font-weight] { font-size: 21px; }
-            .clinical-network .node text[font-size="10"], .clinical-network .node text[font-size="11"] { display: none; }
-            .clinical-network .node text[font-size="12"] { font-size: 15px; }
-        }
         figcaption { margin-top: .65rem; color: var(--ink-700); font-size: .85rem; line-height: 1.4; }
 
         .patient-showcase { width: min(calc(100% - var(--gutter) * 2), 1400px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: clamp(20px, 3vw, 48px); }
@@ -278,20 +271,6 @@
         @media (max-width: 1000px) {
             .patient-showcase { grid-template-columns: minmax(0, 1fr); }
             .patient-showcase .copy { max-width: 62ch; }
-        }
-        @media (scripting: enabled) and (max-width: 900px) {
-            .patient-preview-wrap .compact-preview + .scaled-preview-frame { display: block; }
-            .patient-preview-wrap .compact-preview { display: none; }
-        }
-        .compact-preview { display: none; }
-        @media (max-width: 900px), (scripting: none) {
-            .compact-preview + .scaled-preview-frame { display: none; }
-            .compact-preview { display: block; padding: 1.15rem; background: white; border: 1px solid var(--line-strong); border-radius: 14px; }
-            .compact-preview > strong { color: var(--sage-900); font-size: 1.08rem; }
-            .compact-preview dl { margin-top: .65rem; }
-            .compact-preview dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .6rem; padding: .6rem 0; border-top: 1px solid var(--line-soft); }
-            .compact-preview dt { color: var(--ink-700); }
-            .compact-preview dd { font-weight: 500; color: var(--sage-900); }
         }
         @media (max-width: 1100px) { .payments-visual { text-align: center; } }
 
@@ -371,7 +350,7 @@
         .cycle-guide {
             z-index: 3; position: relative; width: min(100%, 19rem); margin: .8rem 0; padding: .8rem 1rem;
             border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface);
-            box-shadow: 0 5px 20px rgb(23 60 59 / 12%); scroll-margin-block: 1rem;
+            box-shadow: 0 5px 20px rgb(23 60 59 / 12%); scroll-margin-block: calc(var(--nav-height) + .5rem) .5rem;
         }
         .cycle-guide.is-lateral { position: absolute; margin: 0; }
         .cycle-guide .guide-count, .cycle-guide .guide-heading { display: inline; }
@@ -384,7 +363,7 @@
         .payment-methods ul { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
         .payment-methods li { max-width: 100%; padding: .22rem .65rem; border-radius: 1rem; background: #e8f1ed; color: var(--sage-900); font-size: .84rem; line-height: 1.4; }
         .practice-chips { display: flex; align-items: center; justify-content: space-around; gap: 2px; margin-top: .75rem; padding: 3px; border-radius: 14px; background: #eaf0ed; overflow-x: auto; }
-        .practice-chips button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: .3em; padding: .25rem .3em; min-height: 36px; border: 0; border-radius: 11px; color: var(--sage-900); background: transparent; font: inherit; font-size: clamp(.75rem, 1vw, .88rem); font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .practice-chips button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: .3em; padding: .25rem .3em; min-height: 44px; border: 0; border-radius: 11px; color: var(--sage-900); background: transparent; font: inherit; font-size: clamp(.75rem, 1vw, .88rem); font-weight: 600; white-space: nowrap; cursor: pointer; }
         .practice-chips button:hover, .practice-chips button[aria-expanded="true"] { background: #fff; box-shadow: 0 1px 3px #173c3b20; }
         .practice-chips button:focus-visible { outline: 2px solid #416e66; outline-offset: -2px; }
         .practice-chips span { font-weight: 400; color: #526e65; }
@@ -501,7 +480,7 @@
             color:var(--plan-ink);
             box-shadow:0 16px 36px -32px rgb(39 48 49 / 28%);
         }
-        .pricing-card.is-team { --plan-surface:var(--sage-900); --plan-ink:#EAF1EF; --plan-muted:#C4D4D2; --plan-accent:#B4C7C6; border-color:var(--sage-900); }
+        .pricing-card.is-team { --plan-surface:var(--surface-sage); }
         .pricing-card h3 { margin:0 0 6px; color:var(--plan-ink); font-size:1.75rem; font-weight:600; letter-spacing:-.025em; line-height:1.2; }
         .pricing-audience { margin:0; color:var(--plan-muted); font-size:1rem; line-height:1.5; }
         .pricing-amount { margin:14px 0 4px; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:var(--plan-ink); line-height:1.2; }
@@ -513,10 +492,7 @@
         .pricing-terms { margin:0 0 22px; color:var(--plan-muted); font-size:.9rem; line-height:1.55; }
         .pricing-card .pricing-plan-action { min-height:48px; max-width:100%; margin-top:auto; padding:12px 20px; align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:12px; font-size:1rem; font-weight:500; line-height:1.4; text-align:center; white-space:normal; }
         .pricing-plan-action svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-        .pricing-card.is-team .pricing-plan-action { background:var(--surface); color:var(--sage-900); }
-        .pricing-card.is-team .pricing-plan-action:hover { background:#D6E9D8; }
         .pricing-card .pricing-plan-action:focus-visible { outline:2px solid var(--plan-accent); outline-offset:4px; }
-        .pricing-card.is-team .pricing-plan-action:focus-visible { outline-color:#fff; }
         .pricing-legal { margin:22px 0 0; color:var(--ink-700); font-size:.9rem; line-height:1.6; }
         .pricing-legal p { margin:0 0 .25rem; }
         .pricing-legal-links { display:flex; flex-wrap:wrap; gap:4px 20px; }
@@ -529,7 +505,7 @@
             .pricing-heading { margin-bottom:12px; }
             .pricing-switch { display:flex; gap:1rem; padding:0; border:0; margin:0 0 12px; }
             .pricing-switch legend { position:absolute; clip-path:inset(50%); }
-            .pricing-switch label { display:flex; align-items:center; gap:.35rem; cursor:pointer; min-height:36px; }
+            .pricing-switch label { display:flex; align-items:center; gap:.35rem; cursor:pointer; min-height:44px; }
             .pricing-switch input { accent-color:var(--sage-900); }
             .pricing-plans { grid-template-columns:1fr; }
             .pricing-shell:has(input[value="basic"]:checked) .is-team,
@@ -543,7 +519,7 @@
         .rda-heading h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.6rem); line-height: 1.08; letter-spacing: -.035em; color: var(--sage-900); text-wrap: balance; }
         .rda-heading > p:last-child { margin: .6rem 0 0; color: var(--ink-700); }
         .rda-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-        .rda-data { padding: clamp(16px, 2vw, 26px); border-radius: 18px; background: #e8f1ed; }
+        .rda-data { padding: clamp(16px, 2vw, 26px); border-radius: 18px; background: var(--surface-sage); }
         .rda-data + .rda-data { background: #f5eee4; }
         .rda-data-heading { display: flex; align-items: center; gap: 12px; }
         .rda-data-heading svg { width: 38px; height: 38px; padding: 8px; flex: none; background: #ffffffbf; border-radius: 12px; fill: none; stroke: var(--sage-900); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
@@ -589,8 +565,7 @@
         .app-demo-menu,.app-demo-context { min-width:0; display:flex; flex-direction:column; border-right:1px solid #cbdcc9; background-color:#f1f6f2; background-image:radial-gradient(ellipse at 112% 42%,rgb(214 233 216 / 72%) 0 23%,transparent 23.3%),radial-gradient(ellipse at -12% 100%,rgb(214 233 216 / 78%) 0 19%,transparent 19.3%),linear-gradient(145deg,#f1f6f2 0%,#f1f6f2 48%,#d6e9d8 100%); color:#173c3b; }
         .app-demo-brand { min-height:112px; padding:24px 22px 16px; display:flex; align-items:center; gap:10px; }
         .app-demo-brand-copy { flex:1; min-width:0; display:flex; flex-direction:column; }
-        .app-demo-brand-copy strong { color:#273031; font-size:36px; line-height:1; letter-spacing:-.045em; }
-        .app-demo-brand-copy strong span { color:#465d60; }
+        .app-demo-brand-copy .verdme-wordmark { font-size:36px; line-height:1; }
         .app-demo-brand-copy small { margin-top:6px; font-size:8px; font-weight:600; letter-spacing:.18em; white-space:nowrap; }
         .app-demo-menu-toggle { width:36px; height:36px; display:grid; place-items:center; flex:none; border:1px solid #cbdcc9; border-radius:50%; }
         .app-demo-menu-links { padding:24px 22px; display:grid; gap:4px; }
@@ -817,20 +792,25 @@
         .app-demo-participant .app-demo-participant-actions > svg { width:.95rem; height:.95rem; }
 
 /* Las vistas conservan el mismo lienzo de escritorio en cualquier pantalla. */
+        .patient-preview-wrap { --preview-design-width: 1440px; }
+        .finance-preview-wrap { --preview-design-width: 1600px; }
         .scaled-preview-frame {
             width: min(100%, var(--preview-design-width));
             max-width: 100%;
             margin-inline: auto;
             position: relative;
+            overflow: auto;
+        }
+        .scaled-preview-frame > .current-product-demo {
+            width: var(--preview-design-width);
+        }
+        .scaled-preview-frame.is-scaled {
             overflow: clip;
         }
-
-        .scaled-preview-frame.is-scaled > :first-child {
+        .scaled-preview-frame.is-scaled > .current-product-demo {
             position: absolute;
             top: 0;
             left: 0;
-            width: var(--preview-design-width);
-            max-width: none;
             transform: scale(var(--preview-scale));
             transform-origin: top left;
         }
@@ -1325,7 +1305,7 @@
                     <path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/>
                     <path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/>
                 </svg>
-            <span class="logo-wordmark">Verd<span>me</span></span>
+            <span class="verdme-wordmark">Verd<span>me</span></span>
         </a>
         <details class="nav-mobile">
             <summary aria-label="Menú de navegación">
@@ -1380,7 +1360,7 @@
     <svg viewBox="0 0 660 620" role="group" aria-label="Daniel, sus pacientes y sus tres procesos clínicos">
         <defs><clipPath id="red-retrato"><circle r="33"/></clipPath></defs>
         <rect x="7" y="181" width="646" height="132" rx="18" fill="#edf2ef" aria-hidden="true"/>
-        <g class="edge" data-links="ana lorena"><path d="M158 420 H285" stroke="#a7aaa7" stroke-dasharray="4 5" fill="none"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#687978">Madre e hija</text></g>
+        <g class="edge" data-links="ana lorena"><path d="M158 420 H285" stroke="#a7aaa7" stroke-dasharray="4 5" fill="none"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#465d60">Madre e hija</text></g>
         <g class="edge" data-links="psicologo familia"><path class="wire" d="M330 102 C330 155 113 135 113 205" stroke="#173c3b"/><path class="pulse" d="M330 102 C330 155 113 135 113 205" stroke="#173c3b"/></g>
         <g class="edge" data-links="psicologo individual"><path class="wire" d="M330 102 V205" stroke="#173c3b"/><path class="pulse" d="M330 102 V205" stroke="#173c3b"/></g>
         <g class="edge" data-links="psicologo grupal"><path class="wire" d="M330 102 C330 155 547 135 547 205" stroke="#173c3b"/><path class="pulse" d="M330 102 C330 155 547 135 547 205" stroke="#173c3b"/></g>
@@ -1398,10 +1378,10 @@
         <g class="node" data-id="sofia" tabindex="0" role="button" aria-label="Sofía" transform="translate(547 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#382b25"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#c78f70"/><ellipse cy="-7" rx="13" ry="18" fill="#c78f70"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#382b25"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Sofía</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
         <g class="node" data-id="david" tabindex="0" role="button" aria-label="David" transform="translate(625 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#e8b99a"/><ellipse cy="-7" rx="13" ry="18" fill="#e8b99a"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#594537"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">David</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
         <g data-node-group="procesos-clinicos" role="group" aria-label="Procesos clínicos">
-        <g class="node" data-id="familia" tabindex="0" role="button" aria-label="Proceso familiar"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#b38361">PROCESO CLÍNICO</text><text x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text><text x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text><text x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g>
-        <g class="node" data-id="individual" tabindex="0" role="button" aria-label="Proceso individual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#4b8b76">PROCESO CLÍNICO</text><text x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text><text x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g>
-        <g class="node" data-id="grupal" tabindex="0" role="button" aria-label="Proceso grupal empresarial"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#7886ad">PROCESO CLÍNICO</text><text x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal empresarial</text><text x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text><text x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g>
-        </g><text x="547" y="614" text-anchor="middle" font-size="12" fill="#687978">Compañeros de empresa</text>
+        <g class="node" data-id="familia" tabindex="0" role="button" aria-label="Proceso familiar"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text><text x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text><text x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g>
+        <g class="node" data-id="individual" tabindex="0" role="button" aria-label="Proceso individual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text><text x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g>
+        <g class="node" data-id="grupal" tabindex="0" role="button" aria-label="Proceso grupal empresarial"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text><text x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal empresarial</text><text x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text><text x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g>
+        </g><text x="547" y="614" text-anchor="middle" font-size="12" fill="#465d60">Compañeros de empresa</text>
     </svg>
                 <div id="hero-guide" class="cycle-guide" role="dialog" aria-labelledby="hero-step-title" aria-describedby="hero-step-count hero-step-copy" hidden>
                     <div class="guide-title">
@@ -1540,31 +1520,16 @@
                 <figure
                     class="patient-preview-wrap"
                     aria-label="Vista ilustrativa del proceso clínico y sus sesiones dentro del perfil de pacientes de Verdme"
+                    aria-describedby="patient-preview-description"
                 >
-                    <div class="compact-preview">
-                        <strong>Sesiones de Alba</strong>
-                        <dl>
-                            <div>
-                                <dt>22 de octubre</dt>
-                                <dd>Sesión realizada · 10:00 a. m.</dd>
-                            </div>
-                            <div>
-                                <dt>21 de octubre</dt>
-                                <dd>Sesión realizada · 2:00 p. m.</dd>
-                            </div>
-                            <div>
-                                <dt>Próxima sesión</dt>
-                                <dd>Sin sesión programada</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <div class="scaled-preview-frame" data-design-width="1440"><div class="current-product-demo app-demo-detail app-demo-patient" aria-hidden="true"><aside class="app-demo-menu is-compact">
-        <div class="app-demo-brand"><svg class="app-demo-brand-mark" viewBox="0 0 200 210"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg><span class="app-demo-brand-copy"><strong>Verd<span>me</span></strong><small>SOFTWARE PARA PSICÓLOGOS</small></span><span class="app-demo-menu-toggle"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-panel"></use></svg></span></div>
+                    <div class="scaled-preview-frame"><div class="current-product-demo app-demo-detail app-demo-patient" aria-hidden="true"><aside class="app-demo-menu is-compact">
+        <div class="app-demo-brand"><svg class="app-demo-brand-mark" viewBox="0 0 200 210"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg><span class="app-demo-brand-copy"><strong class="verdme-wordmark">Verd<span>me</span></strong><small>SOFTWARE PARA PSICÓLOGOS</small></span><span class="app-demo-menu-toggle"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-panel"></use></svg></span></div>
         <div class="app-demo-menu-links"><span class="app-demo-menu-item " title="Agenda"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Agenda</span></span><span class="app-demo-menu-item is-active" title="Pacientes"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-person"></use></svg><span>Pacientes</span></span><span class="app-demo-menu-item " title="Procesos clínicos"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-process"></use></svg><span>Procesos clínicos</span></span><span class="app-demo-menu-item " title="Dashboard"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-grid"></use></svg><span>Dashboard</span></span><span class="app-demo-menu-item " title="Finanzas"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Finanzas</span></span></div>
         <div class="app-demo-menu-footer"><span class="app-demo-menu-item"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-settings"></use></svg><span>Ajustes</span><svg class="app-demo-icon app-demo-settings-chevron" viewBox="0 0 24 24"><use href="#demo-down"></use></svg></span><span class="app-demo-menu-item app-demo-logout"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-logout"></use></svg><span>Cerrar sesión</span></span></div>
     </aside><aside class="app-demo-context"><div class="app-demo-context-title"><span class="app-demo-leaf"></span><div><strong>Alba</strong><small>Desde septiembre de 2026</small></div></div><div class="app-demo-context-navigation"><div class="app-demo-context-label">Datos del paciente</div><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg><span>Información general</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-folder"></use></svg><span>Procesos vinculados</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-scale"></use></svg><span>Legal</span><em class="app-demo-warning">pendiente</em></span><div class="app-demo-context-label">Proceso clínico <em class="app-demo-status">Activo <svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-down"></use></svg></em></div><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Motivo de la consulta</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-brain"></use></svg><span>Estado clínico</span></span><span class="app-demo-context-item is-active"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Sesiones</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Notas clínicas</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-plan"></use></svg><span>Plan terapéutico</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Finanzas</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-grid"></use></svg><span>Historial</span></span></div><div class="app-demo-context-footer"><span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Buscar paciente</span><span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-plus"></use></svg>Registrar paciente</span></div></aside><div class="app-demo-main"><div class="app-demo-content"><div class="app-demo-section-head"><strong>Sesiones</strong><span class="app-demo-button"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-reschedule"></use></svg>Programar sesión</span></div><div class="app-demo-patient-summary"><div><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-clock"></use></svg><span><small>Última sesión</small><strong class="app-demo-text-link">22 oct. 2026</strong></span></div><div><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-reschedule"></use></svg><span><small>Siguiente sesión</small><strong>Sin sesión programada</strong></span></div></div><div class="app-demo-patient-sessions"><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>22/10/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>10:00 a. m. - 11:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>21/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>2:00 p. m. - 3:00 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>18/10/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>9:00 a. m. - 10:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>11/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>2:00 p. m. - 3:00 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>4/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>10:00 a. m. - 11:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>27/09/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>4:30 p. m. - 5:30 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div></div></div></div></div></div>
                     <figcaption class="patient-preview-caption">
                         Vista ilustrativa del proceso clínico y sus sesiones dentro de la ficha de un paciente.
+                        <span id="patient-preview-description" hidden>Ejemplo ficticio. En la ficha de Alba se ven las sesiones realizadas del 21 y 22 de octubre.</span>
                     </figcaption>
                 </figure>
             </div>
@@ -1602,28 +1567,12 @@
                     <figure
                         class="finance-preview-wrap"
                         aria-label="Vista ilustrativa de Finanzas y Cobros con navegación lateral, resumen y movimientos del mes"
+                        aria-describedby="finance-preview-description"
                     >
-                        <div class="compact-preview">
-                            <strong>Movimientos de octubre</strong>
-                            <dl>
-                                <div>
-                                    <dt>Ingresos registrados</dt>
-                                    <dd>$240.000</dd>
-                                </div>
-                                <div>
-                                    <dt>Pendiente de cobro</dt>
-                                    <dd>$120.000</dd>
-                                </div>
-                                <div>
-                                    <dt>Sesiones</dt>
-                                    <dd>2 pagadas · 1 pendiente</dd>
-                                </div>
-                            </dl>
-                        </div>
-                        <div class="scaled-preview-frame" data-design-width="1600">
+                        <div class="scaled-preview-frame">
                         <div class="current-product-demo app-demo-finance" aria-hidden="true">
                             <aside class="app-demo-menu is-compact">
-        <div class="app-demo-brand"><svg class="app-demo-brand-mark" viewBox="0 0 200 210"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg><span class="app-demo-brand-copy"><strong>Verd<span>me</span></strong><small>SOFTWARE PARA PSICÓLOGOS</small></span><span class="app-demo-menu-toggle"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-panel"></use></svg></span></div>
+        <div class="app-demo-brand"><svg class="app-demo-brand-mark" viewBox="0 0 200 210"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg><span class="app-demo-brand-copy"><strong class="verdme-wordmark">Verd<span>me</span></strong><small>SOFTWARE PARA PSICÓLOGOS</small></span><span class="app-demo-menu-toggle"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-panel"></use></svg></span></div>
         <div class="app-demo-menu-links"><span class="app-demo-menu-item " title="Agenda"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Agenda</span></span><span class="app-demo-menu-item " title="Pacientes"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-person"></use></svg><span>Pacientes</span></span><span class="app-demo-menu-item " title="Procesos clínicos"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-process"></use></svg><span>Procesos clínicos</span></span><span class="app-demo-menu-item " title="Dashboard"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-grid"></use></svg><span>Dashboard</span></span><span class="app-demo-menu-item is-active" title="Finanzas"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Finanzas</span></span></div>
         <div class="app-demo-menu-footer"><span class="app-demo-menu-item"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-settings"></use></svg><span>Ajustes</span><svg class="app-demo-icon app-demo-settings-chevron" viewBox="0 0 24 24"><use href="#demo-down"></use></svg></span><span class="app-demo-menu-item app-demo-logout"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-logout"></use></svg><span>Cerrar sesión</span></span></div>
     </aside>
@@ -1688,6 +1637,7 @@
 
                         <figcaption class="finance-preview-caption">
                             Vista ilustrativa de Finanzas y Cobros en Verdme. Datos ficticios.
+                            <span id="finance-preview-description" hidden>Octubre de 2026. Ingresos de 240.000 pesos y 120.000 pesos por cobrar. Dos sesiones pagadas y una pendiente de pago.</span>
                         </figcaption>
                     </figure>
                 </div>
@@ -1960,7 +1910,7 @@
           <path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/>
           <path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/>
         </svg>
-            <h2 id="closing-title">Comenzar con Verdme</h2>
+            <h2 id="closing-title">Comenzar con <span class="verdme-wordmark">Verd<span>me</span></span></h2>
             <p>Crea tu cuenta para tu práctica independiente o conversa con un asesor sobre lo que necesita tu equipo.</p>
             <div class="actions">
                 <a class="action" href="https://app.verdme.com/signup" data-login-link>Crear mi cuenta</a
@@ -1981,7 +1931,7 @@
                 <div>
                     <a class="footer-brand" href="#inicio" aria-label="Verdme, volver al inicio">
                         <svg viewBox="0 0 200 210" aria-hidden="true"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg>
-                        <span>Verd<span class="footer-brand-accent">me</span></span>
+                        <span class="verdme-wordmark">Verd<span>me</span></span>
                     </a>
                     <p class="footer-copy">Gestión clínica para psicólogos independientes y centros de atención psicológica.</p>
                 </div>
@@ -2054,30 +2004,26 @@
         (() => {
             const frames = [...document.querySelectorAll('.scaled-preview-frame')];
             if (!frames.length) return;
-            const measuredWidths = new WeakMap();
-
             const updateFrame = (frame) => {
-                const designWidth = Number(frame.dataset.designWidth);
                 const canvas = frame.firstElementChild;
-                const width = frame.clientWidth;
-                if (!designWidth || !canvas || !width || measuredWidths.get(frame) === width) return;
-                measuredWidths.set(frame, width);
+                if (!frame.clientWidth || !canvas.offsetWidth) return;
 
-                frame.style.setProperty('--preview-design-width', `${designWidth}px`);
-                frame.classList.add('is-scaled');
-                const scale = Math.min(1, width / designWidth);
+                const scale = Math.min(1, frame.clientWidth / canvas.offsetWidth);
                 frame.style.setProperty('--preview-scale', scale);
                 frame.style.height = `${canvas.offsetHeight * scale}px`;
+                frame.classList.add('is-scaled');
             };
 
             frames.forEach(updateFrame);
             if ('ResizeObserver' in window) {
-                const observer = new ResizeObserver((entries) => {
-                    entries.forEach(({ target }) => updateFrame(target));
-                });
-                frames.forEach((frame) => observer.observe(frame));
+                for (const frame of frames) {
+                    const observer = new ResizeObserver(() => updateFrame(frame));
+                    observer.observe(frame);
+                    observer.observe(frame.firstElementChild);
+                }
             } else {
                 window.addEventListener('resize', () => frames.forEach(updateFrame));
+                document.fonts?.ready.then(() => frames.forEach(updateFrame));
             }
         })();
     </script>
@@ -2184,7 +2130,7 @@
                     guide.hidden = false;
                     positionGuide();
                     heading.focus({ preventScroll: true });
-                    if (!desktopLayout.matches) guide.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                    guide.scrollIntoView({ block: 'nearest', behavior: 'instant' });
                 }
                 function visit(index) {
                     setChip(null);
