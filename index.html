@@ -232,6 +232,9 @@
         .nav-mobile[open] summary .glyph { transform: rotate(180deg); }
         .nav-mobile-panel { position: absolute; top: 100%; right: 0; width: 16rem; max-height: calc(100dvh - 77px); overflow: auto; padding: .6rem; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface); box-shadow: 0 15px 36px rgb(23 60 59 / 13%); }
         .menu-link { display: flex; justify-content: flex-start; border-radius: 6px; padding: .55rem .8rem; }
+        @media (min-width: 921px) {
+            .menu-link.has-desktop-shortcut { display: none; }
+        }
         .menu-link:hover { background: var(--paper-100); }
         .account-link { padding-left: clamp(.5rem, 2vw, 1.5rem); border-left: 1px solid var(--line-soft); }
         .login-navigation-status { position: fixed; z-index: 15; top: 5rem; right: 1rem; background: var(--surface); padding: .7rem 1rem; border: 1px solid var(--line-soft); border-radius: 12px; }
@@ -248,26 +251,21 @@
         .clinical-network figcaption strong, .clinical-network figcaption small { display: block; }
         .clinical-network figcaption strong { font-size: 1.2rem; }
         .clinical-network > svg { display: block; width: 100%; height: auto; }
+        .hero .clinical-network > svg { margin-top: .75rem; }
         @media (min-width: 741px) {
             .hero-grid { width: min(calc(100% - var(--gutter) * 2), 1320px); padding-block: clamp(.75rem, 2svh, 1.5rem); }
-            .clinical-network > svg { max-height: clamp(420px, calc(100svh - var(--nav-height) - 14rem), 700px); }
+            .hero .clinical-network > svg { max-height: clamp(460px, calc(100svh - var(--nav-height) - 10rem), 760px); }
         }
         .clinical-network .wire { fill: none; stroke-width: 2; }
         .clinical-network .pulse { fill: none; stroke-width: 3; stroke-dasharray: 5 110; stroke-linecap: round; animation: clinical-travel 4s linear 1; }
-        .clinical-network[data-motion] .pulse { animation-iteration-count: infinite; }
-        .clinical-network[data-motion="paused"] .pulse { animation-play-state: paused; }
+        .hero .clinical-network .pulse { animation-iteration-count: infinite; }
         .clinical-network .edge.muted .pulse { display: none; }
-        .network-motion { margin-left: auto; min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--sage-700); font: inherit; cursor: pointer; }
-        .network-motion:hover { background: var(--paper-50); }
         @keyframes clinical-travel { to { stroke-dashoffset: -230; } }
         .clinical-network .node { cursor: pointer; }
         .clinical-network .node:focus-visible .outline, .clinical-network .node[aria-pressed="true"] .outline { stroke: #173c3b; stroke-width: 4; }
         .clinical-network .muted { opacity: .26; }
-        .clinical-network .network-detail { color: var(--sage-700); font-size: .95rem; margin-top: .65rem; }
         .hero .clinical-network { position: relative; }
-        .hero .network-motion { float: right; }
-        .hero .clinical-network::after { content: ""; display: block; clear: both; }
-        @media (prefers-reduced-motion: reduce) { .clinical-network .pulse, .network-motion { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .clinical-network .pulse { display: none; } }
         @media (max-width: 520px) {
             .clinical-network .node text[font-weight] { font-size: 21px; }
             .clinical-network .node text[font-size="10"], .clinical-network .node text[font-size="11"] { display: none; }
@@ -275,6 +273,16 @@
         }
         figcaption { margin-top: .65rem; color: var(--ink-700); font-size: .85rem; line-height: 1.4; }
 
+        .patient-showcase { width: min(calc(100% - var(--gutter) * 2), 1400px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; gap: clamp(20px, 3vw, 48px); }
+        .patient-preview-wrap { margin: 0; }
+        @media (max-width: 1000px) {
+            .patient-showcase { grid-template-columns: minmax(0, 1fr); }
+            .patient-showcase .copy { max-width: 62ch; }
+        }
+        @media (scripting: enabled) and (max-width: 900px) {
+            .patient-preview-wrap .compact-preview + .scaled-preview-frame { display: block; }
+            .patient-preview-wrap .compact-preview { display: none; }
+        }
         .compact-preview { display: none; }
         @media (max-width: 900px), (scripting: none) {
             .compact-preview + .scaled-preview-frame { display: none; }
@@ -371,6 +379,18 @@
         .guide-count { display: block; margin-bottom: .3rem; color: var(--sage-700); font-size: .85rem; }
         .cycle-map.is-touring .node[aria-pressed="true"] { outline: 3px solid #527c68; outline-offset: 3px; }
         .guide-heading { display: block; color: var(--sage-900); }
+        .payment-methods { margin-block: 1rem; }
+        .payment-methods p { margin: 0 0 .5rem; font-size: .88rem; color: var(--sage-700); }
+        .payment-methods ul { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+        .payment-methods li { max-width: 100%; padding: .22rem .65rem; border-radius: 1rem; background: #e8f1ed; color: var(--sage-900); font-size: .84rem; line-height: 1.4; }
+        .practice-chips { display: flex; align-items: center; justify-content: space-around; gap: 2px; margin-top: .75rem; padding: 3px; border-radius: 14px; background: #eaf0ed; overflow-x: auto; }
+        .practice-chips button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: .3em; padding: .25rem .3em; min-height: 36px; border: 0; border-radius: 11px; color: var(--sage-900); background: transparent; font: inherit; font-size: clamp(.75rem, 1vw, .88rem); font-weight: 600; white-space: nowrap; cursor: pointer; }
+        .practice-chips button:hover, .practice-chips button[aria-expanded="true"] { background: #fff; box-shadow: 0 1px 3px #173c3b20; }
+        .practice-chips button:focus-visible { outline: 2px solid #416e66; outline-offset: -2px; }
+        .practice-chips span { font-weight: 400; color: #526e65; }
+        .cycle-guide.is-chip { position: absolute; margin: 0; width: min(19rem, calc(100% - 16px)); }
+        .cycle-guide.is-chip::after { content: ""; position: absolute; bottom: -5px; left: var(--chip-tip); width: 8px; height: 8px; background: var(--surface); border: solid var(--line-strong); border-width: 0 1px 1px 0; transform: translateX(-50%) rotate(45deg); }
+        .cycle-guide.is-chip .guide-actions, .cycle-guide.is-chip .guide-count { display: none; }
         .guide-copy { margin-block: .4rem .6rem; color: var(--sage-700); }
         .guide-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
         .guide-actions button { min-height: 44px; padding: .4rem .8rem; font: inherit; border-radius: 9px; border: 1px solid var(--line-strong); color: var(--sage-900); background: var(--surface); cursor: pointer; }
@@ -401,6 +421,7 @@
         .security-section { padding: var(--section-space) var(--gutter); }
         .security-container { width: min(100%, 1216px); margin-inline: auto; }
         .security-list li { border-color: var(--line-soft); }
+        .security-list li:first-child { border-top: 0; }
         .security-list-icon { background: var(--paper-50); color: var(--sage-900); }
         .security-list p { margin-top: .25rem; color: var(--ink-700); }
         .story-closing { padding: var(--section-space) var(--gutter); text-align: center; background: #e5eeea; }
@@ -453,7 +474,7 @@
 /* Dos opciones comerciales; composición de index-propuesta-4, paleta de la landing. */
         .pricing-section {
 
-            padding:clamp(3.5rem,7vh,5rem) 1rem;
+            padding:clamp(16px,3vh,32px) var(--gutter);
             display:flex;
             align-items:center;
             border-top:1px solid var(--line-soft);
@@ -471,7 +492,7 @@
             --plan-muted:var(--ink-700);
             --plan-accent:var(--sage-700);
             min-width:0;
-            padding:clamp(22px,3vw,36px);
+            padding:clamp(16px,2vw,26px);
             display:flex;
             flex-direction:column;
             border:1px solid var(--line-soft);
@@ -483,10 +504,10 @@
         .pricing-card.is-team { --plan-surface:var(--sage-900); --plan-ink:#EAF1EF; --plan-muted:#C4D4D2; --plan-accent:#B4C7C6; border-color:var(--sage-900); }
         .pricing-card h3 { margin:0 0 6px; color:var(--plan-ink); font-size:1.75rem; font-weight:600; letter-spacing:-.025em; line-height:1.2; }
         .pricing-audience { margin:0; color:var(--plan-muted); font-size:1rem; line-height:1.5; }
-        .pricing-amount { margin:22px 0 6px; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:var(--plan-ink); line-height:1.2; }
+        .pricing-amount { margin:14px 0 4px; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:var(--plan-ink); line-height:1.2; }
         .pricing-amount strong { font-size:clamp(2.2rem,4.2vw,3rem); font-weight:600; letter-spacing:-.04em; }
         .pricing-amount span { color:var(--plan-muted); font-size:1rem; }
-        .pricing-features { margin:20px 0 22px; padding:0; display:grid; gap:10px; list-style:none; }
+        .pricing-features { margin:14px 0 18px; padding:0; display:grid; gap:7px; list-style:none; }
         .pricing-features li { display:flex; align-items:flex-start; gap:10px; color:var(--plan-ink); font-size:1rem; line-height:1.45; }
         .pricing-features svg { width:20px; height:20px; margin-top:2px; flex:none; fill:none; stroke:var(--plan-accent); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
         .pricing-terms { margin:0 0 22px; color:var(--plan-muted); font-size:.9rem; line-height:1.55; }
@@ -501,105 +522,58 @@
         .pricing-legal-links { display:flex; flex-wrap:wrap; gap:4px 20px; }
         .pricing-legal a { display:inline-flex; align-items:center; min-width:44px; min-height:44px; max-width:100%; padding-block:8px; color:var(--sage-900); text-underline-offset:.2em; }
         .pricing-legal a:focus-visible { outline:2px solid var(--sage-700); outline-offset:3px; }
+        .pricing-switch { display:none; }
+        .pricing-legal { margin-top:12px; }
+        .pricing-legal summary { width:fit-content; cursor:pointer; padding-block:6px; }
         @media (max-width:720px) {
+            .pricing-heading { margin-bottom:12px; }
+            .pricing-switch { display:flex; gap:1rem; padding:0; border:0; margin:0 0 12px; }
+            .pricing-switch legend { position:absolute; clip-path:inset(50%); }
+            .pricing-switch label { display:flex; align-items:center; gap:.35rem; cursor:pointer; min-height:36px; }
+            .pricing-switch input { accent-color:var(--sage-900); }
             .pricing-plans { grid-template-columns:1fr; }
-        }
-        @media (max-width:600px) {
-            .pricing-heading { margin-bottom:1.5rem; }
-            .pricing-card { padding:24px; }
+            .pricing-shell:has(input[value="basic"]:checked) .is-team,
+            .pricing-shell:has(input[value="team"]:checked) .pricing-card:not(.is-team) { display:none; }
         }
 
-.rda-section {
-
-            padding: clamp(48px, 7vh, 88px) clamp(18px, 4vw, 52px);
-            display: grid;
-            align-items: center;
-            border-top: 1px solid var(--line-soft);
-            background: var(--paper-100);
-        }
-        .rda-shell { width: min(100%, 1180px); min-width: 0; margin-inline: auto; }
-        .rda-heading {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: end;
-            gap: 10px clamp(32px, 5vw, 80px);
-            margin-bottom: clamp(24px, 3vw, 40px);
-        }
-        .rda-heading .section-kicker { grid-column: 1 / -1; margin: 0; }
-        .rda-heading h2 {
-            max-width: 22ch;
-            margin: 0;
-            color: var(--sage-900);
-            font-size: var(--heading-section);
-            font-weight: 600;
-            line-height: 1.12;
-            letter-spacing: -.035em;
-            text-wrap: balance;
-        }
-        .rda-heading > p:last-child {
-            max-width: 53ch;
-            margin: 0;
-            color: var(--ink-700);
-            font-size: clamp(1rem, 1.45vw, 1.125rem);
-            line-height: 1.6;
-        }
-        .rda-columns {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            border: 1px solid var(--line-strong);
-            border-radius: 20px;
-            overflow: hidden;
-            background: var(--surface);
-        }
-        .rda-data { min-width: 0; padding: clamp(24px, 3vw, 40px); }
-        .rda-data:first-child { background: var(--paper-50); }
-        .rda-data + .rda-data { border-inline-start: 1px solid var(--line-strong); }
-        .rda-data-heading { display: flex; align-items: center; gap: 14px; }
-        .rda-data-heading svg {
-            box-sizing: border-box;
-            flex: none;
-            width: 44px;
-            height: 44px;
-            padding: 10px;
-            border: 1px solid var(--line-strong);
-            border-radius: 12px;
-            background: var(--surface);
-            fill: none;
-            stroke: var(--sage-900);
-            stroke-width: 1.65;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .rda-data h3 {
-            margin: 0;
-            color: var(--sage-900);
-            font-size: clamp(1.25rem, 1.9vw, 1.55rem);
-            font-weight: 600;
-            line-height: 1.2;
-            letter-spacing: -.025em;
-        }
-        .rda-data ul { margin: 22px 0 0; padding: 0; list-style: none; }
-        .rda-data li { padding-block: 13px; border-top: 1px solid var(--line-strong); }
+        .rda-section { min-height: calc(100svh - var(--nav-height)); display: grid; align-items: center; padding: clamp(16px, 3vh, 32px) var(--gutter); background: var(--paper-100); }
+        .rda-shell { width: min(100%, 1080px); margin-inline: auto; }
+        .rda-heading { max-width: 64ch; margin-bottom: clamp(16px, 2.5vh, 26px); }
+        .rda-heading .section-kicker { margin: 0 0 .45rem; }
+        .rda-heading h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.6rem); line-height: 1.08; letter-spacing: -.035em; color: var(--sage-900); text-wrap: balance; }
+        .rda-heading > p:last-child { margin: .6rem 0 0; color: var(--ink-700); }
+        .rda-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+        .rda-data { padding: clamp(16px, 2vw, 26px); border-radius: 18px; background: #e8f1ed; }
+        .rda-data + .rda-data { background: #f5eee4; }
+        .rda-data-heading { display: flex; align-items: center; gap: 12px; }
+        .rda-data-heading svg { width: 38px; height: 38px; padding: 8px; flex: none; background: #ffffffbf; border-radius: 12px; fill: none; stroke: var(--sage-900); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+        .rda-data h3 { margin: 0; font-size: 1.25rem; color: var(--sage-900); }
+        .rda-data ul { margin: 12px 0 0; padding: 0; list-style: none; }
+        .rda-data li { padding: 8px 0; border-top: 1px solid #173c3b26; }
         .rda-data li:last-child { padding-bottom: 0; }
-        .rda-data h4 { margin: 0; color: var(--ink-900); font-size: 1rem; font-weight: 600; line-height: 1.4; }
-        .rda-data li p { margin: 3px 0 0; color: var(--sage-700); font-size: 1rem; line-height: 1.5; }
-        .rda-scope {
-            max-width: 92ch;
-            margin: 20px 0 0;
-            color: var(--ink-700);
-            font-size: 1rem;
-            line-height: 1.55;
-        }
-        .rda-scope strong { color: var(--sage-900); font-weight: 600; }
-        @media (max-width: 860px) {
-            .rda-heading { grid-template-columns: 1fr; gap: 12px; }
-            .rda-heading > p:last-child { max-width: 65ch; }
-        }
+        .rda-data h4, .rda-data li p { margin: 0; font-size: 1rem; line-height: 1.4; }
+        .rda-data li p, .rda-scope { color: var(--ink-700); }
+        .rda-scope { margin: 12px 0 0; font-size: .94rem; }
+        .rda-picker { display: none; }
         @media (max-width: 700px) {
-            .rda-columns { grid-template-columns: 1fr; border-radius: 16px; }
-            .rda-data { padding: 22px 20px; }
-            .rda-data + .rda-data { border-inline-start: 0; border-top: 1px solid var(--line-strong); }
-            .rda-data ul { margin-top: 16px; }
+            .rda-columns { grid-template-columns: 1fr; }
+            .rda-picker { display: flex; gap: 4px; width: fit-content; margin: 0 0 10px; padding: 3px; border: 0; border-radius: 12px; background: #e1e9e5; }
+            .rda-picker legend, .rda-picker input { position: absolute; clip-path: inset(50%); }
+            .rda-picker label { padding: 7px 14px; border-radius: 9px; cursor: pointer; }
+            .rda-picker label:has(:checked) { background: white; color: var(--sage-900); font-weight: 600; }
+            .rda-picker label:focus-within { outline: 2px solid var(--sage-700); }
+            .rda-shell:has(#rda-view-patient:checked) .rda-data:last-child,
+            .rda-shell:has(#rda-view-session:checked) .rda-data:first-child { display: none; }
+        }
+
+        @media (max-width: 700px) and (max-height: 740px) {
+            .rda-section { padding-block: 10px; }
+            .rda-heading { margin-bottom: 10px; }
+            .rda-data { padding: 14px; }
+            .rda-data li { padding-block: 3px; }
+            .rda-data h4, .rda-data li p { display: inline; font-size: .94rem; }
+            .rda-data h4::after { content: " · "; }
+            .rda-scope { margin-top: 8px; line-height: 1.35; }
         }
 
 /* Vistas ilustrativas del producto */
@@ -1354,21 +1328,20 @@
             <span class="logo-wordmark">Verd<span>me</span></span>
         </a>
         <details class="nav-mobile">
-            <summary aria-label="Menú de funcionalidades">
-                <span>Funcionalidades</span
+            <summary aria-label="Menú de navegación">
+                <span>Menú</span
                 ><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-down"></use></svg>
             </summary>
             <div class="nav-mobile-panel">
                 <a class="menu-link" href="#procesos">Procesos clínicos</a>
+                <a class="menu-link has-desktop-shortcut" href="#centros">Para equipos y clínicas</a>
                 <a class="menu-link" href="#pacientes">Pacientes y agenda</a>
-                <a class="menu-link" href="#finanzas">Finanzas</a>
-                <a class="menu-link" href="#cobros">Pagos online</a>
-                <a class="menu-link" href="#datos-rda">Datos para RDA</a>
-                <a class="menu-link" href="#centros">Para clínicas y equipos</a>
+                <a class="menu-link" href="#finanzas">Finanzas y cobros</a>
+                <a class="menu-link" href="#datos-rda">Datos para el RDA</a>
                 <a class="menu-link" href="#seguridad">Seguridad</a>
-                <a class="menu-link" href="#planes">Planes</a>
+                <a class="menu-link has-desktop-shortcut" href="#planes">Planes</a>
                 <a class="menu-link" href="#preguntas">Preguntas frecuentes</a>
-                <a class="menu-link" href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a>
+                <a class="menu-link has-desktop-shortcut" href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a>
                 <a
                     class="menu-link"
                     href="https://wa.me/573156269673?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20para%20conocer%20Verdme%20y%20resolver%20algunas%20dudas."
@@ -1378,7 +1351,7 @@
                 >
             </div>
         </details>
-        <a class="desktop-link" href="#centros">Para clínicas y equipos</a>
+        <a class="desktop-link" href="#centros">Para equipos y clínicas</a>
         <a class="desktop-link" href="#planes">Planes</a>
         <a class="desktop-link account-link" href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a>
         <a class="action nav-register" href="https://app.verdme.com/signup" data-login-link>Crear cuenta</a>
@@ -1389,12 +1362,12 @@
     <header class="hero" id="inicio">
         <div class="shell hero-grid">
             <div class="hero-copy">
-                <p class="kicker">Para psicólogos, equipos y clínicas</p>
+                <p class="kicker">Para psicólogos independientes, equipos y clínicas</p>
                 <h1>Pensado para todas las necesidades de tu práctica profesional</h1>
                 <p class="lead">Más que un software, Verdme te ofrece una gestión integral que tiene en cuenta las particularidades de la atención psicológica.</p>
                 <div class="actions">
                     <a class="action" href="https://app.verdme.com/signup" data-login-link>Soy profesional independiente</a
-                    ><a class="action secondary" href="#centros">Tengo una clínica o equipo</a>
+                    ><a class="action secondary" href="#centros">Tengo una clínica o un equipo</a>
                 </div>
                 <a class="text-link" href="#procesos"
                     >Ver cómo funciona
@@ -1404,8 +1377,9 @@
             <figure id="procesos" class="clinical-network" aria-labelledby="network-title">
     <figcaption><span><strong id="network-title">Un psicólogo, tres procesos clínicos</strong><small>Ejemplo con datos ficticios</small></span>
         <button type="button" class="cycle-play" hidden>Iniciar visita guiada</button></figcaption>
-    <svg viewBox="0 0 660 620" role="group" aria-label="Relaciones clínicas entre Daniel, sus pacientes y sus procesos">
+    <svg viewBox="0 0 660 620" role="group" aria-label="Daniel, sus pacientes y sus tres procesos clínicos">
         <defs><clipPath id="red-retrato"><circle r="33"/></clipPath></defs>
+        <rect x="7" y="181" width="646" height="132" rx="18" fill="#edf2ef" aria-hidden="true"/>
         <g class="edge" data-links="ana lorena"><path d="M158 420 H285" stroke="#a7aaa7" stroke-dasharray="4 5" fill="none"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#687978">Madre e hija</text></g>
         <g class="edge" data-links="psicologo familia"><path class="wire" d="M330 102 C330 155 113 135 113 205" stroke="#173c3b"/><path class="pulse" d="M330 102 C330 155 113 135 113 205" stroke="#173c3b"/></g>
         <g class="edge" data-links="psicologo individual"><path class="wire" d="M330 102 V205" stroke="#173c3b"/><path class="pulse" d="M330 102 V205" stroke="#173c3b"/></g>
@@ -1423,25 +1397,31 @@
         <g class="node" data-id="carlos" tabindex="0" role="button" aria-label="Carlos" transform="translate(455 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#8096ad"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d6a182"/><ellipse cy="-7" rx="13" ry="18" fill="#d6a182"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#393331"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Carlos</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
         <g class="node" data-id="sofia" tabindex="0" role="button" aria-label="Sofía" transform="translate(547 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#382b25"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#c78f70"/><ellipse cy="-7" rx="13" ry="18" fill="#c78f70"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#382b25"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Sofía</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
         <g class="node" data-id="david" tabindex="0" role="button" aria-label="David" transform="translate(625 547)"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#e8b99a"/><ellipse cy="-7" rx="13" ry="18" fill="#e8b99a"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#594537"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">David</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g>
-        <g class="node" data-id="familia" tabindex="0" role="button" aria-label="Proceso Familiar"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#b38361">PROCESO CLÍNICO</text><text x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text><text x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text><text x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g>
-        <g class="node" data-id="individual" tabindex="0" role="button" aria-label="Proceso Individual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#4b8b76">PROCESO CLÍNICO</text><text x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text><text x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g>
-        <g class="node" data-id="grupal" tabindex="0" role="button" aria-label="Proceso Grupal empresarial"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#7886ad">PROCESO CLÍNICO</text><text x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal empresarial</text><text x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text><text x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g><text x="547" y="614" text-anchor="middle" font-size="12" fill="#687978">Compañeros de empresa</text>
+        <g data-node-group="procesos-clinicos" role="group" aria-label="Procesos clínicos">
+        <g class="node" data-id="familia" tabindex="0" role="button" aria-label="Proceso familiar"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#b38361">PROCESO CLÍNICO</text><text x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text><text x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text><text x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g>
+        <g class="node" data-id="individual" tabindex="0" role="button" aria-label="Proceso individual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#4b8b76">PROCESO CLÍNICO</text><text x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text><text x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text><text x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g>
+        <g class="node" data-id="grupal" tabindex="0" role="button" aria-label="Proceso grupal empresarial"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#7886ad">PROCESO CLÍNICO</text><text x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal empresarial</text><text x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text><text x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g>
+        </g><text x="547" y="614" text-anchor="middle" font-size="12" fill="#687978">Compañeros de empresa</text>
     </svg>
-                <div class="cycle-guide" role="dialog" aria-labelledby="hero-step-title" aria-describedby="hero-step-count hero-step-copy" hidden>
+                <div id="hero-guide" class="cycle-guide" role="dialog" aria-labelledby="hero-step-title" aria-describedby="hero-step-count hero-step-copy" hidden>
                     <div class="guide-title">
                         <div><span class="guide-count" id="hero-step-count"></span>
                     <strong class="guide-heading" id="hero-step-title" tabindex="-1"></strong></div>
                         <button type="button" class="guide-exit" aria-label="Cerrar visita" title="Cerrar visita"><span aria-hidden="true">×</span></button>
                     </div>
-                    <p class="guide-copy" id="hero-step-copy"></p>
+                    <p class="guide-copy" id="hero-step-copy" aria-live="polite"></p>
                     <div class="guide-actions">
                         <button type="button" class="guide-back">Anterior</button>
                         <button type="button" class="guide-next">Siguiente</button>
                     </div>
                 </div>
-    <button class="network-motion" type="button" aria-label="Pausar animación" title="Pausar animación" hidden>Ⅱ</button>
-    <p class="network-detail" aria-live="polite">Daniel atiende a Lorena en tres procesos. En el familiar participa con su hija Ana y en el grupal con Carlos, Sofía y David, compañeros de su empresa.</p>
-</figure>
+                <div class="practice-chips" role="group" aria-label="Funciones de la práctica">
+                    <button type="button" aria-expanded="false" aria-controls="hero-guide" data-description="Daniel registra los datos de Lorena y de cada consulta externa para el Resumen Digital de Atención (RDA)." aria-label="Datos para el RDA">RDA<span aria-hidden="true">+</span></button>
+                    <button type="button" aria-expanded="false" aria-controls="hero-guide" data-description="Carlos paga por PSE desde el enlace que le envía Daniel. Cuando se aprueba el pago, Verdme le avisa a Daniel, lo registra en Finanzas y muestra la sesión como pagada." aria-label="Pagos online">Pagos<span aria-hidden="true">+</span></button>
+                    <button type="button" aria-expanded="false" aria-controls="hero-guide" data-description="Lorena ha usado dos de las cinco sesiones de su paquete. Con el plan de pagos, Daniel puede ver cuándo vence la próxima cuota y cuánto queda por pagar. También puede fijar un valor por sesión u ofrecer una consulta sin cobro." aria-label="Paquetes de sesiones">Paquetes<span aria-hidden="true">+</span></button>
+                    <button type="button" aria-expanded="false" aria-controls="hero-guide" data-description="Al abrir Verdme, Daniel ve a quién atiende hoy y qué procesos siguen sin una próxima sesión programada. Antes de atender a Lorena, revisa su plan terapéutico y ajusta los objetivos y las intervenciones según sus avances." aria-label="Seguimiento clínico">Seguimiento<span aria-hidden="true">+</span></button>
+                </div>
+            </figure>
         </div>
     </header>
 
@@ -1450,9 +1430,9 @@
             <div class="copy">
                 <p class="kicker">Gestión del equipo</p>
                 <h2 id="centers-title">Para equipos y clínicas</h2>
-                <p>Crea roles según cómo trabaja tu centro. Para cada rol, tú eliges qué información puede consultar y qué tareas puede realizar. Después, asigna ese rol a las personas que lo necesitan.</p>
-                <p>Por ejemplo, puedes dar a recepción permiso para programar citas, a caja para registrar pagos y a los profesionales tratantes para consultar y actualizar los registros clínicos que les corresponden.</p>
-                <details class="disclosure team-capabilities"><summary>Qué puede gestionar el equipo</summary><ul class="centers-features">
+                <p>Crea roles según cómo trabaja tu centro. Tú eliges qué información pueden consultar y qué tareas pueden realizar las personas que tengan ese rol. Después, asigna ese rol a las personas que lo necesitan.</p>
+                <p>Por ejemplo, puedes permitir que el personal de recepción programe citas, que el personal de caja registre pagos y que los profesionales tratantes consulten y actualicen los registros clínicos que les corresponden.</p>
+                <details class="disclosure team-capabilities"><summary>¿Qué puede gestionar el equipo?</summary><ul class="centers-features">
                 <li>
                     <span class="centers-feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3M15 15h2"/></svg></span>
                     <div>
@@ -1478,7 +1458,7 @@
                     <div>
                         <h3>Pacientes y pagos del equipo</h3>
                         <p>
-                            Busca pacientes por nombre o documento, registra sus datos y los pagos de las sesiones del
+                            Busca pacientes por nombre o documento y registra sus datos y los pagos de las sesiones del
                             equipo.
                         </p>
                     </div>
@@ -1499,7 +1479,7 @@
                     href="https://wa.me/573156269673?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Verdme%20para%20mi%20cl%C3%ADnica%20o%20equipo."
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Solicitar demostración para mi clínica</a
+                    >Solicitar una demostración para mi clínica</a
                 >
             </div>
             <figure class="clinical-network team-cycle">
@@ -1550,14 +1530,11 @@
     </section>
 
     <section class="band tint" id="pacientes" aria-labelledby="patient-showcase-title">
-        <div class="shell split">
+        <div class="shell patient-showcase">
             <div class="copy">
-                <p class="kicker">Pacientes y agenda</p>
-                <h2 id="patient-showcase-title">Todos los procesos de un paciente, desde su ficha.</h2>
-                <p>
-                    Consulta sus datos de contacto y consentimientos. Abre el proceso que vas a retomar, revisa las sesiones
-                    anteriores y programa la siguiente con sus participantes.
-                </p>
+                <p class="kicker">Diseño de experiencia</p>
+                <h2 id="patient-showcase-title">Una plataforma intuitiva y fácil de usar.</h2>
+                <p>Desde la ficha de tu paciente puedes retomar lo trabajado en la última sesión y agendar la próxima cita.</p>
             </div>
             <div>
                 <figure
@@ -1585,7 +1562,7 @@
         <div class="app-demo-brand"><svg class="app-demo-brand-mark" viewBox="0 0 200 210"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg><span class="app-demo-brand-copy"><strong>Verd<span>me</span></strong><small>SOFTWARE PARA PSICÓLOGOS</small></span><span class="app-demo-menu-toggle"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-panel"></use></svg></span></div>
         <div class="app-demo-menu-links"><span class="app-demo-menu-item " title="Agenda"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Agenda</span></span><span class="app-demo-menu-item is-active" title="Pacientes"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-person"></use></svg><span>Pacientes</span></span><span class="app-demo-menu-item " title="Procesos clínicos"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-process"></use></svg><span>Procesos clínicos</span></span><span class="app-demo-menu-item " title="Dashboard"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-grid"></use></svg><span>Dashboard</span></span><span class="app-demo-menu-item " title="Finanzas"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Finanzas</span></span></div>
         <div class="app-demo-menu-footer"><span class="app-demo-menu-item"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-settings"></use></svg><span>Ajustes</span><svg class="app-demo-icon app-demo-settings-chevron" viewBox="0 0 24 24"><use href="#demo-down"></use></svg></span><span class="app-demo-menu-item app-demo-logout"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-logout"></use></svg><span>Cerrar sesión</span></span></div>
-    </aside><aside class="app-demo-context"><div class="app-demo-context-title"><span class="app-demo-leaf"></span><div><strong>Alba</strong><small>Desde septiembre del 2026</small></div></div><div class="app-demo-context-navigation"><div class="app-demo-context-label">Datos del paciente</div><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg><span>Información general</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-folder"></use></svg><span>Procesos vinculados</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-scale"></use></svg><span>Legal</span><em class="app-demo-warning">pendiente</em></span><div class="app-demo-context-label">Proceso clínico <em class="app-demo-status">Activo <svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-down"></use></svg></em></div><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Motivo de la consulta</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-brain"></use></svg><span>Estado clínico</span></span><span class="app-demo-context-item is-active"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Sesiones</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Notas clínicas</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-plan"></use></svg><span>Plan terapéutico</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Finanzas</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-grid"></use></svg><span>Historial</span></span></div><div class="app-demo-context-footer"><span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Buscar paciente</span><span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-plus"></use></svg>Registrar paciente</span></div></aside><div class="app-demo-main"><div class="app-demo-content"><div class="app-demo-section-head"><strong>Sesiones</strong><span class="app-demo-button"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-reschedule"></use></svg>Programar sesión</span></div><div class="app-demo-patient-summary"><div><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-clock"></use></svg><span><small>Última sesión</small><strong class="app-demo-text-link">22 oct 2026</strong></span></div><div><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-reschedule"></use></svg><span><small>Siguiente sesión</small><strong>Sin sesión programada</strong></span></div></div><div class="app-demo-patient-sessions"><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>22/10/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>10:00 a. m. - 11:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>21/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>2:00 p. m. - 3:00 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>18/10/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>9:00 a. m. - 10:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>11/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>2:00 p. m. - 3:00 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>4/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>10:00 a. m. - 11:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>27/09/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>4:30 p. m. - 5:30 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div></div></div></div></div></div>
+    </aside><aside class="app-demo-context"><div class="app-demo-context-title"><span class="app-demo-leaf"></span><div><strong>Alba</strong><small>Desde septiembre de 2026</small></div></div><div class="app-demo-context-navigation"><div class="app-demo-context-label">Datos del paciente</div><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg><span>Información general</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-folder"></use></svg><span>Procesos vinculados</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-scale"></use></svg><span>Legal</span><em class="app-demo-warning">pendiente</em></span><div class="app-demo-context-label">Proceso clínico <em class="app-demo-status">Activo <svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-down"></use></svg></em></div><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Motivo de la consulta</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-brain"></use></svg><span>Estado clínico</span></span><span class="app-demo-context-item is-active"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Sesiones</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Notas clínicas</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-plan"></use></svg><span>Plan terapéutico</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Finanzas</span></span><span class="app-demo-context-item "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-grid"></use></svg><span>Historial</span></span></div><div class="app-demo-context-footer"><span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Buscar paciente</span><span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-plus"></use></svg>Registrar paciente</span></div></aside><div class="app-demo-main"><div class="app-demo-content"><div class="app-demo-section-head"><strong>Sesiones</strong><span class="app-demo-button"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-reschedule"></use></svg>Programar sesión</span></div><div class="app-demo-patient-summary"><div><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-clock"></use></svg><span><small>Última sesión</small><strong class="app-demo-text-link">22 oct. 2026</strong></span></div><div><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-reschedule"></use></svg><span><small>Siguiente sesión</small><strong>Sin sesión programada</strong></span></div></div><div class="app-demo-patient-sessions"><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>22/10/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>10:00 a. m. - 11:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>21/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>2:00 p. m. - 3:00 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>18/10/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>9:00 a. m. - 10:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>11/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>2:00 p. m. - 3:00 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session "><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>4/10/2026</strong><em class="app-demo-session-status">REALIZADA</em></div><small>10:00 a. m. - 11:00 a. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div><div class="app-demo-patient-session needs-note"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><div><div class="app-demo-patient-session-title"><strong>27/09/2026</strong><em class="app-demo-session-status">REALIZADA</em><em class="app-demo-warning"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-note"></use></svg>SIN NOTA</em></div><small>4:30 p. m. - 5:30 p. m.<span><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-people"></use></svg>Alba</span></small></div><span class="app-demo-view-session"><svg class="app-demo-icon " viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg>Ver sesión</span></div></div></div></div></div></div>
                     <figcaption class="patient-preview-caption">
                         Vista ilustrativa del proceso clínico y sus sesiones dentro de la ficha de un paciente.
                     </figcaption>
@@ -1599,11 +1576,26 @@
             <div class="split">
                 <div class="copy">
                     <p class="kicker">Finanzas y cobros</p>
-                    <h2 id="finance-showcase-title">Cobra tus consultas y mantén tus finanzas conectadas.</h2>
+                    <h2 id="finance-showcase-title">Verdme integra el cobro online</h2>
                     <p>
-                        Genera un enlace de cobro para una sesión o un paquete y compártelo con tu paciente. En Finanzas
-                        puedes consultar los ingresos registrados y los saldos pendientes.
+                        Envía a tu paciente un enlace para pagar una sesión o un paquete. Cuando se aprueba el pago,
+                        Verdme lo registra en Finanzas para que veas cuánto has recibido y qué saldos quedan pendientes.
                     </p>
+                    <div class="payment-methods">
+                        <p id="payment-methods-label">Medios de pago según tu configuración de Wompi Colombia</p>
+                        <ul aria-labelledby="payment-methods-label">
+                            <li>Tarjetas de débito y crédito</li>
+                            <li>PSE</li>
+                            <li>Botón Bancolombia</li>
+                            <li>QR Bancolombia</li>
+                            <li>Nequi</li>
+                            <li>DaviPlata</li>
+                            <li>Efectivo en corresponsales de Bancolombia</li>
+                            <li>Puntos Colombia</li>
+                            <li>Crédito SU+Pay</li>
+                            <li>Compra ahora y paga después con Bancolombia</li>
+                        </ul>
+                    </div>
                     <a class="text-link" href="#planes">Conocer los planes</a>
                 </div>
                 <div>
@@ -1700,117 +1692,6 @@
                     </figure>
                 </div>
             </div>
-            <div id="cobros" class="payment-flow">
-                <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute; overflow: hidden;">
-            <defs>
-                <symbol id="wompi-symbol" viewBox="0 0 1001 997">
-                    <path d="M824.843 191.763V366.083C824.843 376.546 819.728 386.387 811.149 392.441L643.924 510.321C643.924 510.321 643.768 510.414 643.706 510.476C635.97 516.033 631.104 524.664 630.355 534.039C630.262 534.94 630.23 535.84 630.23 536.74V805.222C630.23 814.132 622.962 821.366 614.01 821.366H601.689C595.918 821.366 590.584 818.292 587.683 813.356L416.59 521.404C416.59 521.404 416.527 521.28 416.465 521.249C412.722 515.102 403.146 517.741 403.146 525.005V805.222C403.146 814.132 395.878 821.366 386.925 821.366H374.604C368.833 821.366 363.499 818.292 360.598 813.356L182.58 509.638C178.276 502.342 176.03 494.022 176.03 485.546V191.763C176.03 182.822 183.298 175.619 192.25 175.619H204.571C210.311 175.619 215.645 178.662 218.577 183.598L389.67 475.55C393.382 481.883 403.115 479.275 403.115 471.948V191.763C403.115 182.822 410.382 175.619 419.335 175.619H431.656C437.396 175.619 442.73 178.662 445.662 183.598L616.755 475.55C620.467 481.883 630.199 479.275 630.199 471.948V318.739C630.199 303.216 637.748 288.656 650.475 279.684L793.9 178.568C796.645 176.644 799.92 175.619 803.289 175.619H808.623C817.575 175.619 824.843 182.822 824.843 191.763Z" fill="#2C2A29"/>
-                </symbol>
-            </defs>
-        </svg>
-                <h3>Del cobro al registro del pago</h3>
-                <ol>
-                    <li><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span>Sesión registrada</span></li>
-                    <li><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-note"></use></svg><span>Enlace de cobro</span></li>
-                    <li><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-wallet"></use></svg><span>Pago en Wompi</span></li>
-                    <li><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-circle-check"></use></svg><span>Estado en Finanzas</span></li>
-                </ol>
-                <p>
-                    Conecta tu propia cuenta Wompi. El pago se procesa en esa cuenta y Verdme actualiza Finanzas con el
-                    estado reportado por Wompi. También puedes registrar pagos recibidos por otros medios.
-                </p>
-                <details class="disclosure">
-                    <summary>Ver un ejemplo de la pantalla de pago</summary>
-                    <div class="payments-visual">
-            <div class="scaled-preview-frame" data-design-width="780">
-                <div class="wompi-checkout" role="group" aria-label="Ejemplo de un checkout de Wompi generado desde Verdme por ciento veinte mil pesos">
-                <div class="checkout-layout">
-                    <div class="checkout-merchant">
-                        <svg class="wompi-symbol" role="img" aria-label="Wompi"><use href="#wompi-symbol"></use></svg>
-                        <div class="checkout-eyebrow">Pago a</div>
-                        <h3>TU NOMBRE AQUÍ</h3>
-                        <div class="merchant-info-pill"><b>✓</b> Información del comercio <span aria-hidden="true">⌄</span></div>
-                        <div class="merchant-concept">Cobro de servicios profesion...</div>
-                        <div class="merchant-managed">Cobro gestionado por Verdme</div>
-                    </div>
-
-                    <div class="checkout-payment">
-                        <span class="checkout-question">¿Cuánto vas a pagar?</span>
-                        <div class="checkout-amount-box">
-                            <span class="checkout-valid">✓</span>
-                            <strong class="checkout-amount">$120.000</strong>
-                            <span aria-hidden="true"></span>
-                        </div>
-
-                        <h4>¿Cómo quieres pagar?</h4>
-
-                        <span class="payment-group-label">Tarjetas</span>
-                        <div class="wompi-option">
-                            <span class="option-icon card-icon" aria-hidden="true"></span>
-                            <span class="option-copy">Tarjeta débito o crédito</span>
-                            <span class="option-partners" aria-label="Mastercard, Visa y American Express">
-                                <i class="mastercard" aria-hidden="true"></i>
-                                <b class="visa-brand">VISA</b>
-                                <b class="amex-brand">AM<br>EX</b>
-                            </span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-
-                        <span class="payment-group-label">Billeteras digitales</span>
-                        <div class="wompi-option">
-                            <span class="method-logo nequi-method" aria-hidden="true">N</span>
-                            <span class="option-copy">Nequi</span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-                        <div class="wompi-option">
-                            <span class="method-logo daviplata-method" aria-hidden="true">DAVI<br>plata</span>
-                            <span class="option-copy">DaviPlata</span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-
-                        <span class="payment-group-label">Transferencias</span>
-                        <div class="wompi-option">
-                            <span class="method-logo qr-method" aria-hidden="true"></span>
-                            <span class="option-copy">QR Interoperable<small>Usa tu app bancaria favorita</small></span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-                        <div class="wompi-option">
-                            <span class="method-logo" aria-hidden="true"><i class="bank-mark"></i></span>
-                            <span class="option-copy">Transferencia Bancolombia<small>Cuenta de ahorros o corriente</small></span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-                        <div class="wompi-option">
-                            <span class="method-logo" aria-hidden="true"><b class="pse-brand">pse</b></span>
-                            <span class="option-copy">PSE<small>Transferencia desde tu banco</small></span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-
-                        <span class="payment-group-label">Efectivo</span>
-                        <div class="wompi-option">
-                            <span class="option-icon cash-icon" aria-hidden="true"></span>
-                            <span class="option-copy">Corresponsales Bancolombia<small>Paga en punto físico</small></span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-
-                        <span class="payment-group-label">Créditos</span>
-                        <div class="wompi-option">
-                            <span class="option-icon credit-icon" aria-hidden="true"></span>
-                            <span class="option-copy">Bancolombia — Compra ahora, paga después</span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-                        <div class="wompi-option">
-                            <span class="method-logo" aria-hidden="true"><b class="sumas-brand">SU<br>MAS</b></span>
-                            <span class="option-copy">Su+Pay — Compra hoy, pagas luego</span>
-                            <span class="option-arrow" aria-hidden="true">›</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-            <p class="wompi-checkout-note">Ejemplo ilustrativo de la pantalla de pago. Los medios disponibles dependen de la configuración y disponibilidad del comercio.</p>
-        </div>
-                </details>
-            </div>
         </div>
     </section>
 
@@ -1820,10 +1701,14 @@
                 <p class="section-kicker">Registro clínico estructurado</p>
                 <h2 id="rda-title">Datos para el RDA, integrados en tu práctica.</h2>
                 <p>
-                    Registra y organiza información del Resumen Digital de Atención (RDA) de Paciente y de Consulta Externa
-                    desde las fichas y sesiones de Verdme.
+                    Registra datos para el Resumen Digital de Atención (RDA).
                 </p>
             </div>
+            <fieldset class="rda-picker">
+                <legend>Datos para el RDA</legend>
+                <label><input id="rda-view-patient" name="rda-view" type="radio" checked>Paciente</label>
+                <label><input id="rda-view-session" name="rda-view" type="radio">Consulta externa</label>
+            </fieldset>
             <div class="rda-columns">
                 <article class="rda-data" aria-labelledby="rda-patient-title">
                     <div class="rda-data-heading">
@@ -1848,42 +1733,39 @@
                 <article class="rda-data" aria-labelledby="rda-consultation-title">
                     <div class="rda-data-heading">
                         <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-note"></use></svg>
-                        <h3 id="rda-consultation-title">En la sesión de consulta externa</h3>
+                        <h3 id="rda-consultation-title">En la consulta externa</h3>
                     </div>
                     <ul>
                         <li>
-                            <h4>Ficha clínica por paciente y sesión</h4>
-                            <p>Notas y registros de cada participante, vinculados a su atención.</p>
+                            <h4>Notas por participante</h4>
+                            <p>Cada registro queda vinculado a su sesión.</p>
                         </li>
                         <li>
                             <h4>Diagnósticos, riesgos y alergias</h4>
-                            <p>Descripción y códigos de diagnóstico, factores de riesgo, alergias e intolerancias.</p>
+                            <p>Códigos diagnósticos, riesgos, alergias e intolerancias.</p>
                         </li>
                         <li>
-                            <h4>Otros registros de la atención</h4>
-                            <p>Información sobre incapacidades, formulación y órdenes, cuando corresponda a tu práctica.</p>
+                            <h4>Incapacidades, formulación y órdenes</h4>
+                            <p>Registra los detalles que correspondan a tu práctica.</p>
                         </li>
                     </ul>
                 </article>
             </div>
             <p class="rda-scope">
-                <strong>Registra a tu ritmo.</strong> Completa la información según tu criterio clínico y consulta el
-                historial de los registros clínicos estructurados. Cada integrante del equipo consulta o edita según los
-                permisos de cada bloque.
+                Guardado progresivo, historial de revisiones y permisos por bloque.
             </p>
         </div>
     </section>
 
 
 
-    <section class="security-section" id="seguridad">
+    <section class="security-section" id="seguridad" aria-labelledby="security-title">
         <div class="security-container">
             <div class="security-copy">
                 <p class="section-kicker">Seguridad en varios niveles</p>
-                <h2>Tu cuenta y tu información, bajo protección.</h2>
+                <h2 id="security-title">Protege el acceso a tu cuenta y a la información de tus pacientes.</h2>
                 <p>
-                    Configura los métodos de acceso a tu cuenta y revisa las sesiones abiertas. Verdme también cifra las
-                    notas clínicas, los detalles sensibles de pacientes y los archivos almacenados.
+                    Decide quién puede consultar o editar los registros clínicos de tu equipo. Si detectas un acceso que no reconoces, puedes revisarlo y cerrar la sesión desde Verdme.
                 </p>
             </div>
 
@@ -1893,8 +1775,8 @@
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4.8 6v5.2c0 4.5 2.8 8.2 7.2 9.8 4.4-1.6 7.2-5.3 7.2-9.8V6L12 3Z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></svg>
                     </span>
                     <div>
-                        <h3>Tu cuenta protegida</h3>
-                        <p>Configura passkey, contraseña o código TOTP según las opciones habilitadas para tu cuenta.</p>
+                        <h3>Acceso y recuperación de la cuenta</h3>
+                        <p>Configura una clave de acceso, una contraseña o códigos temporales de autenticación según las opciones de tu cuenta. Si pierdes el acceso, puedes iniciar su recuperación.</p>
                     </div>
                 </li>
                 <li>
@@ -1904,8 +1786,7 @@
                     <div>
                         <h3>Datos clínicos cifrados</h3>
                         <p>
-                            Las notas clínicas, los detalles sensibles de pacientes y los archivos almacenados se cifran para
-                            proteger su contenido.
+                            Verdme cifra las notas clínicas, los detalles sensibles de la ficha del paciente y los archivos que almacenas.
                         </p>
                     </div>
                 </li>
@@ -1914,11 +1795,24 @@
                         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M8 14l2 2 4-4M16 22h-8"/></svg>
                     </span>
                     <div>
-                        <h3>Control de tus sesiones</h3>
+                        <h3>Dispositivos y actividad de tu cuenta</h3>
                         <p>
-                            Revisa la actividad de tu cuenta y cierra o reporta sesiones sospechosas desde el centro de
-                            seguridad.
+                            Consulta el historial de accesos. Para cada sesión puedes revisar el dispositivo, el navegador, la ubicación aproximada, la última actividad y el nivel de riesgo indicado. Puedes cerrar una sesión activa o reportarla como sospechosa.
                         </p>
+                    </div>
+                </li>
+                <li>
+                    <span class="security-list-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#demo-user-check"></use></svg></span>
+                    <div>
+                        <h3>Permisos según la función</h3>
+                        <p>Tu centro puede autorizar a recepción a programar citas y a caja a registrar pagos. El acceso a las notas clínicas se concede por separado.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="security-list-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#demo-clock"></use></svg></span>
+                    <div>
+                        <h3>Historial de revisiones clínicas</h3>
+                        <p>Los registros clínicos estructurados conservan sus revisiones. Puedes definir por bloque quién puede consultar la información y quién puede editarla.</p>
                     </div>
                 </li>
             </ul>
@@ -1928,30 +1822,26 @@
     <section class="pricing-section" id="planes" aria-labelledby="pricing-title">
         <div class="pricing-shell">
             <div class="pricing-heading">
-                <p class="section-kicker">Planes y precios</p>
                 <h2 id="pricing-title">Elige cómo empezar.</h2>
-                <p>Basic para tu práctica independiente. Una propuesta a tu medida para el trabajo en equipo.</p>
             </div>
 
+            <fieldset class="pricing-switch">
+                <legend>Ver plan</legend>
+                <label><input type="radio" name="pricing-view" value="basic" checked> Basic</label>
+                <label><input type="radio" name="pricing-view" value="team"> Equipos</label>
+            </fieldset>
             <div class="pricing-plans">
                 <article class="pricing-card" aria-labelledby="pricing-basic-title">
                     <h3 id="pricing-basic-title">Basic</h3>
                     <p class="pricing-audience">Psicólogos independientes</p>
                     <p class="pricing-amount"><strong>$99.000</strong><span>COP / mes</span></p>
                     <ul class="pricing-features">
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Procesos clínicos individuales y con varios participantes</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Historia clínica</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Gestión de pacientes</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Gestión de agenda</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Cobros online a pacientes</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Módulo de finanzas</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Cifrado de datos clínicos y seguridad</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Acceso al sistema 24/7</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Pacientes y agenda de sesiones</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Procesos individuales, de pareja, familiares y grupales</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Historia clínica, notas y plan terapéutico</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Cobros online y seguimiento en Finanzas</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Datos clínicos cifrados y acceso 24/7</span></li>
                     </ul>
-                    <p class="pricing-terms">
-                        Cobro mensual recurrente, sin anualidad. Activas y cancelas desde Verdme. Sin permanencia,
-                        penalidades ni costos ocultos. Conservas el acceso hasta terminar el periodo pagado.
-                    </p>
                     <a class="action pricing-plan-action" href="https://app.verdme.com/signup" data-login-link
                         >Crear mi cuenta</a
                     >
@@ -1960,17 +1850,13 @@
                 <article class="pricing-card is-team" aria-labelledby="pricing-team-title">
                     <h3 id="pricing-team-title">Equipos</h3>
                     <p class="pricing-audience">Centros de atención psicológica</p>
-                    <p class="pricing-amount"><strong>A tu medida</strong><span>según las necesidades de tu equipo</span></p>
+                    <p class="pricing-amount"><strong>A tu medida</strong></p>
                     <ul class="pricing-features">
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Todo lo de Basic para cada psicólogo.</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Gestión centralizada de la agenda del equipo.</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Gestión centralizada de cobros y pagos.</span></li>
-                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Permisos personalizados para los usuarios vinculados.</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Basic para cada psicólogo</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Agenda compartida del equipo</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Cobros y pagos centralizados</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Roles y permisos según la función de cada persona</span></li>
                     </ul>
-                    <p class="pricing-terms">
-                        Cuéntanos cuántos profesionales integran tu equipo y qué necesitas organizar para preparar una
-                        propuesta acorde con tu forma de trabajar.
-                    </p>
                     <a
                         class="action pricing-plan-action"
                         href="https://wa.me/573156269673?text=Hola%2C%20quiero%20conocer%20Verdme%20para%20mi%20organizaci%C3%B3n%20y%20cotizar%20un%20plan%20para%20mi%20equipo."
@@ -1980,15 +1866,17 @@
                     >
                 </article>
             </div>
-            <div class="pricing-legal">
-                <p>Consulta las condiciones de Basic:</p>
+            <details class="pricing-legal">
+                <summary>Condiciones de Basic</summary>
+                <p>Cobro mensual recurrente, sin anualidad. Puedes activar y cancelar tu suscripción desde Verdme. Sin permanencia,
+                        penalidades ni costos ocultos. Conservas el acceso hasta terminar el periodo pagado.</p>
                 <div class="pricing-legal-links">
                     <a href="https://app.verdme.com/legal/subscriptions/v5/terms">Términos de la suscripción</a>
                     <a href="https://app.verdme.com/legal/subscriptions/v5/cancellation-refund"
                         >Cancelación y conservación de tu información</a
                     >
                 </div>
-            </div>
+            </details>
         </div>
     </section>
 
@@ -1999,12 +1887,12 @@
                 <details class="disclosure">
                     <summary>¿Puedo gestionar varios procesos con un mismo paciente?</summary>
                     <p>
-                        Sí. Desde su ficha puedes consultar los procesos vinculados y retomar las sesiones, notas y plan
-                        terapéutico de la intervención que corresponda.
+                        Sí. Desde su ficha puedes consultar los procesos vinculados y revisar las sesiones, las notas y el plan
+                        terapéutico de cada intervención.
                     </p>
                 </details>
                 <details class="disclosure">
-                    <summary>¿Puedo atender parejas, familias y grupos?</summary>
+                    <summary>¿Puedo atender a parejas, familias y grupos?</summary>
                     <p>
                         Sí. Vincula a los participantes a un mismo proceso. Cada uno conserva su propia ficha y puede
                         participar también en otras intervenciones.
@@ -2013,16 +1901,15 @@
                 <details class="disclosure">
                     <summary>¿Cómo recibo pagos de mis pacientes?</summary>
                     <p>
-                        Conecta tu cuenta Wompi con tus credenciales de integración y configura la URL de eventos. Después
-                        puedes compartir enlaces de cobro y consultar en Finanzas los pagos y estados reportados.
+                        Conecta tu cuenta de Wompi con tus credenciales de integración y configura la URL de eventos. Después
+                        puedes compartir enlaces de cobro y consultar en Finanzas los pagos y sus estados.
                     </p>
                 </details>
                 <details class="disclosure">
                     <summary>¿Qué información puedo registrar para el RDA?</summary>
-                    <p>
-                        Puedes registrar progresivamente datos de identificación, antecedentes y datos de consulta externa
-                        por paciente y sesión. El alcance es la captura de información para el Resumen Digital de Atención.
-                    </p>
+                    <p><strong>En la ficha del paciente</strong> reúnes los datos para el Resumen Digital de Atención (RDA): documento, nombres, fecha y lugar de nacimiento, contacto, residencia y aseguramiento. También puedes registrar problemas de salud, medicamentos y antecedentes familiares.</p>
+                    <p><strong>En cada consulta externa</strong> puedes registrar el diagnóstico principal y los diagnósticos relacionados, cada uno con su código, los factores de riesgo y las alergias o intolerancias con su estado y fecha de inicio. Según tu práctica, también puedes consignar las fechas y la duración de una incapacidad, la dosis, la vía de administración y la duración de cada tratamiento farmacológico, así como la descripción de los procedimientos ordenados.</p>
+                    <p><strong>En una sesión con varios participantes</strong> puedes abrir la ficha de cada persona y registrar sus notas y hallazgos por separado. Los registros clínicos estructurados conservan un historial de revisiones y el equipo puede consultarlos o editarlos según los permisos de cada bloque.</p>
                 </details>
                 <details class="disclosure">
                     <summary>¿Cómo se administran las agendas, los pacientes y los cobros del equipo?</summary>
@@ -2034,8 +1921,8 @@
                 <details class="disclosure">
                     <summary>¿Quién puede consultar la información clínica?</summary>
                     <p>
-                        El acceso depende de los permisos asignados. Por ejemplo, puedes habilitar a recepción para agendar y
-                        registrar pagos y reservar los registros clínicos a quienes tengan el permiso correspondiente.
+                        El acceso depende de los permisos asignados. Por ejemplo, puedes autorizar al personal de recepción a programar citas y
+                        registrar pagos, y reservar el acceso a los registros clínicos para quienes tengan el permiso correspondiente.
                     </p>
                 </details>
                 <details class="disclosure">
@@ -2082,7 +1969,7 @@
                     href="https://wa.me/573156269673?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Verdme%20para%20mi%20cl%C3%ADnica%20o%20equipo."
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Solicitar demostración para mi clínica</a
+                    >Solicitar una demostración para mi clínica</a
                 >
             </div>
         </div>
@@ -2126,6 +2013,10 @@
 
             document.addEventListener('click', (event) => {
                 if (menu.open && !menu.contains(event.target)) menu.open = false;
+            });
+
+            menu.addEventListener('focusout', (event) => {
+                if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
             });
 
             menu.querySelectorAll('.nav-mobile-panel a').forEach((link) => {
@@ -2196,8 +2087,6 @@
             function setupTour(figure, map, descriptions, route) {
                 const play = figure.querySelector('.cycle-play');
                 const nodes = figure.querySelectorAll('.node');
-                const summary = figure.querySelector('.network-detail');
-                const overview = summary?.textContent;
                 let anchor;
                 const guide = figure.querySelector('.cycle-guide');
                 const heading = guide.querySelector('.guide-heading');
@@ -2206,19 +2095,21 @@
                 let step = 0;
                 function show(id) {
                     const transversal = id === 'access' || id === 'director';
+                    const selectedGroup = figure.querySelector('.node[data-id="' + id + '"]')?.closest('[data-node-group]')?.dataset.nodeGroup;
                     const related = new Set([id]);
                     for (const edge of figure.querySelectorAll('.edge')) {
                         const links = edge.dataset.links.split(' ');
-                        const active = !id || links.includes(id);
+                        const active = !id || links.includes(id) || links.includes(selectedGroup);
                         edge.classList.toggle('muted', !transversal && !active);
                         if (active) links.forEach(link => related.add(link));
                     }
                     for (const node of nodes) {
-                        node.classList.toggle('muted', !!id && !transversal && !node.closest('.cycle-support') && !related.has(node.dataset.id));
+                        const group = node.closest('[data-node-group]')?.dataset.nodeGroup;
+                        const groupSelected = group && group !== selectedGroup && related.has(group);
+                        node.classList.toggle('muted', !!id && !transversal && !node.closest('.cycle-support') && !related.has(node.dataset.id) && !groupSelected);
                         node.setAttribute('aria-pressed', String(node.dataset.id === id));
                     }
                     figure.classList.toggle('is-exploring', !!id && !transversal);
-                    if (summary) summary.textContent = descriptions[id] || overview;
 
                 }
                 const desktopLayout = matchMedia(figure.matches('.team-cycle') ? '(min-width: 921px)' : '(min-width: 741px)');
@@ -2242,6 +2133,19 @@
                 shell.append(leader);
                 function positionGuide() {
                     if (guide.hidden || !anchor) return;
+                    if (guide.classList.contains('is-chip')) {
+                        if (guide.parentElement !== figure) originalSpot.after(guide);
+                        guide.classList.remove('is-lateral');
+                        leader.setAttribute('hidden', '');
+                        const box = figure.getBoundingClientRect();
+                        const chip = anchor.getBoundingClientRect();
+                        const center = chip.left + chip.width / 2 - box.left - figure.clientLeft;
+                        const left = Math.max(8, Math.min(center - guide.offsetWidth / 2, figure.clientWidth - guide.offsetWidth - 8));
+                        guide.style.left = left + 'px';
+                        guide.style.top = chip.top - box.top - figure.clientTop - guide.offsetHeight - 9 + 'px';
+                        guide.style.setProperty('--chip-tip', Math.max(10, Math.min(center - left, guide.offsetWidth - 10)) + 'px');
+                        return;
+                    }
                     const lateral = desktopLayout.matches;
                     if (lateral && guide.parentElement !== shell) shell.append(guide);
                     else if (!lateral && guide.parentElement !== figure) originalSpot.after(guide);
@@ -2270,7 +2174,20 @@
                 [shell, figure, guide].forEach(element => tourLayout.observe(element));
                 desktopLayout.addEventListener('change', positionGuide);
                 let opener = play;
+                const chips = figure.querySelectorAll('.practice-chips button');
+                figure.querySelector('.practice-chips')?.addEventListener('scroll', positionGuide, { passive: true });
+                function setChip(active) {
+                    guide.classList.toggle('is-chip', Boolean(active));
+                    for (const chip of chips) chip.setAttribute('aria-expanded', String(chip === active));
+                }
+                function revealGuide() {
+                    guide.hidden = false;
+                    positionGuide();
+                    heading.focus({ preventScroll: true });
+                    if (!desktopLayout.matches) guide.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                }
                 function visit(index) {
+                    setChip(null);
                     const id = route[index];
                     step = index;
                     anchor = map.querySelector('[data-id="' + id + '"]');
@@ -2283,11 +2200,24 @@
                     guide.querySelector('.guide-copy').textContent = descriptions[id];
                     back.disabled = step === 0;
                     next.textContent = step === route.length - 1 ? 'Finalizar visita' : 'Siguiente';
-                    positionGuide();
-                    heading.focus({ preventScroll: true });
-                    if (!desktopLayout.matches) guide.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                    revealGuide();
+                }
+                for (const chip of chips) {
+                    chip.addEventListener('click', () => {
+                        if (chip.getAttribute('aria-expanded') === 'true') return finish();
+                        opener = anchor = chip;
+                        setChip(chip);
+                        show('');
+                        play.hidden = false;
+                        map.classList.remove('is-touring');
+                        guide.querySelector('.guide-count').textContent = '';
+                        heading.textContent = chip.getAttribute('aria-label');
+                        guide.querySelector('.guide-copy').textContent = chip.dataset.description;
+                        revealGuide();
+                    });
                 }
                 function finish() {
+                    setChip(null);
                     guide.hidden = true;
                     leader.setAttribute('hidden', '');
                     map.classList.remove('is-touring');
@@ -2321,27 +2251,17 @@
             }
             function setupIndependentPractice(figure) {
                 const descriptions = {
-              "psicologo": "Daniel es el psicólogo tratante en los tres procesos de Lorena: familiar, individual y grupal.",
-              "lorena": "Lorena participa en un proceso familiar con Ana, un proceso individual y un proceso grupal con compañeros de su empresa.",
-              "ana": "Ana participa junto a su madre Lorena en el proceso familiar.",
-              "familia": "Ana y Lorena comparten un proceso de intervención familiar.",
-              "individual": "Lorena cuenta con un proceso independiente.",
-              "grupal": "Lorena, Carlos, Sofía y David participan en un proceso grupal.",
-              "carlos": "Carlos participa en el proceso grupal con Lorena y sus compañeros de empresa.",
-              "sofia": "Sofía participa en el proceso grupal con Lorena y sus compañeros de empresa.",
-              "david": "David participa en el proceso grupal con Lorena y sus compañeros de empresa."
-    };
-                const motion = figure.querySelector('.network-motion');
-                figure.dataset.motion = 'playing';
-                motion.addEventListener('click', () => {
-                    const pause = figure.dataset.motion === 'playing';
-                    figure.dataset.motion = pause ? 'paused' : 'playing';
-                    motion.textContent = pause ? '▷' : 'Ⅱ';
-                    motion.title = pause ? 'Reanudar animación' : 'Pausar animación';
-                    motion.setAttribute('aria-label', motion.title);
-                });
-                motion.hidden = false;
-                setupTour(figure, figure, descriptions, ['psicologo', 'lorena', 'familia', 'ana', 'individual', 'grupal', 'carlos', 'sofia', 'david']);
+                    psicologo: 'Daniel atiende a Lorena en tres procesos. Lorena comparte el proceso familiar con su hija Ana y el grupal con Carlos, Sofía y David, compañeros de su empresa.',
+                    lorena: 'Lorena participa en los tres procesos. Cada uno tiene sus propios objetivos, participantes y notas.',
+                    individual: 'En las sesiones individuales, Daniel y Lorena trabajan en los objetivos de su plan terapéutico.',
+                    familia: 'Daniel atiende a Lorena y a Ana juntas. Las notas del proceso familiar reúnen lo que trabajan como madre e hija.',
+                    ana: 'Ana es hija de Lorena y comparte con ella las sesiones del proceso familiar.',
+                    grupal: 'Daniel acompaña a cuatro compañeros de empresa en un mismo proceso grupal.',
+                    carlos: 'Carlos comparte las sesiones grupales con Lorena, Sofía y David.',
+                    sofia: 'Sofía participa en el mismo proceso grupal que sus compañeros de empresa.',
+                    david: 'David completa el grupo de cuatro participantes que se reúnen con Daniel.'
+                };
+                setupTour(figure, figure, descriptions, Object.keys(descriptions));
             }
             function setupTeam(figure) {
                 const descriptions = {
