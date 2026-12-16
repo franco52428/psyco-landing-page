@@ -2,6 +2,10 @@
 
 Este documento es la fuente de verdad comercial para la landing page. Su objetivo es evitar que la comunicación prometa capacidades que el producto todavía no ofrece.
 
+## Cómo usar esta referencia
+
+Este catálogo registra capacidades y condiciones comerciales. Para decidir qué publicar, contrastar el cambio con la sección correspondiente, los [lineamientos vigentes](CLAUDE.md) y el HTML actual. Las descripciones de maquetación o textos de auditorías anteriores reflejan la versión de esa fecha. Un cambio de encabezado o del número de viñetas de un plan no modifica sus prestaciones.
+
 ## Cuenta de práctica independiente
 
 El formulario de registro del portal permite crear una cuenta personal, activar la invitación y configurar el segundo factor. La práctica accede a los módulos de Basic cuando se activa la suscripción. La oferta que muestra el portal determina el primer cobro y el período de prueba aplicable. El enlace «Crear cuenta» dirige a `/signup`. La verificación de esta entrega se realizó en local con Mercado Pago TEST.
@@ -49,7 +53,7 @@ Verificación puntual: `psyco-web/main`, commit `9fc8fcb37c8d9f66051347724c7d9c2
 - `components/organization-patients/organization-patients-page.tsx`, `components/organization-patients/organization-patient-directory-source.ts` y `lib/services/organization-patients.ts` (búsqueda y registro de pacientes, con información general y permisos separados).
 - `components/organization-management/organization-members-panel.tsx` y `components/organization-management/organization-management-copy.ts` (activación, desactivación y capacidad de licencias).
 
-Mensaje vigente para la sección de centros, ajustado el 2026-11-24 a petición del responsable del producto para mantener el tono de la landing: “La gestión de tu equipo, en un mismo lugar.”. La auditoría editorial sustituye “Coordina tu centro” por un beneficio operativo concreto y usa “centros de atención psicológica” para la audiencia. Sus cuatro bloques presentan agenda del equipo, accesos según cada función, pacientes y pagos, y usuarios y licencias. No agrega capacidades: conserva las operaciones verificadas y el ejemplo de recepción con permisos administrativos separados de la historia clínica.
+Antecedente editorial de la sección de centros, ajustado el 2026-11-24 a petición del responsable del producto para mantener el tono de la landing: “La gestión de tu equipo, en un mismo lugar.”. La auditoría editorial sustituye “Coordina tu centro” por un beneficio operativo concreto y usa “centros de atención psicológica” para la audiencia. Sus cuatro bloques presentan agenda del equipo, accesos según cada función, pacientes y pagos, y usuarios y licencias. No agrega capacidades: conserva las operaciones verificadas y el ejemplo de recepción con permisos administrativos separados de la historia clínica.
 
 ### Agenda y sesiones
 
@@ -114,7 +118,8 @@ Regla comercial: destacar la información organizada por paciente y sesión, las
 
 - Directorio y creación de pacientes.
 - Perfil de paciente con datos de contacto, campos personalizados y contactos de emergencia.
-- Asociación de pacientes a procesos clínicos.
+- Un paciente puede participar en varios procesos clínicos. Cada proceso conserva sus sesiones, notas y plan terapéutico. Un ejemplo es una persona que participa en un proceso individual y en otro familiar. Capacidad confirmada por el responsable del producto el 16 de diciembre de 2026 e ilustrada en `index.html#procesos`.
+- Distinguir esta capacidad de la participación de varias personas en un mismo proceso y de los espacios de trabajo de una organización. Ninguna de ellas concede por sí sola acceso a información clínica de otro espacio.
 - Procesos con uno o varios participantes, útil para atención individual, de pareja, familiar o grupal sin prometer una metodología clínica específica.
 - Estados de proceso: activo, pausado y cerrado.
 - Motivo de consulta, fecha de inicio y línea de tiempo del proceso.
@@ -249,7 +254,7 @@ Regla comercial: hablar de control de acceso, visibilidad de sesiones y cifrado 
 ### Plan y licencia
 
 - Por decisión expresa del responsable del producto del 2026-11-24, la sección comercial presenta dos opciones: **Basic** para psicólogos independientes y **Equipos**, con cotización **A tu medida** para centros de atención psicológica. Equipos incluye todo lo de Basic para cada psicólogo, gestión centralizada de la agenda, gestión centralizada de cobros y pagos, y permisos personalizados para los usuarios vinculados. Esta aprobación no fija un precio para Equipos ni extiende automáticamente las condiciones de la suscripción Basic a una propuesta de equipo.
-- La composición aprobada toma como referencia únicamente el diseño de precios de `index-propuesta-4.html`: dos tarjetas, Basic clara y Equipos oscura, listas con marcas de verificación y acciones de asesoría y cotización. El contenido de esa propuesta no es una fuente independiente de capacidades o condiciones.
+- La composición del 24 de noviembre de 2026 tomó como referencia el diseño de precios de `index-propuesta-4.html`: dos tarjetas, Basic clara y Equipos oscura, listas con marcas de verificación y acciones de asesoría y cotización. El contenido de esa propuesta no es una fuente independiente de capacidades o condiciones.
 - El plan actual es **Basic por $99.000 COP al mes**, según confirmación expresa del responsable del producto el 2026-09-25 y la documentación de suscripciones de `psyco-web` en `main` (`5ba2133`). La app consulta el importe vigente a Mercado Pago y muestra las condiciones antes de autorizar el pago.
 - El responsable del producto definió el 2026-09-25 las características que deben listarse en Basic: gestión de pacientes, gestión de agenda, procesos clínicos, historia clínica, cobros online a pacientes, módulo de finanzas, cifrado y seguridad de datos, y acceso al sistema 24/7. Es una lista comercial de prestaciones incluidas, no un recuento de módulos técnicos.
 - “Historia clínica” se refiere al expediente clínico unificado, los registros y las notas que organiza el profesional; no a la generación automática de una historia. “Cifrado” se limita a los datos clínicos sensibles verificados arriba. “Acceso al sistema 24/7” describe que la licencia permite usar Verdme a cualquier hora; no equivale a un SLA ni a disponibilidad ininterrumpida garantizada.
@@ -307,3 +312,4 @@ No se encontraron en `origin/main` del frontend auditado pruebas suficientes par
 3. Las mejoras futuras o ramas de trabajo no se presentan como disponibles hasta que estén integradas en `main`.
 4. Separar siempre capacidad de beneficio: la capacidad debe ser literal y verificable; el beneficio puede ser aspiracional, pero nunca garantiza resultados clínicos, financieros o legales.
 5. Los mockups pueden usar datos ficticios únicamente para ilustrar funciones existentes y deben evitar métricas, testimonios o resultados no comprobados.
+6. Si cambia un plan o una capacidad, revisar la oferta visible, preguntas frecuentes, condiciones, ejemplos, `featureList` y `offers` en el JSON-LD, y las piezas comerciales que lo mencionan. Distinguir el paquete de sesiones del paciente de la licencia del profesional. Anotar fecha, origen de la confirmación y qué se comprobó. Identificar por separado los cambios aún pendientes de publicar.

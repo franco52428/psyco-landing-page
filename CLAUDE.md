@@ -2,6 +2,14 @@
 
 Este archivo es obligatorio para cualquier cambio dentro de este repositorio. Define cómo mantener una landing comercial, creíble y coherente con el producto real.
 
+## Antes de editar verdme.com
+
+`AGENTS.md` enlaza a este archivo. Mantener aquí las decisiones. `GEMINI.md` y `.github/copilot-instructions.md` remiten a esta guía y al README. La referencia vigente es la landing de la raíz y sus decisiones del 16 de diciembre de 2026. Las variantes, propuestas, campañas y el paquete de traspaso documentan otras etapas. Conservarlos sin trasladar automáticamente sus textos, canales o diseños a la portada.
+
+1. Leer [la guía de trabajo](README.md) y [las capacidades y límites](features.md). Revisar los archivos que toca la petición y los cambios locales pendientes. Mantener el diseño y los recorridos que queden fuera del encargo.
+2. Editar los originales. `dist/` se regenera con `npm run build`. **Para S3 se entrega solo la salida pública verificada**. El HTML fuente de contacto incluye información interna, incluso cuando el navegador la oculta.
+3. Al cambiar una decisión duradera, actualizar su regla con fecha, motivo, alcance y prueba. Separar lo probado en local de lo publicado y de lo confirmado por Google. Las métricas y pendientes de campaña se registran en [publicidad](../psyco-publicidad/README.md). No publicar, hacer commit ni push sin solicitud del usuario.
+
 ## Fuente de verdad del producto
 
 Antes de redactar, diseñar o aprobar una sección, leer [features.md](./features.md).
@@ -25,21 +33,29 @@ La promesa central de Verdme es orden y continuidad: reunir la operación real d
 
 ## Objetivo de conversión
 
-El objetivo primario es que una persona interesada converse con un asesor de Verdme. El objetivo secundario es que quien ya tiene cuenta pueda iniciar sesión.
+La portada ofrece dos recorridos. El profesional independiente puede crear cuenta en `https://app.verdme.com/signup`. Un equipo puede explorar `#centros` y solicitar demostración o cotización por WhatsApp. Conservar el acceso a `https://app.verdme.com/login` para quien ya usa Verdme. Comprobar menú, primer bloque, precios, cierre, preguntas frecuentes y pie al cambiar destinos.
 
-- CTA primario: “Hablar con un asesor” en navegación y cierre.
-- En la landing, dirigir las consultas de información y asesoría a `info@verdme.com`, y las de soporte a `support@verdme.com`. Mostrar ambos correos con su función en el footer.
-- **Footer aprobado (2026-11-24):** reproducir el estilo de `index-propuesta-7.html`: superficie clara, separador superior, tres columnas de marca, Contacto y Verdme, marca con símbolo y enlace al inicio, y copyright al pie con un divisor de ancho completo. Adaptar a dos columnas hasta 1023 px y una hasta 640 px. Conservar el texto de audiencia vigente, los contactos y el acceso a la app; incluir también los enlaces legales ya presentes en Planes. El footer mantiene su altura natural.
-- **Sección de centros (2026-11-24):** incorporar después de Pagos online y antes de Seguridad el mensaje “La gestión de tu equipo, en un mismo lugar.”, ajustado a petición del usuario al tono directo de la landing, con las cuatro capacidades de `index-propuesta-3.html` solicitadas originalmente: agenda de la organización, roles y permisos que crea el centro, pacientes y pagos de la organización, y usuarios y licencias. Nombrar la audiencia “Centros de atención psicológica”. Los ejemplos administrativos describen operaciones según permisos, sin insinuar acceso clínico irrestricto. Usar composición editorial con introducción y lista de iconos, sin simulador ni nuevos precios; mínimo una pantalla descontando 72 px, con crecimiento natural. Añadir su ancla al menú de funcionalidades.
-- **Datos para RDA (2026-11-24):** destacar después de Procesos clínicos y antes de Pacientes la captura de datos del paciente y de consulta externa confirmada por el usuario y verificada en `main`. Desarrollar Resumen Digital de Atención (RDA) en la primera mención; presentar identificación, demografía y antecedentes del paciente, y registros clínicos por paciente/sesión. El mensaje es registro progresivo de datos, con criterio profesional y permisos por bloque, no generación, validación, firma, envío o aceptación de documentos RDA ni certificación de cumplimiento. Los datos sobre incapacidades, formulación y órdenes se presentan como registro de información cuando corresponda a la práctica. No añadir esas prestaciones a Basic por inferencia. Usar dos columnas explicativas de altura natural, sin datos clínicos ficticios ni simular una pantalla de producto. Mantener mínimo una pantalla descontando 72 px y añadir Datos para RDA al menú, sin cambiar los cinco accesos del hero.
-- “Crear cuenta” es un acceso secundario al registro de práctica independiente en `/signup`. Mostrarlo en navegación, menú móvil y pie junto a “Iniciar sesión”.
-- En `error.html`, explicar que el enlace no está disponible sin mostrar códigos técnicos. Ofrecer tres caminos claros: entrar al consultorio para quien ya usa Verdme, volver a la landing para quien explora y pedir ayuda para encontrar lo que buscaba.
-- No decir “gratis”, “sin tarjeta”, “crear cuenta ahora” ni publicar precios sin una condición comercial vigente y documentada.
-- Mantener un CTA primario claro en navegación y cierre. Por decisión del usuario del 2026-11-24, el cierre de asesoría de `index.html` reproduce la sección «Escribe tu propia historia con Verdme.» de `index-propuesta-4.html`: fondo claro, símbolo de marca centrado, titular y párrafo de la referencia, seguidos de Hablar con un asesor e Iniciar sesión. Mantener la altura mínima de una pantalla descontando 72 px y permitir crecimiento natural. El hero presenta el producto y accesos internos a los cinco módulos destacados, sin botones adicionales.
+Comunicar primero lo que distingue al producto. Un paciente puede participar en varios procesos con sus propios objetivos, sesiones y notas. La misma plataforma admite consulta independiente y espacios organizacionales. Los permisos personalizables permiten, por ejemplo, que recepción agende sin tener acceso general a la historia clínica. Presentar estos beneficios con ejemplos concretos y ficticios.
+
+Conservar la distinción entre historia clínica, agenda, gestión de pagos y paquetes para pacientes, y la suscripción del profesional a Verdme. Desarrollar Resumen Digital de Atención (RDA) en su primera mención. El alcance verificado es la captura de datos del paciente y de consulta externa según permisos y criterio profesional. Evitar afirmar generación, validación, firma, envío, aceptación o certificación. No inferir prestaciones para Basic. Mantener la regla de evitar «gratis», «sin tarjeta» o garantías sin respaldo comercial.
+
+### Contacto y soporte · 16 de diciembre de 2026
+
+| Motivo | Destino aprobado | Motivo de la decisión |
+|---|---|---|
+| Soporte y ayuda desde `error.html` | Solo WhatsApp corporativo [+57 315 626 9673](https://wa.me/573156269673) | La línea corporativa solo recibe mensajes. |
+| Información general y planes | WhatsApp corporativo o Victoria Sánchez, Ejecutiva Comercial, `victoria@verdme.com` | Permitir una consulta rápida o una conversación comercial directa. |
+| Producto y alianzas | Didier Franco, Founder, `didier@verdme.com` | Separar alianzas y producto de la atención de soporte. |
+
+- Usar mensajes iniciales distintos para información, soporte y demostración. El visitante decide si envía. Mantener los mensajes sin datos de pacientes. Los correos genéricos de versiones anteriores dejaron de ser canales de la web.
+- Solo los teléfonos individuales admiten `tel:` y campos de voz en las vCard. No exponer el corporativo como teléfono de voz en HTML, metadatos o JSON-LD. Conservar `format-detection` en contacto para evitar enlaces automáticos de llamada.
+- En el pie de la portada conservar «Conoce al equipo» junto a los canales directos. Permite llegar a `contact.html` desde el sitio aunque el visitante no venga de un buscador. Mantener también las acciones de cuenta y los enlaces legales de Basic. Conservar las columnas de marca, Contacto y Verdme, el separador y el copyright, con apilado responsive.
+- Solo Didier y Victoria son públicos. Conservar el perfil de Francisco en la plantilla local. No copiarlo a otros materiales, metadatos, tarjetas o artefactos. Mantener los enlaces de los QR a `/contact.html#didier-franco` y `/contact.html#victoria-sanchez`. Si cambia una ruta, revisar también los QR codificados y enlaces impresos.
+- En `error.html` explicar el problema sin códigos técnicos y ofrecer acceso, regreso a la portada y ayuda por WhatsApp. Conservar `noindex`.
 
 ## Arquitectura del mensaje
 
-Cada página debe construir el argumento en este orden:
+Para secciones comerciales, usar esta secuencia como guía editorial. Las páginas de contacto y error resuelven tareas específicas.
 
 1. **Resultado:** abrir con el cambio que la persona quiere sentir en su práctica.
 2. **Contexto:** nombrar el costo de la dispersión sin dramatizar ni culpabilizar.
@@ -58,7 +74,7 @@ Cada página debe construir el argumento en este orden:
 - Usar “pacientes” en el copy clínico y comercial de la landing. Conservar los textos internos del checkout aprobado. Usar “sesiones” para la unidad de atención y “consulta independiente” o “práctica” según el contexto; “consultorio” no debe excluir al público institucional.
 - Presentar “Procesos clínicos” como categoría y la atención individual, de pareja, familiar o grupal como posibilidades. Evitar títulos que reduzcan la capacidad a grupos.
 - Cada bloque debe aportar una función distinta: continuidad clínica, información del paciente, resumen financiero, cobro online, gestión del equipo, seguridad y contratación. Reducir frases genéricas y repeticiones. El cierre invita a conocer el producto sin afirmar que todo está resuelto ni que la gestión desaparece.
-- Conservar Basic, precio, ocho prestaciones y condiciones. Aclarar que los enlaces bajo las tarjetas presentan las condiciones de Basic, sin atribuirlas por defecto a Equipos.
+- Conservar la oferta, el precio y las condiciones de Basic. Las viñetas de la portada agrupan prestaciones. Aclarar que los enlaces bajo las tarjetas presentan las condiciones de Basic, sin atribuirlas por defecto a Equipos.
 - Evidencia de nomenclatura: [Centro de Atención Psicológica de la Universidad de los Andes](https://cienciassociales.uniandes.edu.co/centro-de-atencion-psicologica/quienes-somos/) y [Centro de Familia y Atención Psicológica de la UPB](https://upb.edu.co/centro-de-atecion-psicologica-medellin). Ambos usan la denominación de atención psicológica; se presentan con distinta figura de prestación (objeto social diferente e IPS, respectivamente). La elección del término comercial para Verdme es una decisión editorial basada en ese uso, no una clasificación legal de sus clientes.
 
 
@@ -84,15 +100,15 @@ El tono es humano, sereno, directo y profesional.
 - “Seguimiento de Wompi” se refiere a estados e información reportada por la integración.
 - En la sección de pagos online, abrir con el beneficio: el psicólogo recibe pagos de sus pacientes online y gestiona los cobros desde Verdme. El detalle puede explicar los distintos medios disponibles y la actualización automática de pagos y estados reportados en las finanzas de Verdme; no presentarlo como integración con contabilidad externa. Reservar la explicación del proveedor de pagos para el momento de habilitar la función; la marca puede permanecer en las vistas ilustrativas y el checkout aprobado. Usar links, saldos y estados como respaldo del beneficio, sin presentar el mensaje como una secuencia de pasos, insinuar que Verdme recibe fondos ni prometer registro de pagos fuera de lo reportado por la integración.
 - En Seguridad, comunicar la protección en varios niveles: métodos de acceso para la cuenta, cifrado de los datos clínicos sensibles verificados en `features.md` y control de sesiones. La continuidad se expresa como información organizada para retomar el trabajo, sin prometer disponibilidad permanente, respaldos ni protección absoluta.
-- En Planes y precios, presentar Basic por $99.000 COP mensuales para psicólogos independientes y Equipos con cotización A tu medida para centros de atención psicológica (decisión del usuario, 2026-11-24). Usar dos tarjetas inspiradas en la sección de precios de `index-propuesta-4.html`: Basic clara y Equipos oscura, listas con marcas de verificación y acciones de asesoría/cotización. Conservar la lista y las condiciones documentadas de Basic; Equipos incluye todo lo de Basic para cada psicólogo, gestión centralizada de agenda, gestión centralizada de cobros y pagos, y permisos personalizados para usuarios vinculados. No inventar tarifas para Equipos ni atribuirle automáticamente las condiciones de Basic. No llamar módulos a todas las prestaciones ni afirmar que Basic incluye todo lo mostrado en la landing. “Historia clínica” se refiere al expediente y las notas organizadas por el profesional, el cifrado al alcance verificado de datos clínicos sensibles, y el acceso 24/7 no implica un SLA de disponibilidad ininterrumpida. Para Basic, destacar la activación y cancelación autónomas, sin permanencia, penalidad por cancelar ni costos ocultos, con acceso hasta terminar el periodo pagado. El detalle de la conservación durante un año y la solicitud posterior por soporte vive en los términos y la política de cancelación enlazados. Ubicar esta sección después de Seguridad y antes del cierre de asesoría.
+- En Planes y precios, presentar Basic por $99.000 COP mensuales para psicólogos independientes y Equipos con cotización A tu medida para centros de atención psicológica (decisión del usuario, 2026-11-24). Usar dos tarjetas inspiradas en la sección de precios de `index-propuesta-4.html`: Basic clara y Equipos oscura, listas con marcas de verificación y acciones de registro y cotización. Conservar la lista y las condiciones documentadas de Basic; Equipos incluye todo lo de Basic para cada psicólogo, gestión centralizada de agenda, gestión centralizada de cobros y pagos, y permisos personalizados para usuarios vinculados. No inventar tarifas para Equipos ni atribuirle automáticamente las condiciones de Basic. No llamar módulos a todas las prestaciones ni afirmar que Basic incluye todo lo mostrado en la landing. “Historia clínica” se refiere al expediente y las notas organizadas por el profesional, el cifrado al alcance verificado de datos clínicos sensibles, y el acceso 24/7 no implica un SLA de disponibilidad ininterrumpida. Para Basic, destacar la activación y cancelación autónomas, sin permanencia, penalidad por cancelar ni costos ocultos, con acceso hasta terminar el periodo pagado. El detalle de la conservación durante un año y la solicitud posterior por soporte vive en los términos y la política de cancelación enlazados. Ubicar esta sección después de Seguridad y antes del cierre de asesoría.
 - Evitar métricas, testimonios, logos de clientes, premios o sellos sin evidencia aprobada.
 - Evitar resultados médicos, clínicos, legales o financieros garantizados.
 
 ## Fuente de verdad visual
 
-### Propuesta V2 profesional — 2026-11-24
+### Antecedente de diseño · Propuesta V2 del 24 de noviembre de 2026
 
-La petición del usuario de una V2 más profesional, objetiva y con mayor valor visible desde el inicio se desarrolla en `index-v2-profesional.html`. Preservar `index.html` y el `index-v2.html` anterior. Para esta propuesta se autoriza composición compacta con alturas naturales, CTA en el hero, precio de Basic visible desde el inicio y una agrupación más breve del contenido. Estas decisiones sustituyen únicamente en la propuesta las reglas de pantalla completa, ausencia de botones en el hero y secuencia individual de cada módulo. Las cinco secciones destacadas del hero original no son obligatorias en esta variante. Mantener capacidades verificadas, público, nomenclatura clínica y límites de RDA, condiciones comerciales, accesibilidad, recursos autocontenidos y checkout aprobado. El ejemplo de pago se despliega con un control nativo para explorar el detalle; su interior permanece idéntico. No publicar ni sustituir la landing activa por inferencia.
+Solo al trabajar en esa variante se aplican las reglas de este párrafo. La petición del usuario de una V2 más profesional, objetiva y con mayor valor visible desde el inicio se desarrolla en `index-v2-profesional.html`. Preservar `index.html` y el `index-v2.html` anterior. Para esta propuesta se autoriza composición compacta con alturas naturales, CTA en el hero, precio de Basic visible desde el inicio y una agrupación más breve del contenido. Estas decisiones sustituyen únicamente en la propuesta las reglas de pantalla completa, ausencia de botones en el hero y secuencia individual de cada módulo. Las cinco secciones destacadas del hero original no son obligatorias en esta variante. Mantener capacidades verificadas, público, nomenclatura clínica y límites de RDA, condiciones comerciales, accesibilidad, recursos autocontenidos y checkout aprobado. El ejemplo de pago se despliega con un control nativo para explorar el detalle; su interior permanece idéntico. No publicar ni sustituir la landing activa por inferencia.
 
 La landing conserva su paleta y apariencia aprobadas anteriores a la actualización de tema (referencia: `index.html` del commit `cc709f5`). **Decisión del usuario, 2026-10-25:** conservar los textos y los ejemplos actualizados, y revertir únicamente el tema de la landing. No sincronizar los colores globales de la página con el tema actual de `psyco-web` ni modificar textos como parte de una actualización visual sin petición explícita.
 
@@ -139,9 +155,9 @@ Estos son roles de referencia tomados del tema invierno vigente en `psyco-web`, 
 - Diseñar primero para 360–430 px y escalar hasta escritorio.
 - Secciones editoriales con 88–128 px verticales en escritorio y 64–80 px en móvil. Las demostraciones de producto que caben en un pantallazo pueden usar 32–52 px en escritorio y descontar la altura de la barra fija del alto visible.
 - Mantener grandes zonas de aire y alineación consistente.
-- En escritorio, la primera vista debe incluir el titular, la vista de producto y cinco accesos a las secciones destacadas: Procesos clínicos, Pacientes, Finanzas, Pagos online y Seguridad. Deben seguir ese orden y enlazar a contenido existente dentro de la página.
-- La navegación superior usa en escritorio el mismo ancho máximo de 1320 px que el hero para alinear el borde derecho de Hablar con un asesor con la vista ilustrativa de Agenda. Muestra la marca a la izquierda y, agrupados a la derecha, un desplegable nativo de Funcionalidades, Iniciar sesión como enlace de texto sin fondo ni borde y con la misma tipografía, peso y color del disparador, y Hablar con un asesor como única acción destacada. El disparador se presenta como texto de navegación con un chevrón, sin contorno de botón; el panel flota con una sombra discreta. El panel se alinea al borde derecho del disparador y se cierra al elegir una opción, hacer clic fuera o pulsar Escape. El desplegable reúne, en este orden, Agenda (inicio), Procesos clínicos, Datos para RDA, Pacientes, Finanzas, Pagos online, Atención en equipo, Seguridad y Planes y precios, con anclas a las secciones existentes. En móvil puede reducirse a un icono con nombre accesible; mantener visible la acción de hablar con un asesor.
-- **Decisión de diseño persistente — secciones a pantalla completa (2026-10-25):** cada sección principal ocupa como mínimo una pantalla del visor. El hero usa `min-height: 100svh`; Procesos clínicos, Datos para RDA, Pacientes, Finanzas, Pagos online, Centros de atención psicológica, Seguridad, Planes y el cierre de asesoría usan `min-height: calc(100svh - 72px)` para descontar el menú fijo. El footer conserva su altura natural.
+- Conservar el encabezado de categoría, los dos recorridos comerciales y el ejemplo interactivo de un psicólogo con tres procesos. La sección «Roles y permisos para tu equipo» muestra el recorrido organizacional. La vista de Agenda y los cinco accesos de propuestas anteriores son antecedentes.
+- Mantener las anclas de navegación y los enlaces publicados. La secuencia actual pasa por `#procesos`, `#centros`, `#pacientes`, `#finanzas`, `#datos-rda`, `#seguridad`, `#planes`, `#preguntas` y `#acceso`. La navegación móvil usa un menú nativo que se cierra al elegir una opción, hacer clic fuera o pulsar Escape.
+- Preservar la composición responsive actual de cada sección y el pie de altura natural. Las restricciones de altura de propuestas antiguas no justifican recortar contenido.
 - Distribuir y centrar el contenido dentro de esa altura. El aire vertical es parte intencional de la composición: no compactar el hero ni reducir las secciones para mostrar el siguiente bloque antes, salvo petición explícita del usuario. Las propuestas sobre tipografía, marcos, sombras o controles deben respetar esta decisión.
 - Aplicar una altura mínima, nunca una altura fija que recorte el contenido. En móvil, con zoom o en ventanas bajas, permitir que la sección crezca lo necesario para mantener legibilidad, controles y contenido completos. Al modificar la altura del menú, actualizar el descuento de las secciones y comprobar los distintos tamaños.
 - Usar los radios del producto como referencia: 14 px pequeño, 16 px medio, 18 px grande, 24 px amplio y 12 px para acciones. Reservar círculos y pastillas para controles o estados que los necesiten.
@@ -164,6 +180,11 @@ Estos son roles de referencia tomados del tema invierno vigente en `psyco-web`, 
 - **Decisión de diseño persistente — ejemplos completos en móvil (2026-10-25):** todas las vistas de muestra conservan el mismo lienzo y contenido completos de escritorio también en móvil y tablet. Escalar proporcionalmente la vista entera dentro de su marco; no recortarla, ocultar menús, quitar filas, resumir tarjetas ni reorganizar su interfaz según el ancho del dispositivo. La página comercial sí adapta sus columnas y textos alrededor de las vistas. Los ejemplos se presentan directamente en la sección, sin controles «Ampliar» ni visor de pantalla completa, por decisión del usuario del 2026-10-25. Esta decisión prevalece sobre las recomendaciones generales de simplificar los mocks en móvil.
 
 - Priorizar UI realista construida con HTML/CSS o capturas verificadas del producto.
+
+### Referencias históricas de Agenda y del módulo separado de Procesos
+
+Aplicar las siguientes pautas únicamente a las variantes que contienen esas vistas. La portada actual presenta los procesos mediante un diagrama con visita guiada.
+
 - La vista ilustrativa de agenda del hero toma como referencia estructural [`img/agenda.png`](./img/agenda.png): marco de navegador, navegación lateral, cabecera, pestañas, selector de día, sesiones, estados, avisos y acciones. Conservar esa riqueza visual sin reutilizar nombres ni datos de la captura y sin depender del PNG para renderizar la landing.
 - El encabezado de Agenda debe seguir el `PsycoContextHeader` de `psyco-web`: fondo Invierno, retícula tenue, línea de señal, título y descripción a la izquierda y hojas del recurso `public/images/patient-context-cover.png` a la derecha. Incrustar ese recurso en `index.html` para mantener la landing autocontenida.
 - Escalar las hojas del encabezado con `background-size: auto 100%` y `background-position: right center`, como en la app. La línea de señal debe reservar a la derecha un ancho proporcional a 1,3 veces la altura del encabezado para no atravesar el área de hojas.
@@ -173,9 +194,15 @@ Estos son roles de referencia tomados del tema invierno vigente en `psyco-web`, 
 - En las acciones del mock de Agenda, **Editar/Reprogramar** usa el icono `SquarePen` y **Cancelar sesión** usa `Trash2`, como `SessionsDirectoryList` en `psyco-web`.
 - Debajo del título de cada proceso en la lista de sesiones, mostrar los alias ficticios de los pacientes citados. Mantener las acciones de una sesión en la misma línea en escritorio cuando haya espacio suficiente.
 - Procesos clínicos es el primer módulo destacado después del hero. Su demostración usa la vista real a escala: menú principal completo con Procesos clínicos activo, directorio de procesos, encabezado Invierno de `PsycoContextHeader`, pestañas y notas asociadas a sesiones. La cabecera reproduce el degradado, la retícula, la señal tenue que termina antes del libro, la jerarquía del título y la insignia compacta. El libro es `../psyco-web/public/images/processes/process-dossier-signal.png`, incrustado como `data:` URI para conservar el archivo único. La demostración debe dejar espacio suficiente para leer el mensaje en un pantallazo de escritorio. El mensaje usa un título y un solo párrafo centrados en conservar el contexto y la continuidad entre sesiones; las funciones verificadas en `features.md` sirven como respaldo breve, sin describir la pantalla paso a paso ni atribuir decisiones clínicas a la aplicación.
+
+### Vistas de Pacientes y Finanzas
+
 - La demostración de Pacientes sigue la composición real del producto: menú lateral, directorio con hojas y estados, encabezado contextual Invierno, pestañas, resumen de consentimiento y procesos vinculados. Construirla a escala con HTML/CSS, usar alias ficticios y adaptar sus paneles para móvil sin depender de una captura.
 - La sección de Pacientes retoma la composición editorial del hero en espejo: demostración del producto a la izquierda y mensaje a la derecha en escritorio. Conservar la proporción y los espacios de la aplicación entre encabezado, pestañas, resumen y procesos al escalar la vista; en tamaños estrechos, apilar el texto antes de la demostración y simplificar el detalle interno para conservar legibilidad.
 - La demostración de Finanzas va después de Pacientes y coloca el mensaje a la izquierda y la interfaz a la derecha en escritorio. Reproducir a escala la composición vigente de `finances-client-page.tsx`: navegación lateral de Finanzas, título de Movimientos del mes con selector de mes, tarjetas compactas de resumen y directorio con Obligaciones / Pagos y devoluciones, búsqueda, filtros y acciones por fila. Wompi aparece como opción lateral; no restaurar la antigua cabecera con estado de conexión y pestañas horizontales. Usar datos ficticios coherentes. Explicar la automatización con precisión: el resumen se calcula a partir de registros y los estados de Wompi dependen de la integración; otros pagos requieren registro manual.
+
+Cuando una variante incluye el bloque independiente de pagos online, conservar su composición original. En la portada vigente el mensaje está integrado en Finanzas.
+
 - La sección de pagos online coloca la demostración a la izquierda y el mensaje a la derecha en escritorio; en móvil, presenta primero el mensaje. Ambos deben caber completos en un pantallazo de escritorio, considerando la barra fija. Ajustar el espacio exterior y escalar uniformemente el contenedor visual según la altura disponible; preservar el interior del checkout aprobado.
 - En esa sección, el rótulo y el beneficio principal abren directamente el mensaje; no añadir una franja de logos Verdme–Wompi encima del titular.
 - Mantener el bloque de pagos conciso: rótulo, titular, un párrafo y el checkout ilustrativo. No repetir el mensaje en una lista de beneficios debajo del párrafo.
@@ -221,18 +248,15 @@ Todo cambio debe diseñarse y validarse para móvil, tablet y escritorio desde e
 
 ## SEO y metadatos
 
-- Título específico y menor a aproximadamente 60 caracteres.
-- Descripción clara de 140–160 caracteres basada en capacidades reales.
-- `lang="es"`, viewport y color de tema definidos.
-- El contenido esencial debe existir en HTML sin depender de JavaScript.
+- La portada concentra la búsqueda «software para psicólogos en Colombia». Conservar un único H1 claro por página, HTML significativo sin ejecutar JavaScript, idioma español, viewport, color de tema, título específico y descripción fiel. Revisar también la vista previa social al cambiar el mensaje.
+- Usar HTTPS y `verdme.com` sin `www`. La canónica de la portada es `https://verdme.com/`. Contacto declara su propia URL. Excluir fragmentos, etiquetas UTM, variantes duplicadas, páginas internas y errores de canónicas y sitemap. Mantener `robots.txt` accesible y con la referencia absoluta al mapa.
+- Mantener los bloques JSON-LD `Organization`, `WebSite` y `SoftwareApplication` enlazados por sus identificadores. La oferta de Basic refleja precio, moneda y periodicidad visibles. El bloque redundante `priceSpecification` causó un aviso en la prueba de Google. No reintroducirlo sin validar. Para `aggregateRating` se necesitan valoraciones reales, verificables y visibles. Revisar conjuntamente textos, oferta, contactos y datos estructurados.
+- Para otra intención de búsqueda, comprobar primero si la cubre una página existente. Al crear una página pública añadir enlace interno, metadatos, canónica, entrada en `sitemap.xml`, salida en [el compilador](scripts/build.mjs) y comprobaciones de publicación. Revisar que la ruta elegida funcione en S3.
 
 ## Restricciones de implementación
 
-- La landing es un artefacto estático autocontenido: debe funcionar cargando únicamente `index.html` desde S3 y CloudFront.
-- Todo el CSS debe permanecer dentro de etiquetas `<style>` en `index.html`; no crear hojas de estilo externas.
-- Todo SVG, icono o recurso visual necesario debe estar incrustado en `index.html`.
-- No agregar JavaScript, fuentes, imágenes, hojas de estilo ni recursos críticos que dependan de una ruta local adicional.
-- Evitar dependencias externas y llamadas de red durante el render inicial.
+- El sitio sigue siendo estático. Cada HTML incorpora CSS, JavaScript, tipografía, SVG e imágenes necesarios para mostrarse. El favicon compartido, el mapa y las reglas de rastreo se publican por separado. Node y esbuild solo se utilizan al preparar el paquete.
+- La [guía de trabajo](README.md) documenta las siete mejoras, sus motivos, cómo regenerar la entrega, pruebas de no regresión y validación en producción. Al tocar los archivos fuente, mantener el contrato de los bloques locales y del checkout con el compilador.
 - No copiar literalmente el HTML o CSS de `verdme-handoff-v0/prototype/` ni inferir funcionalidad desde sus mocks.
 - No romper el módulo visual de Wompi ya aprobado.
 - Preservar cambios del usuario no relacionados.
@@ -248,8 +272,10 @@ Un cambio comercial está listo cuando:
 5. Funciona sin desbordes a 360, 390, 768, 1280 y 1440 px.
 6. Teclado, foco, contraste, headings y landmarks son coherentes.
 7. El ejemplo ilustrativo de Wompi permanece idéntico en contenido, estructura y presentación interna.
-8. `index.html` no referencia archivos CSS, JavaScript, imágenes o fuentes locales ni recursos remotos críticos.
+8. Para cambios del sitio, generar y probar la salida pública según el README. Revisar el archivo real que se va a subir, además de lo visible. El contenido interno debe estar ausente y los recursos críticos incrustados.
 9. `git diff --check` no reporta errores.
+
+Para cambios exclusivamente documentales, validar enlaces, instrucciones y coherencia con los archivos vigentes.
 
 ## Golden rule de diseño mantenible
 
