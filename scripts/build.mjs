@@ -1,5 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
+import { renderPages } from './pages.mjs';
+import { checkCoverage } from './coverage.mjs';
 
 const checkout = '/* Checkout ilustrativo aprobado */';
 
@@ -23,8 +25,7 @@ function compactStyles(css) {
   return compact(css.slice(0, start), 'css') + '\n' + css.slice(start);
 }
 
-function publicPage(file) {
-  const source = readFileSync(file, 'utf8');
+function publicPage(file, source) {
   const html = source
     .replace(/<(template|script) data-local-only\b[^>]*>[\s\S]*?<\/\1>/g, '')
     .replace(/<style>([\s\S]*?)<\/style>/g, (_, css) => '<style>' + compactStyles(css) + '</style>')
@@ -35,10 +36,24 @@ function publicPage(file) {
   return html;
 }
 
-mkdirSync('dist', { recursive: true });
-for (const page of ['index.html', 'contact.html', 'error.html']) {
-  writeFileSync('dist/' + page, publicPage(page));
+const review = process.argv.includes('--review');
+const output = review ? 'revision' : 'dist';
+const read = file => readFileSync(file, 'utf8');
+const home = read('index.html');
+const pages = {
+  'contact.html': read('contact.html'),
+  'error.html': read('error.html'),
+  ...renderPages(home, review),
+};
+const compiled = {};
+for (const [file, source] of Object.entries(pages)) {
+  compiled[file] = publicPage(file, source);
+}
+checkCoverage(compiled, review);
+mkdirSync(output, { recursive: true });
+for (const [file, html] of Object.entries(compiled)) {
+  writeFileSync(output + '/' + file, html);
 }
 for (const asset of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
-  copyFileSync(asset, 'dist/' + asset);
+  copyFileSync(asset, output + '/' + asset);
 }

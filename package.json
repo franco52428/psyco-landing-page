@@ -2,7 +2,9 @@
   "name": "psyco-landing-page",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "review": "node scripts/build.mjs --review",
+    "check": "node scripts/check.mjs && node --test scripts/coverage.test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2"

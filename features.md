@@ -138,6 +138,12 @@ Evidencia principal:
 - `lib/services/clinical-processes.ts`
 - `lib/services/clinical-process-detail.ts`
 
+### Expediente de historia clínica en PDF
+
+Verificado el 16 de diciembre de 2026 con el responsable del producto y los repositorios indicados en [la matriz de evidencia](pages/evidencia.md#expediente-en-pdf). La pestaña Historia clínica permite solicitar la generación de un PDF protegido con contraseña a partir de la información registrada. Se seleccionan uno o varios procesos del paciente dentro del espacio de trabajo, el solicitante y el modelo. La historia completa se refiere a los procesos incluidos, con restricciones sobre la información compartida. El resumen para tercero autorizado es parcial y distingue atención y diagnóstico según el alcance registrado.
+
+El acceso al paciente y las acciones disponibles se comprueban para el profesional o la organización. Consulta, generación y descarga tienen permisos diferenciados. Se pueden revisar los estados, las aprobaciones de participantes, los procesos incluidos y las descargas. El envío por correo lo hace el usuario. No confundir generación del PDF con redacción de notas, diagnóstico automático, firma, transmisión de RDA o disponibilidad en todos los planes.
+
 ### Notas clínicas y documentación
 
 - Notas asociables a una sesión, a un paciente o a ambos contextos.
@@ -146,7 +152,7 @@ Evidencia principal:
 - Lectura en voz alta del contenido mediante las capacidades de voz del navegador.
 - Subrayado, resaltado y trazos/dibujos sobre el contenido de la nota.
 - Adjuntos protegidos en PDF, Word, texto e imágenes compatibles, con límite de 10 MB por archivo en la interfaz auditada.
-- Historial de notas por paciente, con filtros por contexto, adjuntos y rango de fechas.
+- Desde Notas en la ficha del paciente se accede a las notas de cada proceso, incluidas las asociadas a sesiones y sus adjuntos. En la revisión del 2026-12-16, los filtros de historial figuran en el contrato de la API, pero no se confirmaron en ese recorrido de la interfaz. No ofrecerlos en las páginas especializadas. Ver [fuentes de la revisión](pages/evidencia.md).
 - Creación, edición, cambio de contexto y eliminación de notas.
 
 Evidencia principal:
@@ -257,7 +263,7 @@ Regla comercial: hablar de control de acceso, visibilidad de sesiones y cifrado 
 - La composición del 24 de noviembre de 2026 tomó como referencia el diseño de precios de `index-propuesta-4.html`: dos tarjetas, Basic clara y Equipos oscura, listas con marcas de verificación y acciones de asesoría y cotización. El contenido de esa propuesta no es una fuente independiente de capacidades o condiciones.
 - El plan actual es **Basic por $99.000 COP al mes**, según confirmación expresa del responsable del producto el 2026-09-25 y la documentación de suscripciones de `psyco-web` en `main` (`5ba2133`). La app consulta el importe vigente a Mercado Pago y muestra las condiciones antes de autorizar el pago.
 - El responsable del producto definió el 2026-09-25 las características que deben listarse en Basic: gestión de pacientes, gestión de agenda, procesos clínicos, historia clínica, cobros online a pacientes, módulo de finanzas, cifrado y seguridad de datos, y acceso al sistema 24/7. Es una lista comercial de prestaciones incluidas, no un recuento de módulos técnicos.
-- “Historia clínica” se refiere al expediente clínico unificado, los registros y las notas que organiza el profesional; no a la generación automática de una historia. “Cifrado” se limita a los datos clínicos sensibles verificados arriba. “Acceso al sistema 24/7” describe que la licencia permite usar Verdme a cualquier hora; no equivale a un SLA ni a disponibilidad ininterrumpida garantizada.
+- “Historia clínica” se refiere al expediente, los registros y las notas que organiza el profesional. El PDF se genera a solicitud del usuario autorizado. Verificar por separado la cobertura del plan antes de atribuirle esa función. “Cifrado” se limita a los datos clínicos sensibles verificados arriba. “Acceso al sistema 24/7” describe que la licencia permite usar Verdme a cualquier hora; no equivale a un SLA ni a disponibilidad ininterrumpida garantizada.
 - Es una suscripción mensual sin anualidad ni permanencia. No hay cargos ocultos ni penalidad por cancelar, según confirmación del responsable del producto.
 - El usuario activa su suscripción y consulta o administra su licencia, pagos, medio de pago y cancelación de forma autónoma desde Verdme. La cancelación está disponible en **Ajustes → Licencia**.
 - La cancelación confirmada detiene renovaciones futuras; el acceso continúa hasta terminar el periodo pagado. El periodo pagado no tiene devolución automática y cancelar no elimina pacientes ni datos clínicos.

@@ -13,7 +13,26 @@ Si tu herramienta no lee instrucciones del repositorio, dale este punto de parti
 | Qué archivos se generan | [Compilador estático](scripts/build.mjs) y [dependencias fijadas](package-lock.json) |
 | Qué se midió y qué falta del plan orgánico | [Seguimiento comercial](../psyco-publicidad/README.md) cuando esté disponible el repositorio hermano |
 
-La landing se sirve desde S3 a través de CloudFront y Cloudflare. Los tres HTML llevan sus recursos críticos incrustados. Esto simplifica el despliegue y evita solicitudes adicionales en la primera carga. Conservar ese modelo mientras cubra la necesidad. Las propuestas, copias con fecha, ZIP y `dist/` pueden estar desactualizados. Los originales editables están en la raíz del repositorio.
+La landing se sirve desde S3 a través de CloudFront y Cloudflare. Cada HTML lleva sus recursos críticos incrustados. Los originales de portada, contacto y error están en la raíz. Las páginas especializadas se editan en [pages/](pages/). Regenerar los archivos de salida antes de utilizarlos.
+
+### Revisar las páginas especializadas · 16 de diciembre de 2026
+
+Ejecutar `npm run review` y abrir [Historia clínica](revision/historia-clinica-para-psicologos.html). El menú y los enlaces de «Explora Verdme» permiten revisar las cinco páginas. **No publicar la carpeta de revisión.** Las cinco páginas, incluida [RDA](dist/rda-para-psicologos.html), se generan en `dist/` con canónica propia y sin `noindex`. El sitemap contiene siete URL con la portada y Contacto.
+
+| Responsabilidad | Fuente y comprobación |
+|---|---|
+| Contenido y rutas | [Temas](pages/topics.mjs), escenarios HTML y [evidencia](pages/evidencia.md). Reservar `draft` para revisión interna. |
+| Presentación | [Plantilla](scripts/pages.mjs) y [estilos](pages/pages.css). Reutilizan la fuente con su licencia, navegación, pie y menú de la portada sin copiar las demostraciones. Al cambiar los límites de esos bloques validar los dos destinos. |
+| Visitas guiadas | [Composición](scripts/tours.mjs), [guiones](pages/tours.mjs) y [estilos](pages/tours.css). Historia y Centros usan los diagramas de la portada. Agenda, Cobros y RDA definen filas y conexiones propias con las guías y el trazado de la portada. Las [miniaturas](scripts/tour-art.mjs) reutilizan los retratos del equipo y representan las citas, el uso del paquete, las cuotas y el registro clínico. Cada fila indica el identificador, el título, el detalle y opcionalmente la clave de una ilustración compartida. El orden de las claves de cada guion determina el recorrido. |
+| Entrega | [Compilador](scripts/build.mjs). `npm run build` genera `dist/` con las cinco páginas especializadas en la raíz. `npm run check` comprueba el inventario, los enlaces y el sitemap. Verificar que Historia y Centros cambien de estado por teclado sin desplazar la página. |
+
+### Controles de contenido
+
+Desde el 16 de diciembre de 2026 se protege la [cobertura de las cinco páginas](pages/auditoria-contenido.md). Ejecutar `npm run build && npm run review && npm run check`. Las dos compilaciones validan el HTML antes de escribirlo. El último comando revisa el paquete público y ejecuta [pruebas en memoria](scripts/coverage.test.mjs) de ambas variantes. Los casos negativos borran contenido de copias temporales en memoria para verificar que el control lo detecta.
+
+1. [La guía RDA](pages/rda-groups.html) conserva los seis grupos con `data-rda` y la portada conserva la lista `.payment-methods`. [El generador de detalles](scripts/topic-details.mjs) los reutiliza y añade ejemplos y un selector móvil en la guía de RDA. Si se añade un grupo, darle una clave estable, un ejemplo y campos de control. Revisar las fuentes del proveedor al cambiar medios de pago.
+2. Al cambiar [textos](pages/topics.mjs), [expediente](pages/expediente.html), [visitas](pages/tours.mjs) o preguntas de la portada, actualizar las dos lecturas del tema y sus fuentes. Los términos de [coverage.mjs](scripts/coverage.mjs) son independientes de los guiones. Si cambia la redacción, comprobar el significado y ajustar también la prueba que elimina la expresión anterior.
+3. Abrir [la revisión](revision/index.html). Entrar directamente a cada especializada, recorrerla sin iniciar la visita y repetir con la visita, teclado y JavaScript desactivado. Probar el enlace a `#expediente`, los selectores de Historia, Centros y RDA y los medios de pago. Los controles de texto detectan omisiones conocidas. La revisión humana comprueba sentido, accesibilidad visual y nuevas capacidades aún sin criterio automatizado.
 
 ## Qué conservar al iterar
 
@@ -27,13 +46,27 @@ Decisiones del 16 de diciembre de 2026 a partir de la [auditoría inicial](../ps
 | Seis controles del diagrama tenían nombres incompletos. | Mantener los identificadores de textos SVG, su separación y `aria-labelledby`. El título breve de la guía usa `data-guide-title`. Probar Tab, Enter, espacio, Escape y el retorno del foco. |
 | Las fotos de contacto también viajan dentro de las vCard. | Partir del original al cambiar una foto. JPEG de referencia de 288 px de ancho, proporción original y sin metadatos personales. El recorte circular pertenece al CSS. Abrir ambas vCard y revisar foto, nombre, cargo, correo y teléfono personal. |
 | La minificación ahorra transferencia y las lecturas de tamaños agrupadas evitan recalcular el diseño en cada vista. | Mantener fuentes legibles. El compilador procesa los bloques simples `<style>` y `<script>` y conserva el CSS desde el comentario `/* Checkout ilustrativo aprobado */`. Si cambia la estructura, revisar el compilador. Probar también tras redimensionar las vistas de Pacientes y Finanzas. |
-| Bricolage Grotesque Variable se repetía completa en cada página. | Mantener WOFF2 incrustado, pesos 200–800 y licencia SIL OFL 1.1 en sus metadatos. Para nuevos caracteres, regenerar el subconjunto desde `psyco-web/public/fonts/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2` con FontTools y Brotli. Incluir el español, signos y textos de las tres páginas, también los que genera JavaScript. Verificar los glifos, tildes, ñ, cifras y saltos de línea. |
+| Bricolage Grotesque Variable se repetía completa en cada página. | Mantener WOFF2 incrustado, pesos 200–800 y licencia SIL OFL 1.1 en sus metadatos. Para nuevos caracteres, regenerar el subconjunto desde `psyco-web/public/fonts/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2` con FontTools y Brotli. Incluir el español, signos y textos de todas las páginas, también los que genera JavaScript. Verificar los glifos, tildes, ñ, cifras y saltos de línea. |
 
-### Estabilidad de la portada en escritorio · 16 de diciembre de 2026
+### Navegación y acciones de la portada
+
+El 16 de diciembre de 2026 se decidió conservar la explicación completa para quien recorre la portada sin abrir enlaces. La acción destacada lleva al registro para independientes o a la demostración para equipos. Cada enlace dentro del texto amplía una función ya explicada en la sección.
+
+Al revisar en móvil y escritorio, recorrer primero la página sin pulsar nada. Comprobar los ejemplos de procesos y de equipo, la historia clínica, el seguimiento de citas, el ejemplo de cobro y los diez medios de pago según la configuración de Wompi. Verificar también la visita de RDA, la seguridad y ambos planes. Abrir «Ver más» en Centros y RDA. Comprobar las cuatro funciones del equipo y el expediente en las preguntas y sus guías, y los seis bloques en la guía RDA. Las pruebas de contenido detectan si se traslada información esencial a desplegables. Revisar además la visibilidad con los estilos cargados.
+
+Para revisar el menú, abrir [la portada de revisión](revision/index.html) después de ejecutar `npm run review`. La plantilla raíz tiene un marcador que [el generador](scripts/pages.mjs) sustituye por enlaces HTML de [los temas](pages/topics.mjs). Usar `menuLabel` si el título breve necesita contexto fuera de su página y `menuDescription` para indicar qué se encontrará al abrirla. Verificar los cinco destinos en revisión y en `dist/`, el cierre con Escape y los enlaces sin JavaScript. Probar Seguridad, Planes y Preguntas frecuentes desde la barra en escritorio y desde el menú en móvil. `npm run check` comprueba que «Soluciones» incluya cada tema público una sola vez y que la portada conserve sus enlaces de contexto.
+
+Con este catálogo corto, la navegación directa permite encontrar cada solución sin escribir una consulta. Considerar guías cuando aparezcan preguntas recurrentes en Search Console o en conversaciones comerciales que requieran una explicación propia. Evaluar un buscador si los lectores tienen dificultades para localizar contenido dentro de esas guías. Conservar los [enlaces internos descriptivos](https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=es) en ambos casos.
+
+### Estabilidad de la portada · 16 de diciembre de 2026
+
+En móvil, alinear al inicio la cuadrícula durante la carga. Si se centra antes de recibir el diagrama, el texto salta hacia arriba cuando llega la segunda parte del HTML. Con una pausa de 190 ms antes del SVG, a 390 × 940 el CLS local pasó de 0,163 a menos de 0,001.
 
 Desde 741 px, el navegador puede pintar el texto antes de recibir el diagrama. El centrado se hace dentro de la fila disponible. En la misma celda del SVG se reserva su proporción `660 / 620` y se deja espacio para el botón de visita guiada y la fila de controles. Si cambia el `viewBox` o el tamaño de los controles, revisar esas reservas. Evitar alturas fijas que recorten la guía.
 
-La portada es más larga que la ventana. El mínimo de `100svh + 1px` en el cuerpo hace que la barra vertical esté presente desde el primer dibujo sin alterar las medidas en `vw`. Para mantener los dos enlaces principales en las mismas líneas mientras llega Bricolage, la fuente de respaldo local usa la relación entre los anchos de ambos textos en Bricolage y en Arial (439 / 410,77). Recalcular si cambian las etiquetas, la fuente o el peso.
+La portada es más larga que la ventana. El mínimo de `100svh + 1px` en el cuerpo hace que la barra vertical esté presente desde el primer dibujo sin alterar las medidas en `vw`. Para mantener los dos enlaces iniciales en las mismas líneas mientras llega Bricolage, la fuente de respaldo local usa la relación entre los anchos de ambos textos en Bricolage y en Arial (420,35 / 393,54 ≈ 106,81 %). Recalcular si cambian las etiquetas, la fuente o el peso.
+
+Medición puntual de Lighthouse en `http://127.0.0.1:8836/index.html` el 16 de diciembre de 2026. El archivo pesa 225 102 bytes, 78 506 con gzip local. El servidor de prueba lo entregó sin comprimir. En escritorio se obtuvo rendimiento 100, LCP 0,37 s y CLS 0,00059. En móvil se obtuvo rendimiento 99, LCP 1,68 s y CLS 0,00032. Ambos registraron 0 ms de bloqueo total, sin errores de ejecución y con 100 en accesibilidad, buenas prácticas y SEO. Repetir en producción tras publicar.
 
 Probar `dist/index.html` en frío a 1350 × 940 con barra de desplazamiento clásica y superpuesta. Comparar varias cargas y revisar los eventos de desplazamiento en Chrome. Para reproducir el caso, servir el HTML en dos partes, con una pausa de unos 190 ms antes del SVG de procesos. Comparar las posiciones finales y el cambio de línea de los botones con la versión anterior. Probar la visita guiada y el regreso del foco con Escape.
 
@@ -48,7 +81,7 @@ node --input-type=module <<'JS'
 import { readdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = name => readFileSync('dist/' + name, 'utf8')
-const files = ['contact.html', 'error.html', 'favicon.ico', 'index.html', 'robots.txt', 'sitemap.xml']
+const files = ['agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html']
 assert.deepEqual(readdirSync('dist').sort(), files)
 for (const file of files.filter(name => name.endsWith('.html'))) {
   const page = read(file)
@@ -78,6 +111,7 @@ Entregar los archivos verificados de `dist/` en la raíz de S3. Si se prepara un
 | Objeto en S3 | Tipo de contenido | Ruta a invalidar en CloudFront si cambia |
 |---|---|---|
 | `index.html` | `text/html` | `/` y `/index.html` |
+| `historia-clinica-para-psicologos.html`, `agenda-para-psicologos.html`, `software-para-centros-de-psicologia.html`, `cobros-para-psicologos.html`, `rda-para-psicologos.html` | `text/html` | La ruta exacta de cada archivo actualizado. Subir los cinco antes de actualizar portada y sitemap. |
 | `contact.html`, `error.html` | `text/html` | `/contact.html`, `/error.html`, según corresponda |
 | `favicon.ico` | `image/x-icon` | `/favicon.ico` |
 | `robots.txt` | `text/plain` | `/robots.txt` |

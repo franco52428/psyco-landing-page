@@ -1,0 +1,32 @@
+<figure class="sheet">
+  <figcaption>
+    <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M16 4a4 4 0 0 1 0 8M18 15q4 1 4 6"/></svg>
+    <span>Dos espacios de trabajo<small>Ejemplo ficticio de permisos configurados</small></span>
+  </figcaption>
+  <fieldset class="switch team">
+    <legend>Compara qué puede hacer cada persona con estos permisos</legend>
+    <input id="propia" type="radio" name="vista" aria-controls="consulta">
+    <label for="propia">Consulta propia</label>
+    <input id="recepcion" type="radio" name="vista" aria-controls="auxiliar" checked>
+    <label for="recepcion">Centro<br>Recepción</label>
+    <input id="profesional" type="radio" name="vista" aria-controls="psicologa">
+    <label for="profesional">Centro<br>Psicóloga</label>
+    <div class="states">
+      <div id="consulta">
+        <p class="line"><b>Espacio</b><span>Consulta de Laura</span></p>
+        <p class="line"><b>Agenda</b><span>Citas propias</span></p>
+        <div class="note"><b>Laura · Psicóloga independiente</b><p>Prepara la sesión de su paciente y revisa las notas del proceso en su espacio independiente.</p></div>
+      </div>
+      <div id="auxiliar">
+        <p class="line"><b>Espacio</b><span>Centro de psicología</span></p>
+        <p class="line"><b>Agenda</b><span>Citas del equipo</span></p>
+        <div class="note"><b>Camila · Recepción</b><p>El centro le permite programar citas para Laura y Andrés sin consultar notas clínicas. Mateo se encarga de los pagos.</p></div>
+      </div>
+      <div id="psicologa">
+        <p class="line"><b>Espacio</b><span>Centro de psicología</span></p>
+        <p class="line"><b>Agenda</b><span>Citas de Laura en el centro</span></p>
+        <div class="note"><b>Laura · Psicóloga del centro</b><p>Sus permisos le permiten consultar la cita que programó Camila y registrar la atención en el proceso al que tiene acceso.</p></div>
+      </div>
+    </div>
+  </fieldset>
+</figure>

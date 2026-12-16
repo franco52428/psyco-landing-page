@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { topics } from '../pages/topics.mjs';
+import { tours } from '../pages/tours.mjs';
+import { checkCoverage } from './coverage.mjs';
+
+const read = file => readFileSync('dist/' + file, 'utf8');
+const domain = 'https://verdme.com/';
+const files = topics.filter(page => !page.draft).map(page => page.file);
+const html = ['index.html', 'contact.html', 'error.html', ...files];
+const assets = ['favicon.ico', 'robots.txt', 'sitemap.xml'];
+assert.deepEqual(readdirSync('dist').sort(), [...assets, ...html].sort());
+checkCoverage(Object.fromEntries(html.map(file => [file, read(file)])), false);
+const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+assert.deepEqual(sitemap.sort(), [domain, ...['contact.html', ...files].map(file => domain + file)].sort());
+
+for (const file of html) {
+  const page = read(file);
+  assert.equal((page.match(/<h1\b/g) || []).length, 1, file);
+  assert.ok(page.includes('href="/favicon.ico"'), file);
+  assert.match(page, /data:font\/woff2;base64,/);
+  assert.doesNotMatch(page, /francisco|contacto-oculto|download-vcard|data-local-only|tel:\+573156269673|WORK,VOICE:\+573156269673/i);
+  for (const draft of topics.filter(topic => topic.draft)) assert.ok(!page.includes(draft.file));
+  if (file === 'index.html' || files.includes(file)) {
+    const nav = page.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(nav?.includes('Soluciones'), file);
+    const solutions = nav.match(/<div class="nav-group">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(solutions, file);
+    assert.deepEqual([...solutions.matchAll(/href="([^"]+)"/g)].map(match => match[1]), files, file);
+    assert.equal((solutions.match(/<small>(?!undefined<|null<)[^<]*\S<\/small>/g) || []).length, files.length,
+      file + ' · falta la descripción de una solución');
+    assert.doesNotMatch(nav, /En la portada|href="(?:index\.html)?#(?:procesos|centros|pacientes|finanzas|datos-rda)"/i);
+  }
+  if (!files.includes(file)) continue;
+  const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length, file + ' · identificadores duplicados');
+  for (const [, clip] of page.matchAll(/clip-path="url\(#([^)]+)\)"/g)) {
+    assert.ok(ids.includes(clip), file + ' · falta el recorte de ' + clip);
+  }
+  const { example } = topics.find(topic => topic.file === file);
+  const figure = page.match(/<figure class="clinical-network[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(figure, file + ' · falta el gráfico');
+  if (example === 'historia') {
+    assert.match(figure, /Madre e hija/);
+    assert.match(figure, /Compañeros de empresa/);
+  } else {
+    for (const [, node, body] of figure.matchAll(/<button [^>]*data-id="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)) {
+      assert.match(body, /<svg\b/, file + ' · falta la ilustración de ' + node);
+      if (node === 'agendaLaura' || node === 'agendaAndres') {
+        assert.match(body, /href="#team-a0"/);
+        if (node === 'agendaLaura') assert.match(body, /href="#team-a1"/);
+      }
+    }
+  }
+  const steps = Object.keys(tours[example].steps);
+  const nodes = [...page.matchAll(/<(?:g|button)\b[^>]* data-id="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(nodes.sort(), steps.sort(), file);
+  assert.match(page, /<h2 id="tour-title">/);
+  assert.match(page, /<summary>Leer el recorrido<\/summary>/);
+  for (const [, pair] of page.matchAll(/data-links="([^"]+)"/g)) {
+    for (const id of pair.split(' ')) assert.ok(nodes.includes(id), file + ' -> ' + id);
+  }
+  assert.ok(read('index.html').split('<main id="contenido">')[1].includes(`href="${file}"`), file);
+  assert.ok(page.includes(`rel="canonical" href="${domain}${file}"`), file);
+  assert.doesNotMatch(page, /noindex/);
+  assert.ok(page.includes('class="site-footer"') && page.includes('class="nav-mobile"'));
+  assert.equal(schemas(page)[0].url, domain + file);
+  for (const [, href] of page.matchAll(/href="([^"]+)"/g)) {
+    if (/^(https:|mailto:|\/favicon\.ico)/.test(href)) continue;
+    const [target, anchor] = href.split('#');
+    const destination = target && target !== file ? read(target) : page;
+    if (anchor) assert.ok(destination.includes(`id="${anchor}"`), file + ' -> ' + href);
+  }
+}
+function schemas(page) {
+  return [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+}
+const home = read('index.html');
+for (const type of ['Organization', 'WebSite', 'SoftwareApplication']) {
+  assert.ok(schemas(home).some(item => item['@type'] === type), type);
+}
+assert.ok(home.includes('href="contact.html"'));
+assert.match(read('error.html'), /noindex/);
+console.log('Salida pública, enlaces, datos estructurados y mapa verificados.');

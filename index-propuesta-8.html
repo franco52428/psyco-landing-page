@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>Software para psicólogos en Colombia | Verdme</title>
+    <meta name="description" content="Software para psicólogos en Colombia. Gestiona varios procesos clínicos por paciente, agenda, historia clínica y cobros con Wompi, por tu cuenta o en equipo.">
+    <meta name="theme-color" content="#F4F7F6">
+    <!-- Propuesta local. Los enlaces apuntan a las guías generadas por npm run review. -->
+    <meta name="robots" content="noindex,follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Verdme">
+    <meta property="og:url" content="https://verdme.com/">
+    <meta property="og:title" content="Software para psicólogos en Colombia | Verdme">
+    <meta property="og:description" content="Software para psicólogos en Colombia. Gestiona varios procesos clínicos por paciente, agenda, historia clínica y cobros con Wompi, por tu cuenta o en equipo.">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://verdme.com/#organizacion",
+    "name": "Verdme",
+    "url": "https://verdme.com/",
+    "contactPoint": [
+        { "@type": "ContactPoint", "contactType": "Información general", "url": "https://wa.me/573156269673?text=Hola%2C%20quisiera%20informaci%C3%B3n%20general%20sobre%20Verdme." },
+        { "@type": "ContactPoint", "contactType": "Soporte por WhatsApp", "url": "https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://verdme.com/#sitio",
+    "name": "Verdme",
+    "url": "https://verdme.com/",
+    "inLanguage": "es-CO",
+    "publisher": { "@id": "https://verdme.com/#organizacion" },
+    "about": { "@id": "https://verdme.com/#software" }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://verdme.com/#software",
+    "publisher": { "@id": "https://verdme.com/#organizacion" },
+    "name": "Verdme",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "featureList": [
+        "Varios procesos clínicos por paciente",
+        "Procesos individuales, de pareja, familiares y grupales",
+        "Sesiones, notas y planes terapéuticos por proceso",
+        "Espacios de trabajo para la consulta independiente y las organizaciones",
+        "Roles y permisos personalizables por el centro de atención psicológica",
+        "Historia clínica, gestión de pacientes y agenda de citas",
+        "Generación de la historia clínica en PDF por procesos y resumen para tercero autorizado según permisos",
+        "Registro de datos para el Resumen Digital de Atención (RDA)",
+        "Cobros online con Wompi, registro de pagos y seguimiento de saldos",
+        "Paquetes de sesiones para pacientes con planes de pago por cuotas"
+    ],
+    "url": "https://verdme.com/",
+    "description": "Software para psicólogos en Colombia. Gestiona varios procesos clínicos por paciente, agenda, historia clínica y cobros con Wompi, por tu cuenta o en equipo.",
+    "offers": {
+        "@type": "Offer",
+        "name": "Verdme Basic",
+        "description": "Suscripción mensual para psicólogos independientes.",
+        "price": "99000",
+        "priceCurrency": "COP"
+    }
+}
+    </script>
+    <style>
+/*! Fuente del producto, incrustada para que index.html funcione por sí solo.
+        Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+        This Font Software is licensed under the SIL Open Font License, Version 1.1.
+        This license is copied below, and is also available with a FAQ at:
+        http://scripts.sil.org/OFL
+
+
+        -----------------------------------------------------------
+        SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+        -----------------------------------------------------------
+
+        PREAMBLE
+        The goals of the Open Font License (OFL) are to stimulate worldwide
+        development of collaborative font projects, to support the font creation
+        efforts of academic and linguistic communities, and to provide a free and
+        open framework in which fonts may be shared and improved in partnership
+        with others.
+
+        The OFL allows the licensed fonts to be used, studied, modified and
+        redistributed freely as long as they are not sold by themselves. The
+        fonts, including any derivative works, can be bundled, embedded,
+        redistributed and/or sold with any software provided that any reserved
+        names are not used by derivative works. The fonts and derivatives,
+        however, cannot be released under any other type of license. The
+        requirement for fonts to remain under this license does not apply
+        to any document created using the fonts or their derivatives.
+
+        DEFINITIONS
+        "Font Software" refers to the set of files released by the Copyright
+        Holder(s) under this license and clearly marked as such. This may
+        include source files, build scripts and documentation.
+
+        "Reserved Font Name" refers to any names specified as such after the
+        copyright statement(s).
+
+        "Original Version" refers to the collection of Font Software components as
+        distributed by the Copyright Holder(s).
+
+        "Modified Version" refers to any derivative made by adding to, deleting,
+        or substituting -- in part or in whole -- any of the components of the
+        Original Version, by changing formats or by porting the Font Software to a
+        new environment.
+
+        "Author" refers to any designer, engineer, programmer, technical
+        writer or other person who contributed to the Font Software.
+
+        PERMISSION & CONDITIONS
+        Permission is hereby granted, free of charge, to any person obtaining
+        a copy of the Font Software, to use, study, copy, merge, embed, modify,
+        redistribute, and sell modified and unmodified copies of the Font
+        Software, subject to the following conditions:
+
+        1) Neither the Font Software nor any of its individual components,
+        in Original or Modified Versions, may be sold by itself.
+
+        2) Original or Modified Versions of the Font Software may be bundled,
+        redistributed and/or sold with any software, provided that each copy
+        contains the above copyright notice and this license. These can be
+        included either as stand-alone text files, human-readable headers or
+        in the appropriate machine-readable metadata fields within text or
+        binary files as long as those fields can be easily viewed by the user.
+
+        3) No Modified Version of the Font Software may use the Reserved Font
+        Name(s) unless explicit written permission is granted by the corresponding
+        Copyright Holder. This restriction only applies to the primary font name as
+        presented to the users.
+
+        4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+        Software shall not be used to promote, endorse or advertise any
+        Modified Version, except to acknowledge the contribution(s) of the
+        Copyright Holder(s) and the Author(s) or with their explicit written
+        permission.
+
+        5) The Font Software, modified or unmodified, in part or in whole,
+        must be distributed entirely under this license, and must not be
+        distributed under any other license. The requirement for fonts to
+        remain under this license does not apply to any document created
+        using the Font Software.
+
+        TERMINATION
+        This license becomes null and void if any of the above conditions are
+        not met.
+
+        DISCLAIMER
+        THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+        EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+        OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+        COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+        INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+        DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+        FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+        OTHER DEALINGS IN THE FONT SOFTWARE.
+        */
+        @font-face {
+            font-family: "Bricolage Grotesque Variable";
+            font-style: normal;
+            font-weight: 200 800;
+            font-display: swap;
+            src: url("data:font/woff2;base64,d09GMgABAAAAAICMABQAAAABFkAAAIAZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoITG4KDNhyNMj9IVkFSgkU/TVZBUjwGYD9TVEFUgS4AhAQvXBEICuQAzykw0hQBNgIkA4U8C4JgAAQgBc0iByAMB1stCXEDN8cXqMty24AxPv2jnmQKlGMfBeRmiViInr5C1dEcNg6AwbpBG////6lJY4y1HbY7MFUlIK3+IQma3FnTBTKizMhCOD1lL+uGHQrM5rHilCVsLGFB9W1NfCkhK9FlSGotAsWzOjVsPNuOYoiHk7+vK+J5O0rB8HLn0JLVSy7a1jHm1YpRrTJa9AqHAgMyQzNOR3gjBXUMRMBxIqItJO055bPH9pqplLPkL5VmqptyU0q9uPPBnZXwzlYLuug9Qa3muZs/2g2R+HeQyxQHi8Vi3abqgG6u09UH+KPOMYFDD/Llf00629/Tp/60hOPRlgG2yxkiS08kPNfxSh54LvfPWnq3TXqHjQl22RrgY6PloUT5/c99zk0WZ34WUBXo+B5fWVfXB3+TZbAt59nELgGqArql//89+98Z0PcBai/W//Pfdzq84IiVkzRpTnpOUHCgK2mIbf03hAEIDjBUiJi10f+y2qvql5XrRukGwVNtnxUW6QbWmIGvUTGOcRPiprc3fW7+/6nxVXWxf7vN5dvsRaV6EU8CESeQhJgDMYJY23l19kpsy5xwiSfmqV2Hvp9f3gg2RM4dBwwoS7KKNlPQVoC/ucI07Q//5O5vs03glO66KueHWvT0Jte0gC97fpebAsA8QdJQgXDEUk3OCxqetvlPG+EMKkpFOKJEEBHFwOqlFaAuyunU6SL6V9T2I6v/o7CKEi7OcCD8ToMuyptvrv/3F8jW6AoNpHoqq1uhgNSTBcL7mC/CAuZmAbNBGshAZsZi/nonsIgv8MROvkp16dLUbXx43k3/3Ld47wEPkMcDJEFwTLS449oIDsiwy4ypGauFWEcbtEUrSR0kFbTT3aR/rOHfncO/dtd2hDbzahdCCJVcjVG7mjMnjBl10vDGm/POG6VijIpdnRCyUCMNYUbVGTWjRt2p6fP88/s9be193h9FxD5JJVHNo0kTbwzNNDQaybQEQqE0iXMndaa0ytftCWgsbRjXdwWAZW3XED0bQmQIQ1PZon/iRg8SCcx+xVkOZ3Kz/ANOmo9rkja9w1qMR6BAIMyUmXLTYvrPntlrxlE+EuQon9f1KMd1STjssuu6zHqUyz7CR4LIR44gL2PbZVfW+ASRcFnt75IgUkSKPIpdr8suu+yyy67rssuu1yUFcwvtb2xMhBWzKRskksZyHqHMskpfYqTYlpqCinosV/7n8+LE2jM3xLpYGUg2CWgF8P/7U13//ddq8r4KulGIdFwF2KfDkqPC3m6T9SVHev9a1bEV+npBu6T8kPRLskNgKk68E2ztJAg4KSoOOQWegHikYQEcpp69W4et3cbyXJ4nb7x7QH9icW7TYbjrBpT4SDMMw8C8v7eZtv8f6syKAxtW+Cn4DdOHqSkzvbR7yoJ8GVlnkIxrXh1+3Vk3e2CQAwCVnQqAniTDM69Zd2EuOiDoUnYp25Tp0zRF/P83tSytasiAYwl5T8kHmYmNz5WErPvq4eH/9z/QBIgWqz6rwSGaEokiRiTRhmYMCzN9BMrY9YabjbLZjdikrI3WuCR2SeqjeM9mm4QKolBr1fQ/6ekuw18HWTIiJsjTGndJ/aYWOe5dhnZmIc1K+9/L2M4EUUODSjSVnBKkeB38AG2ITQ5avx8ZY4gxi70T//vf9LD3t3vft+qoqqqKiIioMfJiRFREX0VUVfV+ncPI0/DdixQ5pDhkyNhlqD+d/H/o4v9NnpiYmJioQFSQHwQCgTgCcURF//ylxhMgcrGLh6EqJaxiE6J1MJaJIssEYxlTQi8Pvc/P3X7W+r/x/yuQzgmCB0EQBEFwIVi4sLAwsDAwsHDhv+AFfGWAMTLjYfAaNGoEzZpBmzbQrRv06gUDBsCMWbBunW/TFh8AqQHfettscasG0dsEHx94IwG6Pg5NTs/iYDR7WY4XJayoWqQHIf0BiuEESdEMy/FDYTQWJXmiqJpumJbtuJ4fhNF0No+TNEvSLC/Kqm5kq7TpoMWEMh5rM9JtRtZ5OWBgsTlcHl8gFIklUplcoVSpNVqd3mA0FZZYHS5fKIofAhBl64pa5WOdTUi7fO6zGwkDwJYCnZ45O3/ttRsZ/WjJu853ZUcXg51MBnqA56rZEPBoGrJtPfPAPt44PO3T5oEPMz6YR2pSo9wd9VH4/wwCqbMWbMU29GA7ev/IfTo9aM03/MgTXvIX//NZeGIJO+rAoYYeRj6Ek8Twkh1JilObljyRzbyRjypScrmV19KyPujLfmpYkQr7b8vb0ie62Tf60TC0RKePdhxzfZ4NcyImZbJHMpXTNq/NP+aDjWcsm3AzbvBG3egbY2NvyCZC51h5mwRAJzgQMSUA5RhA576Mvhm275byBGAL7CcH0KpTeVAf3zsQj/eS+YNYqZ3x1jx5otJv7ituhNloVYfwLc5kyX8OcQ0f3MQqJuf6OmtOdf3IwWWdsDTTPdHHva9wEmcGDw4U6ef4gZcLpkUnsuIevV4bv7MZYZiDVPy1PNdGonPnQPqlYL/ZpS6nrIU98T2feWOXfF8vpmr9Xl3JjgcaNac3OHI3F/qx2KnpXO6MceBRLlIdYr8C0LUgr9FTV8dvbYcxN8mcSOmdm1ve+U9FevWSxV7p+SF4DBu13FRbhbCpeHuZvmIJbbqfRuAJLONpfs3s9RDwWlZsCNawND6b5upkb93RaSbF4RnNrB7vEJfbAXooPwWoOGatphd5BQXZFugHRKyt9jYgYvRx4Sh8Dr1U13kZ1Hx3F8RQYvoBY/qtXn+G2zijF0Q7mCeMT8JNWMgVFXgS+foSaSY0h9y61A1kRu02Jr4byhTuRRd/lwt4tMm8kv5ExHa9VPgHVrOmBS/oBXn+kIOBZevx384BzQpy319fKFHZ2dyvR3Oy3ubydr/G8cDW+e+nWrlmOBVA9zyeWN7RgbuSD5AJHQ5Hj7TeLaGhQSgO/D8BuqcSwA4oQft1dRCVAXJUDLilOlik16dsDJgMnXqDC8+ugC8x2Im56OF++ABOrwb8pkG0Q9f/mSRAM2A4vCizmXcqMVzFrvLo8fIhflQfxAlvj+zjdGCrc1TTxt9DPnE1u5pb7cnMnYqFri9QZ66wJVwbp17DqeF53jk558pFSNTr08W5+rZ6Hs/Xd+zmbeku3/VbsZduvaZT89YtfLq0GM/s5+kLanu+RK+ed9OJ9977emEv7Gt7q57vN2eZQOWaW1JjDifUoQdfwhnDOLP4i//pfNGWwiP8coX7vfvEQNCL/nmkc25QE8FuSOreHq5ElOgqaozGotOYHtcSdaN1km76zcjLWUceWwDbV0CxIESAlo7IyEjLJJlkm1SydFlscrikKFAgjZtbuiKlMpQrl6NCrVz1NeXWWqASvZ2rvmCh9jTQSDcWbqy9RZroQJPd1+Gmu1p/cy10psXWu71rXWsoNSGCH4UIAIzh/ciUKH5kra5/97Rpfh7xkV+uTug9xg9/uQLAj2xe8b2FUMz8U/R7pb7UI6fxh+QEcBTsyEEKQqqavqTxCtCZqrQ/cWwm4QxjU1BijZ+18e3Y7idgovwWTp6rBB/DIySOfq9gGwzYnwu0MxPCQbnngY8cGZsfRJziLgj4ZiluumuDfj7xSZkTtZ2GIW8Qogm2zRbG3xRDprhcSpaZx2ZjKirEQfSNtTUaRhZWyexSOOQpVa1JyAWDRiUs7Hkk/OcbVHCdlrzgb7Fk8OWD2CMRAt8pIi9JHuQ9Vf0E9fI3iy92OAGd6o+Qn6aHLQAojJ0ln7e0hKiODUd34k3S6qd3Tpsfw8/gYFllcEieI6zu7wpm/QM9xfz74MT95crNkx8XS7532lNaAcFkqBctCaBGPtVDaxNgpAa6M3zQu4OfuAyJ3rYBAxLkyaUFy8cU5uE7pYB5KU4o7lkuU3EJF3b4fm6OkSc1p38aqZ74zwXJd7lQ8tBqBnIOPWg0fuQy0fjeMS4H68OmgmY2DAWsK/GRD0tn1Mga/Cwa3Yxebb59zjC8En9s70USJpJ7TIjk8RzIT4uTayo79uXpyo9cFAoCXTf1qg3AFwzv6iTfWMCvvpcCwfy/MDXBvPVyQ5WQQw70DCPSwTLAY8K9tYTw/sIUBHxVcopH5Cvu4BD8DhK5Y9nzF5mIkbkcgrMugz9en1bPM76oXsdNa48QiBeLxE0kmA9Q4SOWvsTooVPU2GYxIkwfptnrOwXiodvJpYp0vBRA49GTGXdQQWkbqc8svGbxJyTv8abyhafwIQUaHcSl8atSrmF6t63oqx517UiBmNs+j99aovQQYXl+BZivUolW3YczdF8Uld41ccGr0AhLUGNQldkGK8Mk+7x1iVW0u4sp/jmmlVnCYmaNoPweIo8ipIZFjPcJZtKsWPy0nCj3upgqc9bMQK8ZsZeJ49K/CYn7x8gD5XGt2TJJW9vKF/mD8ixGqek0XRyxLF/p420+KNehVYNyiloA0KA4UpwsUA6QAwDc87atiR3LgHaYspEMzmtq7mHGXxVxcQ3Le18Dct9gUPYQzd1bzVTby31MxxZ/m0kAzmLMHc/a3UWCWRplNUw/ysWW/zvQ/K78mXdU2TWgzKYZ1qeF8Cde/CqUtmwDA6WUbxtN6s0gmqo3D0ZG4CNVCgDCGcu7zUN/PBwRTMfJmFuvNZOgecMinRaFbTumLcyAO552EHPR3baIxbwTi2usPWsbdPhCenyGqatFWHueo1Q4fdExxVr50s1HE4jVJo6L9oZELiMLVb7rQrP8OhfD4lyBG1d+DsiQB6LzPsmdlym1+NVnKG5uIvdwmhnaY7Yj/4mXAcYdVC2pBPkkM2Xkw/jAEyTcXDKl3oKobjqlqI3QqtMXzjz1S9hXlctfMRKef06Qp9UJa+QbA9AfMj5gw/U1kENDL1YevlGASsa6A7uurGCcTqfy/8zf+3nZUgdoQTvjTyH/IlsUhwy4bcCBtvZKZX9FpoHsU580qrvFItie6BFtPLhrj9Vag/YabcF4AV9IullHSFr701LFEbplMzEvprjdaX762S5LJt86uT64Rk4DFqJ29tQI2nn5dOjUzS9wBYNxMc/0fvd2IH2xkmigd3E5qPqmAnunRdZQWmL5y5xJtSIfKL8mHgrryunpGmeuoJUYVINDhIGukpc5Le4RLiHN2nwyeZYFq22IglGqgpnL4avGh2Fw97T3ciIr/sRJ1kpzhjcLQfnAEliiQD3z6agcNIpIzFZ35tDH9L3vF6wwxxm+0AnzxXXSNJ07zerDztik+WetF9UYXtAytudr8HptPRh2wWglO0sbOZasEH0rI+YU/tiP9pkK+h198t7jOEflTvNs5oywD7azszlnTdaKax2cmM56WNNOPk8XNgXCAf7GSmt6u8QbXHOUv9U8f7AtaNX7uszrsNWgP8eatS+0roWewzu6D1kqjGL6U92v3h4MCzjNHr6WpZ1omeYbRssntKwBxqVvDP0afQ3NxeTUhEFNjadPTe81ju+Kmpg6VAy9bH7yJOMxyolyHAfNUnOi3m2zWDkas0K+VJt2f0jN1Au4ycU86IPi/s8wCbdSrkV237UkaHRGvQHA3sjkM+wLAPYHAAcCgIMBwKEA4HDQ7+dIAHC0WdmwIn8wbRAIZgwpEKOhZtz7US9hu8SiuNIsKcYiZcIWQlhAWSfSC+7Ty7ZLrxqGbg0nuoUdyh04xRKD2jGfDDg9EIcqr+p1UVkdM62H7zRjUDfEDNW0ce9ih4T3pmkxgNZ+l1s2V6Ty4/Yv2NF249Iug2i3JtKLiNDLiFC3ialnQvzD3kaoX6eIn9J91OowSDRINNpL0V5SWF9T2p6c1QxoQPYshOpWOqQLDkNtjLplVKxhOEJV5FQsudVcLnxptQOy2iMIFTolRcuWYUEtFGWUK0+bungzNxVUmZgZG8Xt1yUJB2Q6UY9WIxq7Xy40o/xttBSjIN4mBya5xYG8giwxcSGBOqPRDOwQ6Qe6V4n97gsmVZ9NAre0lTceVjt9wWE3cc5Vu97wB/U3vxfl/mms9S8a7Ncaqti1yFBOyMqw+J9ntn+O6t5f1Tkqvdqlzz6aZtsvqMcO2M9XHdIpnugjhiJ01BQuwLGBSAmVTlKBal2h1aPK12arNvJgWWwwduIlZv0pEsVqxecytLgSbtc0VCONKtVwk9iQAt1Xu9wjlaa1Bh+VltBBFLxuDD1FJGnMhLj6ilIpG5Fer6Nvu4jVMleC+DaIbs9hsujZNHZ+y/HHkCFWmQqaYi1TeTdSS1ZSyoiSOfOZsgLEyy1axlSHzMOC0bAHA7ThbjWfi4jikigWRabeDyN/Omhghhzg2SbGyl+h3HmuxrT/dP8Lx6f1TIcEL0GYqNMDXIj0C+GBxnxrwEyzPSIGezE6RxgBLSNY184KuqSUm6S38pCFtHrvJjsZCsLXgNDsOi/cEc08g6bQ1+pVgPplI6nJgJFBEhJpktCGkg+zUrUe5QTxKqmgvl8GqO9Uw9wq1pCxtaU9vnUdXw91BLsrdVfrvt/i1wKp85OCFM4UQhFsVJaqRYP4+3U0ci60cMT8VdW8w6PMLINJeRNhInkay3uA1iwzkxMTeQYJUWSQMXLCrHGZIMkRJortsRM02WMUMRzxhrCMYBmUGSyhZAUjLCdQNpUrp0nhVm1DedAMqmDJ52oiVqkG0+SrkZdBHtn8do6W6lJau5vfWjkAZ28Xc1D4vWhpGW8qp2dMG0aMGX0SzWZwshGzQialhoDuRsIBBiFwcQ36ziESCM09sGJsWkkfW2ackCeWEYbecaluuYNZTxJHrDJpbvZWVGMgojSZ1lwr3ngA6LG3CrPJhrklnM42uNsoqgHhjs3KZGtXMxHCitwTlc+i5D8Z27hfLqZxszwAUBC5FKsIqTLNgb/XCTEXjAT6TWE0CI1VUue6xFGZOYQS8ywttyCXSss6Ircq12xrhiqzbqjlKJeVQrHMEzKWAsKoChBmMFY2h0tc1THPkt8ABwe0ICELQmpdcSl1WogG7jzwnxswJ9bgvxWmzN8tI9kyB6gRb8VRZQGRDquIjlnTCdXWDVIzsLStoj0DmkgIEMWGIBUasSNt5ApNbFlUCTMnjrknnnDXXnDRKrVogN6W9HEoBwpTSSH63W2cCUimgvkabgPh4FVIvBUjI96rnTCpLiIewmWOizfMZzWFrTtC0Xco0Ut6Qmd69x2u4q6gP2GtO/wRn1NviMpQm93KlIgnSjDusYVM1EwjRtg35DAVTisLo3snskDDGEWU0JCm0nFJSIVsSfRafvVlpNi4++hpomYyvdeQFCE8HOJhhkdhf2FGHxKfOS2LeJvSNJbYG1Je1kVAvO+MosRZQkCDlOm8oIuevFrcMBfxlxtJjoTEYbiYHDqPUzq0w4Yh3E8YcRrRwoFrGqu6yvGt8CxKwjEVEU2duBDHo1mGV/Ox1vXQcydI6k+fkg8VD7odU4TcwqHuUNwvxlwZZSXyzOMPnDAlWSiWG2+RbtjMG6ToAGfg/ELg5PcFh8prQCJFI+nytcORrNsy6IiyULQTlwlUcUXEStSKA4cGGjnA/DhEidslHPrIiRiahOHG1JVC6hi50/GNZpsYy467cIMSUvkuo5xgPkVuFD6XO2wHKw9Eu23gh1iNsoBoFthTdosjBOszdGlVvPSVTnKdxGnzJfYZqR/3rNjzDFqu1JHpJ7qxMdQcGmIl6EABZ2DAdgVUOuy4wwmAvA4KTzhm6HG89IBx4x0HHKwCCQjrOG8ALSzzosfpDWDEgO6dRW5s/BKPxFZrV1gpr8LL+CSF3YFa6uRzV/+uuo0Qyy+1EgG5t4+JZVd9Jm5OP9eWOsnsylMwgcgLm3/WytWb5KWZqI5vY6pdSjbx+eKwwkT0u6Hi6XKCG5HcANjkbGANlAfxNRtId6oxlGgG3Q88qN9mGe5QvMhg+dQFdQTunMZd/U3dPNwbCGHzDOIgx8awrNwn8iSnrNBjnDa1eGdl3koQdS+FUOxvJmFnLmpV9GSKbnVMB7xlJuA/ZiuItf5AHDNCiVrhRRuLt8S0sJWa5R2+T1SAv8JcTEM7pFtWDwqsUGbPqTIY02SthB320QPmUrsMibxSPJzPFCt1SnC9bodml1/ssAIQ7WMKJftq+0udsrlEpy2cjeF75SgmQQuLGjpzUzpGT1yGb5R4bG/VxrhZUxjT7yoVUMUwgHtwL9yQq5UbEfzuCfS2rOxVzUrDuIgfAnrqDmQZfSB6Oy7FoU6D5pMiYRiUo788wZnWbBAM2CnDt9awHW/GW3AX1O1JihzUNJ/KjdqguQPie4ki8BOb4yWRVSo9sDaoF/g9hXjGNzQGQwKpEsVLJLFJ7yyKAvzniWH4m6A9/EfIC7xlUGgUhjn4wEUSnxk1NpomMYMWpdsGPZgTqZVIqBkaNliwJAR7LPkZz0DJLFTe4BUAzhovHxMDF79iQa30WALc6sC4EbAUJnnF9Z0imMV4oSSXuxBj00BArMGARMMoHu6iJm0jAZvG60oTLWUPXLexLXn+jy89/Te+0awtfK+Y/+AnrqT3e1dlbLi/WebaCSK38dJ5B5v33wkMLt/Zh8+HalQ9JRkpAxMurqMC592VBnpEMx+KBi2fziDjLYW2kHh1C0qOVKJCNVUZIesa61NKPFSgAiigl0ULb4PO6+aMgKVzcVTbIarBFhzMjfEC88NUUqCGx2h6t7XSAg4Kz9DQ3VCRaUC7qWXtQWgcmoTmag0CZqrRSZAf4G5WlyQJZGQMeyEQTUKPMyxjUTy0HqnTsaRoJGZ+2SIZgjPNQF73wlC1UcBLEz9vmv+98bYyHrARhDZGJaHUhFVHB6nUZSE/wlIbZXmjunFmIEk+oAcmBsxRHSy0HxqosoBchpisFk0ywVB1IAJTRMGxILuq6loSK8qI13DRMsxSdtukkfRckVCPJfqIG4WrVjVCPQeLTCGFaY2rfYDGrQEJwAT1LiWNyctgoWiOFxHluMUv67oGOmZRx40Us+rnCyoX8SXqwoAtIxcKLQSsHUrEhT6u2JpZ0jhSNpbdU8m9EjDQ2ZZUI5xWigmKTISTKlf1SKEWkDnCG7OTn1qMB9NWFD+/GS2J47iISm/iiaxq+FIQjQQaqlSssOiqFtBw79nVkFpJNnzHquM66djER2PnaaCUhoWm2tyhmQPJ81X1Raaa1JzZWRpVKCoGiDTXk3nFJz5yQ5kCoIMX0tRwapcZ8GXUa9QN5yrOXMglBXL400AhPpsFpuQxIyiGAQuD06XZsaZQuXVEomkrEsPOPtNMlmEn8uaYvXgqixxl/g55B1oJW2NhKBw1ZjgCRWEKujJjlW+bLsIubyPmKbKtLA8F4gSxOe4psnflV1N0UEizQ8PJkCQaoIETk7ZxNDOVR/eIuFCQoiNm92B3Y8v8GRzRy29LtumXmtuIk1VaKmvsQGdPLrMcZkKRt1iNhN8Tmo+S6l9z1x/CtYgbIpaBajYhpodkVows64k1C6k80MgJhoeaYip/WatR61YtobslIA8lhLn9joIsFEXCndQgDTYWo+0FEdTGuaJX9ZAmMkwg0lAghtuKCMRdckEPWVrhKfGxkKj8A8ncxhTibysLZE6M8HIG8LUAkvA6HvqTQfm8DFfjnletkM6xp+Dka5wQyi7gCAgN3cChT7QS3rs8yXiSGyGJ785GrDNSkdgncJdS09TosRNqTBp4K7d2PiG3KvrXWsIJJ+63YbiU3vNDg9atSL5NkJ44VagsQwjjg0MDQlM5EfmsLjVFuzmmFRXL0JEhm/HaZmhewad+pJYoTI5d9YTrMX/kqwaaIne2epyOZPy+WNh0XQ4M5d+JOap9cqCBCIC6F7cgOx5MflTXp4wRoEIooY/ynjYug+GRz4+OZYt/U05zUR0S+ZdKhUf5MpXD1smlQwrqAC+jVg3hLEe/SGCApJYigPBWUB80/B53A+rcs0pQb5RsErDKk39S9AVXo/xUnNdQ/x9ILqOQIU8x8wNeecwfraj5r08Kc6hJYmiWLxRSTldG4G+blFqLvdGxQy+KpuP3X33+fEu1kF6hxi7tBvJ+UGg5VDjW2W7txjjPRRYNsb+GdzYY5dL1mw+qxjynpBNIt8UJDA7/OK8YXgcqcT38xfKeL/4yQcQjrUB+lpWLGvMtyBs6LhDIVdp2dAzMGVYbik52Px/5BWEc8ezHyTVVadU/44kkYLUDYIinSh3lIIYk8ZBL2KuzRs648KQgVz5RBF3j8ldze+sF3AaRiMz9njri0EOYFSk17DHo8esKZY1gDfWVH6k+QUpkjRfSc9GucdjZcbOKhJ72k+dNuaLEFJXOMDwy6aXp4yzQlyiLF5H3WwSfF9qvoFkV+ZR1MiuXuveFSyiMZ8pmYC0PdKwi5Lgq91KzvaCcVT1Pr2SseW+m2KTX9O2k2KtXi26jVdLcl/sKfNs1wJTy5zNhPJ4BUDpvcaxqFMwwLxhdnEdJLO8teyeRqaX4WAbP6x5ep3p7iAjEPT8hiXoAaxMB274wn0g90N5tY5+4UUKjVpSbBz6Jal4Mt92JlW3J7OJRDSprUtySGbkA7rrqSTXp0BwbpoBJzXxSwDRCgJ8dAflCLJLIx5qBsuFwpQQaKHDrJkRiT+/Y1R3tTBeRlGIJu4QPUqWSc8yfdpZwMm/qEAL1p1gphJx5L413E2CQzeoVWVEYBatBDGZSiv6+YpfbJE3Tz8gnBm6uYvP9GiKYQrjkcr76ZMC3vMMbb+zJVVrPiRvp5fMw+ztPom7KvEONCqph2v8sLpONPG5gLgXVUqYsVvfCpPCBd/X5YUWLZ2G1gacdZZW2McE+A8TAtADeV7WiUl/jMi6j0VKkkv3gYzK3mRBFs0Fil02KGvsk04jEhK82NvImcOB3sFIrRVU2GsNAXBSLw4IGtX01a2FpsVfZnV9NKhsKG1T1A/lFJmoW7MWej/RKULfUXnXdh6emI4Cq051K5Hcl8JNFXkVoF4hQAEHZTQsiYaCIa/J77Ot8K5fUmpDQiT9VplI0SaXo++RuACJXfsLAJegdlKtmMjgIs9j5Td4oOwcX/rAvzVV6AOOTN+PcKwLi8xLWpZqdvIL2nXbl9VTa0jTelEjRxxsWrZes+95SXUo4uHDQYY/hEKPDzOTW0lkJcbyZKlS9NTXdZBYCSiYoCrHjOynJiJBXMEPDzP3XGZm+AXQlAj39nC6RocRmZH1gBXFvhmgif3q6FUqAPyfGoy+zaFXQbl1F5S6/Jk75TWgFTOfVkthPJkhROKk5LaZSkQPLdwC3QUb83ojU3hWFymY92YjxvTApNn0bRoF5Pjn99NyNwmRVjr6GVbldGXJqmHP2sLRkypHzcmxcu5a/Pwo+u0pWnGtI0qREqdESN5C79ZRrOlAapWBx8iF7DY/dlorB0cMtWSYkZYMxG0WWGmx8thAzX5cTUmzylCHx8EpCcWzpwEdOw7JViiT1SkJyfeki8WgIE9UC2MnHblfyIl286tQXOR/TRDH+aTctSh35kzjCCen5g5cSiXooVtcRKB4tIyRVgt1JQ8t4ANc9ZikDbfTgdn9CFSVs1UwEzGbLeuHcKFUkaBTASfpYOxqh5QAjqI4zR1X9NiN9Lxw61QOwW0uBP1WoCoXB3IMqLImAaCvGURmd9GptPKmdgGrBS8TOi2pgNBqS8/cpW7lJW+yfPaW0Eic5bB6iW6t6mkzKhILajb12nE+jAJhK64XMINpIzqgGzv6UhddykDoIz0lpD5jfJ587QNeuonXjq9cUZlB3thz8NJpku3P5dYrf3XmDT94qWtiT6ePouQVZuuapu3X5VTEuPjxS3yvZvVlQ+pZx6OTx8cGlw1qtY+rrSRif86Dl5/bTGZ1/kjz1r+KabaJGakmf+g9HnplHzyG8TdL9wUegI5/yOt6XkfC4GDXp1AySIrafbjUFxg5F7aSojT+yc2+WrPoMWheg21F4sSwOeSNnmaFKsuVqqE6qjA/J8GQerHgLdxOPvjAhbriwzfY9WNEIvtxnhDJNKjh1YCKTkdwkrY1m0TNyAVOnRXsBNJhCaK0KgwbJvJF1FtHFDWH8x7d/r8ZLeNDpU8+Qj9YF+eM6vzcOWco0v2L+W9cl29JaSRu8KgxicLLXxwxip9V5mZSetUIWiPRcxGDSxBXxFuivU3Kx0Zy7gGxQ1ldiPmgJ2kofntUOMxk+0NcwcQOKKPss5lb7AL9QatDemy039ICLyeqkQWAUAomfctk1PQ1aOEcvSOzj9qvdMb/ZZSrnh97UPm38Pa5gBbvn3Z/e1aBuKFvfJh+F+nMcsQ2s+SpBaNvGUGl33443vRbcoHhS8kFjhGEWIQap3AZuyMNXWHzV9KipI7WGFxSXzCaEKeEDiJn1YEGUY3F9DjMoVu0Fg1lb6UzGQTeHn4Fj1zq6/mYLOrUJNVlkLns+68GZx1w7cFvST9YUKBCDpGvrur7f6YReDmpkWHA6UwO5WaeBQ8lETuadfvUcpTSDxv8xjgAkzBIPjto0TnIPodeGWcjj818o3UNVOVLcPWxfSL468OgPf8sGf7fQv351wD/PblIZwNB3sLVv/Xc/aWUlntG0X/6rVXdqry+JMD2RbBeN/68xX7DfgZw//93SSpOakqxhLLML3nO5k9BthBsD9WTPUlpOJR/gqGWHz+yDP+P/kTy6yXJAc9jPJc+3Bj8dWmxdCvCnOD471tZp2lmi+jmjR4U7yaDqyUX/a6j4/4XtioCfrCZJPcyjMRsVGXpJcKZ7SR3B7uPw/PalxuonnbKS/r/TcVfFWQ8QEjn1n9/dP7cJShcfuJj+GQD0cVhJOddZULO+AfUzOozsKWQpJTIDyDIAzFIBYWy3ISL5GeMQ2xhJvIC62Wz5PDcrkXUcs3YaqPUYv7ohAINuOPAAiFyY6tvrX838HLaLWYWeMvTvRW0lo5YhxsfKwBmerP7MNtsKr+sk1Edu21N2mCo1P16caIFKAi60nCfpXjhD7kGCtrI8L45Op7O9dLIBYFjQQoIquYmNaRfp1wvRKSwclCrhpRi+ZgWOWcGPZBneYdSgsPlJi52MvBE4gpdZb4hD6IqkTZe16/eDRt2G2s+s+aYAI8lBFUDkpOcp/rb2TApJ0ksjeHMrk4ZPDGgV6GYiZjc5xKjWIAXM4UrOLBXoDESoUiFQVGgmPU65Ps0FdLiq6MTRwupoLlPEYIwjD0kg28PyvGC4J6SS9fvlEq52Woyex5PyVPOnMwe3JzTNr1Q5BlcIOp6Hh0qtWMiAaRp0gxmp6FZuEeO/E1nZhjxZOypjfxIcekeCbSa4vbQe8IIb6ChOqBHH2Ys2LRfrUyY6VM29ANITPPqsELmrymkt1UbMaHKpMnuWJq0YcD2zbqmog5RyOkpSJM7f6ycrK7QUVEDkHaekADe8/Xw7lFUhdK3Z9jrS1DEugRQ+7i6PWGYFafkzA0z+ReKRmzbj9IeHhmaYBr6mzd2s+HhCBPzsZ6tNUNJ0PL2V9QsrD/I8sSaTD6/oiPtZnk6kjWIo+FiPsh2QmeuNOY4qDUODfdwynwvb+AiMBQNAyPCT+CsdKgdnYW7qGKdImxDl4YAjgTKdoB/DnVZ/IiWfkLAJyj+aZgvryZA4Ub/GsjYPLVxsc22Fzn0udVh4qcGKvgFq8JDU1jNj0wGFTqlSSv5T/PrXQju9ZKK/8EbuF0CxKCEnuwYCva5SUmLKY2EZgqv0RNiSdTIvNY6TTXccgWbUcba1sgltoo002qRkaj4Ec4zuGslrL9Hj8WEJqmWu+0ReX2BAQ2La7WsHUJgi8pduewbtcPf/7rvXt/AFMdWlIEuyt+qB+yA9lymndzQWQHbJDyqrBVQiNcPEilptKcIsoaqIHLczQE6JU4Nt3mvJCd8BogPqNjEmdXPubZoEAYeA4TMBdH/gg1K1uv58kU6Z/tW0lATIjYDVxhu6qcCfNFEu5iwZ0gmGyPClfJNT3oiGGYEba3HBBnRrWtx1PM/raHLlXCqVk17B9alBIWEXl5hIPAmHFz8zvOCiKYJCgJjhtohiog9ofUnhKyMSwqqz3xcxpX42SAPbbJt7pDTyns/kGX6LJYxLuJjOEtUcJ6mTaEVNJ9qeuBD19BtCgMehBJWbcxgRQAW+BZwouqrpcits5S3WehPShKQla2zp7AMS2eqKpKn3tE7/n20ANeTh/axpPXpnn2jWKaR2GGuo2p486BKpYNSrmxZ7f0yCWUJ/+2MR+PVfWPn7imvbDqdxlgaSbFksQAFJr/3si5Efu6N7LK7RFXWVmOiDrc9zvckSfc12aI9WUJZtfFIJxkn7/9U/3wxQm596EED9rqyQkslaJhaqMXeUGRjCWVhEmH548D/1AuVQzQRpRRhfZWcPDa1akkjWxnitI65/tNYmofhBf3VISfWZPg3Aq7j6n76qJb/+iSuKERXdCBnYUm2PHXOl94eS8upxPtPACnqvAOXZFvFWxChZK7RkzyIi3q23IF52A5/TzWJVKLMORemoE1snsrLkbWkXzAmqxKMr9z7XD32VNrUt87pflks/RRjfBzKUN9euGvA8uOtHk+3obQ0dx/9fS8+sAlwxUl/9fjvezZ7BQxXYmMsRBEjuBa1/xo/c0YkEj/ZaxA4joRdpFLcys+PmFIqo1jvOTtp6Eq6oiBHFSFHAKtlBxk/EULxWKjAxjqTM7AI9R0b3AoDiVfAcSoZm0ylX2p59WBDKQOpsSeZkrEle+kTqtpQysUtGXT70wQ3TWZ2Cpbpd/EuUI3euE4gV0zREWyN43c8/xg/2R0INmS4+nfQKTg2586LTuGacvH+vvJKp+n0UZfJFvxsRAxQL1njObTMMvaSjJgiRfLtkpUxtI26Nblz+1RA29Oonx0L1yyjnKV0Gdrbg+S11Ia6VcD9bFp6fGqVJadXGxNMJ0f/S5ANT1RKGfMl4TCYDPdKMhzaYXxiwkUTRI2VbLvnNEMO1KItiw+Z8QYQRfEm5akkDB3vhs1EKIU1DTbxF9eU1o8RHAVBABo8xMj6lGiywck//QNGw49QaA8tQ7I8UPAKnJVpZaoaS24MUzDcBsko8cdhvtoet7Gw3KBIO8BhbqU/qVMT5nNjWqZkaCaJGMhPP563/KvqBULOyre9K/Yqt3wCdGlphuU6IixoAXwoTEsDBRl7mW7y/YDym33SW98a4eMTg5Zgrlo6WVuiqDpOc3IQGsSM3sLZBTdlNbeEEE9GUq2lNfgNa0jEVtUgoAzotonJOlsjbYJR4zvfut+xIyScZO9tS7ybS52Hi5J/xrtX89tcpJCRTuMJQKBd0vglZpRnoYYdjxDETcTqG/Qyjcf90hibjCds8awrmHM8+Qw0VOAt9XTHN+7TSGgrcnDR15SI85xw408O7QunGBzuNVMp5y9qw4/IfPrBOIgwDqBlcJCXOG2rBishcrj+OntOQ0NVE9kcynx/Pvka/igcCgDrLQFiDMrmeuEE198x4mmRCGXhWc5HR4y2NU22qxEEL1JXUvAogexk5wyFwQ2rXRZZwZUt15cBtXpYPLdymYU2oeZaUPJNqO47eWstsKUzXReLU7ukWNYonPdXqM/YghtS9KHNhMk9LkGrmmqxmpX/L3ImlWs32FGKjEFPFh7jLAtKjgxufhW23ybKjkYSarSkKxPZk4WqR6y3AhjD3U+6RaJMrHPipSDtNp1MveAMRDQ48+fllU1VCLDaPIeuH1XL2YG36pf/rzVLCK2DGAGk+1Lye8tBaGI0Nh/5CF0ORQi90wB/MG8Hj9PzW/+lJjdYPZzzUL+45SbI09Kxuf8BH0z3kJtumCIq1tcZAPSyLbQhgYhlNvvMSb1AY01qXiKdhYYZNHAc7Cjm7EwEkpovXOAtvHKu0KW2+nbHQ72UkgPzMyy/be/yRggm++X3+YYVlWLqJ3t71VXPBq+A2npGT4DbG4SeXUh33a4daard+siVMq58Niwx+y4iI4iFMaYvoPp7agvLlC+nFdMevrula+qygxa1ESpbbW9crMBfO/w0Mupqxp3So0O+wXDvflH+S8TVwO95PPKwrw0ChNd4nqo2JaLG/ThOexeMbo22jzFFLUv4LKWj/4Pi7Au4jcSDtv9zPwlU0xgnYT4jfb+nht4VxdxdjqvwCMf1wlAM0/Z82h27dkFFKP2mWTsENOqRWBH9SndYe7llUVnSSJqmvBtW0ac3n1Q6TJ3ZQbfAwVhbUlA6O8qLKGCqtw5jl6uAnw2qhs42dq+ziXqVyFiA94IxqUKM7Er5EJQ2yMqgjgVaC9rfX7hD6I75+oLsf+cbk2ZgCC2l6QUOMOcu8BLpwd8oI9d1SL/SWpoVOuHT8K1BNvR9lKI/SGCnylT7WXHUdKs+VNMHP1k40Hx86BZKoMjvECnNRbSun6NR2tWuuJaifXOLNeNNT2NBZlDPn0/IfKusFPtCHCjJpiTuKOmNWRW92556XnalFuTD7yDezU2KPrqWm9SSywlipfedQnTpWvo6m/seu5MlaWIg/QbuXTHAV6AHb47tCDiY/F49X9hVJqP5wi/58y8nblX4h3ZiGTj5z06eXicglCjLYIriMpIqdU8dGKQA6NgrY5k//Fc+p0skv5Qd0oqNhRngRKr2wt68BcBjo19fbMEz/doDDQXjgGOGqcmfCA0quRZjdt+xC9Ufpofaz+kjCFOZf9cgLw0FqSSSiWiN3qfH26NcExjXX1ay3ifPXxvfGeFGy40kvziT5ECSHpnYHtyh7I4JrzdykLSfSIVRqBRWM1jqAh/jXLqRhbt0GhUCVZG5jhU9/Qf+Tm6gnaLqSmqAZb7oK0SXCof61MMjCYDTSV3cUuBRzreQiasjeVb2MyoGr6oHYybNPtv5EPYU/p5UuKhMtOclap/vGfz0H+8ekHJxVMVbCFp+UBA+O0iFqhrPJZ9lYY+3Eg69Z6R+/IZgwaA2LzbmNNkm51k09QK85H+7jpCVjlmnbSXxMIKbp7f0Zt97HtIxqbjdwzvmvbcbKx+RriWJ3PkQBdL4MZH9K4piEhlehhmdpN4UAUbVX9ff9p/Sg6FhBmAZ3pHJVLNPkdyIPp5TUdyGtSXPEyLO0jlcsIopL7fEBDo8sV9U8n/M1JcP3PMJukI+Y39aaU0BsZeqq9qar1DTENSpSjznRp948fa5Qi0KjiK3PVda00WAEqBN97qtqkw9jXWZaZa1T/4EoprNA7J/NVCxPGcWi5LaaqCSyCONpCyhtaDEV3FljGCz0OCLZwfVNS6PA3ST+aw9czLafXaPrrcMhWvh5f4629mP3jdWrp+xGp64GnluxFjsPRS1myCkLsUbZq4amZ0TJZLG66R0pSxLEhLbgKps9PQ9pR6aArqWUyZTBAGpHvWm5vWpgUFn7LqHBtSMpjMFbrG1soqzJMKrhEzQWwn7EZzG2sCdUY1tiNQLfHKYTnbYqNpVBqF5Btzq1inhsmK0elqg2cHsrM9XPe5XV1BwVUO3xyERMj+MPVPqqrLDGBrXua8RfU8crOigCuo2dQe38lePari1kkdtZ//8kMyMTpV0T/S3HCh/JavDz0aMOb3rYAhxWNks1+DMvkngT8hSUzYq0GvINB8Fid5XY5C2zYmOVZXud4DI2lFlgBkYM7bWAXnP1S/e/7bsVXUwg9kK0V5Q5ci28sO9MA56k4BMZ6v7WdDwVTha9Oeyt9udMdnslwBeEWuGKVEao9uK+ENvYXu90EwsZSDdFlymD4qtPWN1rpZvumEJIqnqLxQb2sUJRvuFc8IaaReUzK/dzIkFfefP3Vqy6h3N9aCaAW7gUomXQ2DWG+CllEqlu3EVhArc0axqRrDJUEy8GLg3tfxtY7rg0qxOvLKiqGCklWde6Li/wv4e01Kh2d6iecrMoHuerONtlgy7IMeHQZ+AQF/dtujcQ8tHHwsOoKS4XbZkrJi0te/Ea/5siq/L1U+nUqrtjmWRQ7O1KUeaKdH7NOLOcQs1Gx9j+mVzT9rdLEFYUO2XwuStHkZlZKFZNINkWzekjdSoHNBhpGUl2ase6viq3D5RQ/jQpFd87/uS4HxgfOmVE8zz4ozFz6PjX7grttysz5kTjEutYwD+de3lm2sYn7h2I8vkAnPg7Jxf//53ejUMksN42/8RRdAg3oEh9bo01Vqe5lurz5Kmxjrpqyl+g1oJdyNMd3ZGv4Ubq6GIX6yrSRN1Ndl87m26hG2+0Fl17iyD8xQoWgsMVSMLCwoIcJrlFIhU1KeNYgvhOJVFlNAX2LFRBPGJ/Pw0lIgSCNwTIwKPigFF/m9QJckKQAxj/57sZzeHr5TUGZNUZ/iSbW0126EatAv/laQAojs/qeLMboJFDQ2/YBSBb5plxvknhI+sqQGw/+oRKQ0YUqaL/UGQbg8OQBAceDGI8jQssWe6MFP8qfQwBXk6hiRfRyhBKVDgQugFpqUqkZhyeDIM0gdF/f57K4Gk0JACARb+naFKkQvWEfH3wmTjJGBfVyssZUaCkZAMAmoVeng0AP5lOB1BtEEAOgFwO12+Y6tpAyKXiGfNnspehxopGLcS0u+YTui2wtczZjokgFYQqBZpaPpkZbEgcPCNUsvSa0kdMRE9OYackPopdpiWg6ChN2IporTHDSHbYbdCoHAIms/q1ardRF4lODEIsWoXGrVGhSZ0e62y2yXqTahXDGtLMp0qNUiHlGnjFtanWolKURYduYX6NYuDV+cuc7CI0jEo41CuzgZWHoW8BRWwGmLkFuPA8WMuzQNV/yXMf3PNrDbemVN4hzIz2lI/LswXTiGaq0pp4V5ICQj9dRUypNGytIezAmmmUVEgs7uCW0psZ+lvrfThE9zOyeZypf5QUqvR+TZID6vUyvcOYpuQr4MohnOGa68euiTBmdTxO9awUXRoAKW3R1327lD2gbQoSfNm/yQEA4B/klN4gEwBEdyHGtmnDWX+VvlM+izrPEBW3J79XB4TYswCTDmBP5zX0EIQBCKfg03kZ2gEQ8z6lcl7pFKktJciXLXQtk1Ak6egzIQxKHKkxsKdV856sEjAkZZG60iMhX5BNm7CIxIhiy/kNn3aVZIFwBJKoCFYHagRjj9mx5ZSdUbJyCADPHXNYcja9SlbWzBMEkJKipabEhCrrKr+Cgl6RDoASral8UEtCyF+TYkHdTEkt9jTq5yRhEFvaZ6fzBFVR5vsCAHNWj/ckg3BNNVEgHKSwxsDK0TpFjpO8R+0lzKaKaq/xSNLp04kiFG1P3opMUp6HHuWJ1kKv8YLI6vpaYTkw8TpAyb4xVaqKkPocixRnshZaouqyhWnCY5pGTe32+yRIxuUdWgkhDeB/x6ZSXqe3gkvvi4s3kFcSKJPi6MN3SNAck84Tas+y3hEjQifS+zwls6kStHdQFQiVEDo1K/xqQ4qLjjWwSfbNUM87HiiiXMV4udoOOfhL5pmcfxm6WULt+KMfUUgocq1O2RtAuCCpa5h8jfIN4j6H/K0RU54B96HSOMJbmfINSYVJd+thZoYKU8UurbUMXqXlraTtBCwTq8f/yHGSqIKQHo+og0XLpJLJu6FEYH72gkzjfk2GkLtHI6V6VAfZI6/xXuDPRBXmQJBZ8xOEZ6Oa+FooTHoZlX4v0OROOSlC5GBDlanKRIYllsrt1N/SqzFyKMhcdCYAa3YC/uvUc06Y90g5xdz9GrB1Gox0A7Cxg0QNbT5LB2aAUPaKAjC/j9hTHCcZBK11kR9ETnON/zeuifZOGdM5oc0TtHEs3AortAIItfTJKlapvZxeiRJVz8fla8Jxpdy3Ej4vYWFSdFvIcLh/NK5pHjV9gfp6QDtuy5lAI5KTV5fDit+TRgpjFtSi8Q7ZKTTmpETuoa7fB4bAVth6WyGEvJt2b5VOAYyxQ7ykR7yX5Dd5HDafwqahJeZZaM28vYyQryHlwagiIiCFzYF9oITB74QoCbMT5CTg468g+2mHjh1ZsObTzKpX66AXXS2GgQuX7nVY2k6UFZmSmlKuKOpKmFOutAKbzNPgUJ2v2X0eIgPRCBRXhenyKnIzE2q37ufzSV79/AcHlLDW/ZJIe7UGoBJy4KSkPwJQB+bk9B2GoM44fBpsKXApkAZSHBXyqDpjHA/97vnFK77cmJ+F9dLqH5PYyvYiVgu/Zp5aHZc7bvNJywfhPhNXPgCgur86Ig2JXhKZwiLZNnYOqdJlTm0K0sghf3CCbDs97Gs2fBYN69q1xjzGuIY+r18NMys4Cg9ot8QGgAs+2AAH4SnttzN25l3rLpOiTK0pO+nJ0nNJFPEhFxbA6CTLrmMQEkgdjkUjrGEgd3WKi9sBGkiSg3pvLuE3KFAcDRDADNAhlwTYtJeWcRlQ1e7O6JBVQrTTrTHKiq2LSLzVEErPAiuyEaNvJJBHgEd77KNr4uLV7x6P+o5n/CcMSY4yjtzK64QFiTB/pzLyPEFtbHDUhpJ00+KvDCCm6YqIuy7gzgXcVR53xuOuqXDHKtwVDnfE4c5Z3J7FnTG4LYM7pHEsLMH14+oi7cH90oD6xGuI12ZyVC+RhszqNiRfQycFaN0UqGrIghNCl5W/ofPGiO9yQxmcDUyeAj7ghjIuewybrwD/4oYyrRjHZQbY1A1lvsohqpyClI/cUNarVePTCinPuKFs1yATYoeUz7khtt9i/yJ6B/igGyrl2n5AbQO4xw3lvNYZGgsQaWYFpDltz5X4krews7mJJERHRAEZjf9uex0FnHOOyHDiVDLIssyPyi6zEJOewQjSMWfX61BI4fm1ARkwB7XpB/RXTQac+d9JsONRQ/i9/sH9B4dHHmwwmm2Os/PLa5bjfYFgOBITpVQmly8Uy5VqvfEbSqLW+lbttL1Am6rcALranm6+1ZrwIcXW13zdN3zTD92IY+kLTiyWZzZTqRKxjMMR0h25GIzNJrCztTzT5QxBwaZU/YsCDD1Np2NryDwuupNK8/lIMhmGGTSKmU+mAyBkIbQkUVEhjmlAGw1io1ZpvItiLcPI0JjUelPwSSD6fN4MKBOVIJEs8oxkmqJEPOtSCLP9QrzHUMiankajU1JUFMDOcafnzWh1Vg1MQMhzVpiI5TzKtj8L7UMDgLzzUl8QAH6DClJ7hzf+R5o+TCxQH/YWwEeMQ55QlOJxqaMcyzDUTW4AaOhxa3i0Yyd+xHGZQBw/XgLM+0kDEACoU7oEcNAimwXwxAoAF+rlV24fIgAw8Fywn6iDvP1if5CogZLELleZRjvtc8IFBAByFBKkdagYHYFzUkAGGyRtxAV0mgqb1xzqL9rCA+QdNOggdVPbQ3Q6TDt01OWuaIQgJm+8sL3qsUQ3qHCXRY/7gm/6rh/6sV/5nSc97XkvecUf/dN/vSkjqSE0TfOOM1zNtVzPTbp97r+dl3nR7IQC4OBW6dGusZ4Q36kuZhieYXz6JSuzAABspf8XwNb+/xd8Nj4XoC9oq8/7Yoi/Mir25b8gPPGQ8X0j2PfdM67u43rfeFqlIbwBx/qfNwAwT3j8V59vsHjhHulaCyWaLNrFFgsVKdhoFxporZVWG26e2xA0BovDE4jUtCQ6egZGJgozC6tk29mlcHC6z5gpj7nXF6RKlyFTlhy58ri4FSlWolS5CpWqVKtRq0GjJs1aXPKwy9bdZsgDWl3R5uqtKJeQqfC16sIG0JeYkb7fRGgg2kA2BFfBDj6HA/CvOgg0VP0hTc4ih1ncBFmdYqS+CC23L8ALIP0Mxm8B8h2QOw1Fra4m51OYINEI4ExBsc6eD4zog9UVgMUyjkwYQyczMtyCRPNcxEQfRz2S7C+PaASfmoKCyuMgw4mjv2FMtylTZKFpqabaND0tQvAMSz7sb6Q0OPeykt7cJ11uZ/y9c+xVIt/ZpG5Es+Xs42c1UdJEGbfBsycqZ/pZYPQYTCTXDC3+r/0ev0rmJlAPj2IqLUAk8GKOF0SaHp7EdBrefRaMusuZ9xNc6et9Qoqj4Clc4+sgDuS9svdikYx8nL85DQxLvTqCcciNgSit63TzL4k7rN1sZblMRvmhaKP34ZAGqeN6rjUISHKDVKU9IM7gm0ScjTEykrah0xBjjkjUWmlKNJ6Hjlhq7L5J5XI1lFT6dRAnsEnG9SwWS/1tyEVczkmZE2crkys54r+aEVA7Ik81yHTMesaomrbYupytIq/nx89zgNjwLsY3LFPk+5Bt7YUZuqz3yH7oi1fIUnIVs+L9e//yvHGZxPsOKFWb2VE9ZKfn6IkTiKxGIvJ1Is5yyIuh0SZhqx0inCxakHtcZEfjeJnBuvXf+27RZC8hhVt9xmje83VYIr15hKhQkecvoKMfo79kv5ndqSvzNZJBIKDgHfpxBXM+6aR/9LIpO5VVH1X3Qydpez9zpyotdk3p+EYWENXdozwhwbAbxZRKNdVscJldeAkfRtVLnTRILUEkNst3ligULVayNWxYCUL1vlOWBB3IIKBWCkivZJTfeWclLkCX2tyQ8AyYmbxwLPJHGeVxbYwnO5hJ47J/2LxYjHjrLJDktjnFiv31zRS73SOysGRY/kvtKLX46c/x2EGxwyvWJazkWiGzcSPbrInrhvUk7uD5Mf1byvTZGYR4HhuexZhx1lwQbuT1+BhKFDxN67t1jWh5sxA6NA0rsfbFBVu/nsw0cMhnaBy3QotPULao1sf8cAmAi1JC7DUlWhc6wiCpPUVt93NOhwMydEuBuLNRD+0NsoDhkrqsywqul4U169UVWu9TAK74NE2HVm4TZYJXpJapZb/4geMMeNyodBW0tg/o5A8yJwK8cz3GDdwIr9xo5/PDC27S/eif+uKn81prW3yIPvfVpjopP2dwKfv4nTJReJBCvIUrN+5S2rckXKF9/4vohVAV3fRbxk5PQdEkn1jlFS76mvPz8+FynUSlRBmH7WlcWMHizCddKktSsO+S+9FlrxqO9SY7MsNv3soN2bFklUpl6PjS3rG2a6ZeH1XjvHZwzS/vHh3pRiST/xIQbGVFHrZCQkyxSKXxflos0MmuwWbI5fD5mqoRWgfbwtcSRP4BHHLWhFzrS/ZK7ZAb05ZvrjJAKH3NT90yUGhprbjxBVFS843K8yvXJo3cASURtsdMpOvl4zODp6D49HSQh8+GZsC2MPy0chC3uCUsI5enLrjqZ3ydtX/hKXeLE0vlskRdbSAr1vv3SdvTkiNoGZH9fuia7cp350mgXFDUQszXjdkxrxjtS1+9q+lg0YiAFN1fLmdwfVteD3I4t5Mvn1DnH07bqWYvtc6GvPDigh3gKKCMkp2DZoVm3KODSSXYxsPPVzgdlHnSFmPjV4w5H6p4AC8XpZpaH3Eyl6dL3U7sw2o6ugCsOVmISrYg44oYfepb/sny3GyEMURp0/THlOvoip/nuMuD7TyBzurs4x0oa1g46hN5cGIjpXjXveIXJjL2C0qU0+NzlwyKSdCyUg1WO9DKgRwcZLHmn32Ab/tbOWj18ibadkWzSgkwB3MHWbc6hWsmZ45fTP/L2hXNEkGVX4Vy7uRZ+auSmwfRYrMHVSmXyy7Om+5ftdf+2y7CeoAgR4Px2T0u3ivYkWtbxnnTXALVYlnFoyRmBljSY6bsEBe3AJ1UugkLaNdfxeay1Sk8LB77PImZjuVgV7O01sacddHDNiBWMlGP3Wowrzat+N6i6B1Uw1ftdwCw9MpMukyPsktuZe48Q5P4p6VLOlHvzcKuyq36cSg9ml8SvZpJ5Omt2Z1hIpf0kHpBCjq/XD4fxMoO6aQk+Ybs0Mzt9erutfbxpFJAuX7heVrBGSHDWRzqkU6dtKBrlwebIKZ3CIEy5gkGbChZddoFT6WGG1KggaIjZjqcllcrscpCZcas3N9hkzxhQEkkPINpeh+n7qUuvadcn9eLlfmZlkMXWxqyZ/AlLDNv7oZrT42tup2hq42oSqtVBd3JcNAgtc0opl4iDr+q+ijvmviDWATkN4qJVnt28R6tv8kt3GLavLda1fHBPq6l8fkrcnj8nuTrVBqdpRpGIesztFQd6M7yRilajKCkltPorJD0djERGLnBmYrPYnPQPYRM1uexXEuFWiLHSnzlz1DpqaA4q/Mlz2dC9X5dRjTxXWYuLKlnE2PAjpBhDlY2fNEWXiDr29qUzKmjk1gX+qLMvDa2Q6ZlFq9sqZOWNt/TULID0Rl7EjyHyqTX10K/efSxdUktNWem6+X5k7hpjVjsIFhSt7J22DPA3uccSiqV75fL7olSAN+tmjhfWb5dFz4Je9Hmtunkq+1ByNAzlQmVwqutrsxXrgY+6d4qlcbnH/CoUikgkkqd34RRNd0dPtygSKWyq19PBhr4bZ/QL6ZatWP+uqSUHTryDr7kh+M8YkJUH62ZEeHIF88gIG3yaCseQ7Ghcjo9RtQ7fyltBvhDRUg9tYFq9C8C/WysifHFa17XHUyHzrbbtmjAYLDfogVVniZqaUYLNVKT8I4llJgHeZ+0pyhYpFLbkGzhzNNIBpmaqH9n3TrVVdJu9q0CvJe/T0e+9UhnTyJBJ883FIEEIs/xcqc7jZdspTO2JEncBmyTtD8qRvE+mcLKSyPaXRK57y/+56Z86RAu/59WPNZ7Ty9wLtEszVinmAvLBQgnZ7mgIaM26DAX+4f41Qem9hbv4YudIs9Uc5fbxhfwH7EMgVGobEwUrZSOR6KyZDQ2IPWY4hSnnl8KloQijo9BclwlBYvKJA0BqUK7k2BP3YHLoNVbHV08MD/9oNYpYVfBOpz/KEyQXZg+NXYg4J5vK+OuLykNy2swsrylY0vAuXR8STa9Mr23YKB1oAUkl5LASUmUf3X35T0zzdh2ZhvwQeVJr29pfYU4WVkzrghbWilejdCNWpGnq+7haV1yboNHjw0tPyMWP61DDGzAJW6uSTmJReiCFULw89KxpSAR3HtsQU7vmgbOpZNLIJq5eKwpiz8LCY4dPx5RrW0zBnOuzeCFYWVU2KwBcXjlnvt1cX80an9UV+DCdM19bTxyJ3f63g02vNb8Z66TZrcsbHkkf7zwTsb6O59dTWR/j/zB97PfuQkZftHjl8n3oBD3HFq6X/4qkn8VdECejZJwpWQyMhheXfDXuUOONBGpkl88VA6IbRMqWMmus7s5zQ61Wjk+T5y4U4sNRS+Ce24bX7T9OmI8Z903dtjaTvOa+TXFZa6u7brOH1eq+H/sPHvQl9uZFcry51XlDWVF02aOhUBdZi2yFF0HlRMSKXFJYZDWY/UKxoO1Q5ry1p3lvpXuRl0iHkyIfdm5bbGscBDxrGmH1i5n1ru97CaXWqd2KFkNHg+70a0AziWSIZbvYP43wuNUPd1Eejwv8hnjOd70Derwlq9/sGq5taev2K7QqN8vWQ98kLWD4FdK/KqdctGKiywVzz6EwdfZsHdTGigBqdSlLy6ODamrq0ZUtmrxbiFNQqUz+baDGOKcC3vubC05KFH6TMXWmqQKvLS0tNQEbeZuBmuhkiaiWyG34yPquePblDffcyvfu+nedmxuZmkefPrGlS/No3LnUZffWMTJ3YtXo0hkL/LZNUhkFHl6fvGDzpycjhyQ+6nvlue+hZ8zF3++/0PHF133Hfg7c/Vv8Pezh22ysR2Z08aHfmnpBmvV1oUybv7iVFk90rEZ3A1J7WwerJSJYXY9/q7HOjUYkkZIffTXkF2ip79tEEbQylCrWtkdKeemetI92jl9lrUA83qZj01ajy7FX2tJKYtIbn6+kW/AUcvBDkjt48n9Q5jUA7Npzx/7IrH1XIjwuszt4CrgRrtuvCqiHW2Cp5IsLBmWyUnWj5344L3qvRgc7sFz54EecnTwnC5ui8XK7XD624Qw3CAq8h9bUjH3TRNJFStv8XRkl50veNCC30HX0h23VdPAfxDcDBvGq0KKsbjLpXZwZO43rE33tWKvHH8h9Z6UA/gLcp+LnZNknN/3IA6HWebcG8SzPibaZDISjAVGCO5ge+y8FlsJt8tR2ioqsTYKLUHahnTvwdSINXVz02EqjeOkubVhl9dAsbQ/W72D1i+5EMaDdnf5wO4MTDS9nCa9VcEyqoL4ddnziU8p1DoWuYtY0D+x1Q3Qd1WvI2v5co/JlYYznKJTD8Eo3GNul1llCK1VRtAjp3FEa/YIX9jXwnaiHm75V8jOXGEjj2Gt6VbS0/pCW9kWXsWU+e9JDPq1qqbsJI9NwPS7ubDkEod/VSR6iU/QRoAllDh2Civu7XMSXxJ57EJdvG56K+b4H+XykJL3r7lU8QMs+cfyAfbFDC4dtbX13xR0HK8nl5aU4oHl5cNTjylO8J+76xeyUpu1RrYF7YbqyGO04F5s+MrCPNmJV8heApaXDj8BLJX3TqXsx74l89m4UvkTHF+04K9in5stlsFsqQPX7kAe/12X71RTmU8TfIofH/7FgHbaqcy78T7Fj7BYXpkm+7FPKvxerrq+MTmXe/yfsNwn50MEv+IHKKHQaLFzrL7eOTpWFAqNFTtH6xvcY+NmTz/3B7NdrSN5+EI2INg14aJyUHz2Qu5synLBFpnXw1G4Wu26ieoy+Vjc7VXZ2XL7T2LNSgtxbz+J9THJJlWQYSyLcf78gzg8Zll9bxCcPbtMbL6rFvdTgcPBUrvibsVYWbVuos3uVHjYcvcwbnk26xqOhC+5V72MweOu7j/PYGFJdoWEaPsEll9ts6nXsZlOftjD02crH854/HdHrmAXVPY9cJCuEv3z2OSQtpF9Six8Ap8/TXdVBbB27k6FSuNpF/ngFhZseTaR7/x+0yE4g81/rN7dUYr9yCPTGUp7hQCJqq9q7nvRlzqu/4EYUd7agamZqUdT89gYwunlPx3gJygen5ymHc/2STwySvfRF/lfHqt8I0Edx34rLbNzwO0Xc2+0zBe0zV+4lAt2TuWdtS5gQwsPVizgihdOTeXd8uzC2HcB5KWsi1l3Rx82Rh/+9uezLmfdVf2oMfoosu8UVkA+8in+HLOZIdc5hNyIPD1KzLZKyx18hTlg4vdXvbv01TpumRBHGHsh67ZjsyX4DmnAro2RAHtzxl86kHhuk+pvCZkEs5ks74tOybwV/+fOmc+f14oLO7B4hq9hPfNKQPotz+4VftWL15Owesl6WZiQ95XHmBZDW55pxP/04b7lbFs+5gnwes5NfY1dLmUsJi6M9TZ0u9WxmEhXj008yxd/8KiMWXhGIPrgUZRCtm6pv1IwFe73r86WRqLJgHtlXaU4WVbZLSmcwD/WgAsVexktiwLq7YL6aBE2DH+OxPXmXarryd1LQHQ08+SfpIeJJHLLcQbnVPt6yn5miq+ke9gU8W2QWWscalao3ip/aU8AUZ4xDXiQvZlkU3LdpfMyspj2n53jeMYhnB3A1CBi74QFY2ryvcXfJcR4Zq9CXqmCi+LjGoAfX6F6OjS17MqnzctHZTkxXbulRoy8YxIooMCAxBZCrFJ9b2er3AbKPRNlpNy9E+6jh0mTL0V80EVkMKY22KJ6SaurAu4eVoPmvP0Hrpwa8B3cGoirwjirVOya28u3u26ZOCpkXkCKURty0jiOs/Z8hqFOaozBQlKwCG4TlE8Re996y4B6/k06XfQtg5j/STXYYKNuMW+tS36JCKTPfDgz7tto2sHaHwLevKqEwBW2KHiwQ/gYYpy0lYR4zC7g2hUWVzghqJzBnVWvIVB+uJPL7Xvfhg9q7sLkU+6fpxLojxDyCQ88Qqcm7yc3bGZBd266KLDBkQFhWWhAbK2wmkx+OwoF5HnaKpxVIoZ7lvmda19+T4efEOWXySA6W5Gj5ThW4Xy6tlZmjMECUtAMNwu87dvD7oNr+v2r270NgzTETQbz1yeM8HVnf8JT958BBqi4Requ5E+F+z2r46XB8pGAY2VdpTDpq2yVGCawEQa2vMhLbdGw0f0AV2EtxITTtoBfrm/bpftPDu1eWruZtxnQj5JP7tr5UoZCXmRzeRmnr1EOMYEP7k6YakOjMmeNQ8kKzLmUtrNhxEjGNNBBzlaSXclzFy3IyGYZncFr/csV3jaCqUPEPgwLcGry88VnEqIvvYV0gghzYUt8SgMw4yv/wO3yWkblM6blI7Icr7LDUPMnc2wSmKGyIYk9hFil1lqFIs2QgXLPrjXkvNOH3EePkiffjuzKvYh8vwjG8e3Vemmrq8LRPaoGvryFhSunBtwHE4GorAz3nMA1t8zX4Cfz6Q+/q+2UEmmCHC3b4Xlom6ZSqonBQkLQADcK/FNo6upHeGr3EEWwomDefhQcsrG2OrZ0Jz0mxO70Gd6MvmajfQdvfwiY8kKDAlvYomDCX9wjTJGSJMTSk0y7wmILDwnKZtCeVwoIlPl/GYybu214xque/HxCQEklfNd8J4SxbKBTVcW4hikWtEVXJ7AVR3qFHl+vuKjCalL7v9GAn6cM494VwD2L/ErF9FN5afmI3DJZXi6TgUhjO6ofsikrZdoYLCAE9XCdwNU8E4YPrun3rs54o4Okc/czmI8nFPQ/iVfw1JoO8IHSFJUr691+bbxaYjJVSVR1Pr82XiPVtCGer1MaJRToOkMit14DVYIvzIOMbNXEPrBl8rb47bLjKPQMjlRpykrmAW+XP6wuo76npMvTnzvQSkM8QlgPnlfWRizbhnG5qU+haSsFOOTfTNFadfZtaT1wf0ILBRGlBnNxnRtsG342t1Rc+/XC3eU5n4vDyzmsVnBLaQhRTnBnCuRTBQQhtuCOQhSyc3Sq4Ftr78ucN2e+ms+P3yXQSGzlTPCTuqdjXUdAF6+XFHN2XbirZpKIuIwpKOjmQ8wMJHPei+ae5wrxP5x0UYpa8kZe1hrOkzHpeNT1UeASaNitrpZg5kuZZ93tsBjmRfC1MvCB2hQlponkwQ1ZLfg2Qub1LdU04S89RHNHbteHWumHASRq5AOt5sMYtAgJj+Ygj5JykcYrqJyECLK30LJOI3iswzf/sws2m2180eYs8LyavfPuN2KTFPfb6Yi8e6vftCHyidmqBTJGEygswn3Y46Do3PVaeSMcMMYbJKpflU8xyBu9aGj4I53xNFi7afHA7CIYR2klcoVEqytU1ID0JC03lBrVLfry2yj2z9DyYfa12/nXVN/REy3Stqe5b6892lUjL9JppXK55PxXqORjt8c2kDlzHLyYPZa55fmj36JI/biLLFguPrNy6/AEyshW75SZBNyzwWU2gazu2dd9185SJYGK74BcqtWWyuWr28pKbU7XBZQFAzaX0wM4LtlY0d1I3J0r3Dnli9B2L888tY75pLvmIGJXY39F4SwC5F1d3E7rrYc2whtVh8ic0wfXw+sBVJ1XwV/iyWC0eumoBaA9tCdvT6D0r+zDxLk9DJ8NyzNnMvuIXcg2pZ+0Wzb9xYVUWLwdvcMBo7eLdrCdAPHMRUOb0JMY7JgITYUmYxe++CT0me1XItt+EfoNCjBfdkdKemTpVmzl9HPMy9WwRwgUqUp4YOX3VkJb1tb9QpWUQhhhh1Fchw1XmW4TVZUA95e7gh2i9FBnc3BR8GRGFfdvzWojRLJWDpRQASeX54CxiLW4pyQCHP3ixVNq5NvBb36wnQTS+heFfWu23r84Vl+k5ZanRvSLvoJWsv3zXaHLwDOxm4oD1Qdf4dYWFnJjLz84S4n93aHW/lw9cG/vUaoN3NV7btx/M5TYwoGHebH37gav9hFcrU7wxn8OnbqITgW/7Ow7p+nvLNrf3la0byDO6fp6z+sGOov3tbUX7wc7r+lJ9M0VuSeamy7J3UW9VnKONzc7J/JvIngRumNOV5Zif+LhmhVPEo25TgvRHtmRyckR3ndi0/l/Ucij23B5nw96Run2pjlHLlftIr2Ec0qC+XQaG9+Fr8cXtNz8C6SQvl1ZFyntNK+j90jVkoo6jccek8jcEtaXbvlLE+d+o5BjDEzjATQJ5+VVqEJG+E4qpim/4ERJ5+Cn56/QsJ3oertZvPHctiRQhVhyu1ojtdm49vxyxl1byYyveTTCJPQW5tunvobPG3rPqfvbiva1txet9ref0/T2nNMMtllCqIxBEVV3om+32TXW1GRoeFf09c2ZHaPNzY6xOdOI1dOsVtdb7eqWRoND72O+u3mEz95NQB3w3kMXVQwTqdk/SUNE5RMEJxbULXQuWP2JeIN/CqSzc9EamGqIBxK4O/p8ca6szGIxpORb21IRj/vsIzCTit9dZPsiMnFqCB19IMomkWJLdGT4G53xFjpTCAbcngnPZy+eqVgjettzZ+DEwuNlz8D98fsaa+69DziO6bfrASJJ2rU0B1knUkg7G999lilLG94nF7uV26TCJQdJItr4YhLOb8PsI9eT/WKJXWsuivYrqyJDCmtEuJNPIVEhBp95sIAw4cSursaIAbHSZSy0RiflgNVA9M4RO7wlxrS1wk9fDpockFXJdWOVQNTQgYxSGO+z82CfHjyVPFWwPHpyFBj/mjo5B/aMxGLe0lhNtd/nr65N7RvQ13Dio30cLOfS2vJ3Bc6duPACeM9y4tILez4X/pkP2P8zxYly5I/n4eOC5k3Z5ZNiKoy05dfmYScMLZbUyKvI0lysvfX5Wy+03TK03MJbxcYqoSpiM7H9B1xojqlKqI7AvsLKWrZkoOA9OZXG+r+oN+lUKvu/4o8nzbQ477NfC8pGziEu5zCHNcfhHfyJdZDHmWOzLnO4h8CGankml58pV2TyeJlgZ2TEf+kQUPhxjF/CuZg408PNtN/Dxv//dT+EDso9H5PmQjAbWXfpsO9SpQx1JQJQ+VwwuMdVcV5/8qixBg2Bz/uZSMLIgLqJZJheX123Oq4qdYhnl0lkAf0BIH8F5/ELQl7s526m1BeCfhGWGp9/N1GeFp9P1Lp9Xi/Ouf5y1FXoBfKo8ez17PPs9xzwHPQc8hz2HNGPrixTcIeCgSA2J/uFCnjXenQQkKWiIyZTM6A4AOQIhq00avvIsDujQzRtCwNfjkZUpvtTZe73L3CYeDQTfgLOQ8Jz4LfGDDQA9MLR5/gyAIAE1B8TpwWoh8z5IHeYNf+ek/JX2muyAX0epNfSA5mTAsenc00a3ID/9y0XA7kBXOvPpfQmxQF1X5cToVmWyWHV96ifcYST8+1mj9Tr/bl0sjLffiYevastrA25HdIV5GJZ7QgrZ2oL6kwEx02Ak8Vtq7VfI3Zd7VnTMYLKyobFYz30qa18Be8zv+arazc4bH7NkMcTb5/Ry0Y7N6c7vyWvzOOsf5Pjvybyhi8CQN4CAEls2lwQd91X/dT74YiOWKJONE8TnKTw0phf5e/NaaQZzWl9W/tEX+07o6Udo5mQg44/jqpjeZhVaePWiBzj48vHcq2ofVWzqjnXKJM5g6Z0ds/hebG06svWA1bG6l6qU7dh3IAb7g3f8/GZeUrOjUsv/ZSoF/vKu2qu1e2Yf9u8rbw1m0PNX+93d/xdcR95vjoX2Yg8iXwW+TKKoAQoC6obdQp1L4SAXFAAikC1UDPUBa2DhqBJaBO0E1qGDkInoPPQ/dCL0IvQn6H/NrHzTs8r2a6MKW2mN22ZZllsGU/RYNkSVTw8eMMsrMF++FJmcACHc8J4XruK550mhC28umUs4/IssjLtt7bbHfGI7+rxe3Jb9sn3zpcd6YAnBYSBDgBW9b85UXRy8pdn5cN28NOf9ywbzPJg9vYv0RcaBADHIILpfykYRp8fIKVp5xiojhqQGEHAdzAuiJV7Zzp80JKkWPxaem5SgSV9pThhjFsciaWEKJ5VrlJZccAb2KhyrpefGZ3JwF8ipR+smGjoQQw2xdJWxqOP1lNM4/ZvPAhoc7rtJ1JHScEEjg9wRBkxm7IxCForPckMPzPYHCdSo1/PXI1WEiBcENYDAHu8bMJct3bJwlejnc9ZTGrkr9tiqi3j4DK6eAVwfQn6pScHus7kLplARfRN6TJFgApDBD8Ca/p/VmVj/4+0DHkr4HrAOsr1Q283RgEIBRlWwKbLTlKyxJdz2t8Gm1DdrwtQgFAyikahPNSITqf/To8tUxv6D5iybuppSbEfzJ7i5dbzREXmwRt6cIQpJ2BJInSmyYelp3mDSlzwdZuL39hP1AtKqZkjyxEix7lYTrHjNy1nXjr89N2sqx844dRDCWja/xhIGyqq4lM8CwARrzZxbJlus9X4oiobOfhGwcIfzFZE6dS8nPfoUZmaLoe6YQA4S42QUw9HZv5lPDjYF3TXmDmArc1ZY0G7nioOonpzzo6GSloueuxGeVYWS5NoGnI3n35OHKyMHsNYLwJbLaRQdeSObPNf/uALF5gvUhrAMDJy7LdlkHS9429W/I9P9ixfvVvdcOMJ3nwfGbz9SWnaekyb9/xfVd3yh7zSfwJcTxjwXd+9dvifYxTYrjp40+ZdkhrAEm1GoNEwqhYLUxxCIzlkIj8Eckzl9P5PhpYcEOvGkeUJqI4Gsi3LhrM2eoOsJBdaz7O5a0ZpPhagepv1Gz7iVUlfxmXWx2vP9i45ExjUdmycUerVWVXonFdZR4WnLWQmDxc9xXKcr52gnwrQf1BbGBoZvYLm3aW/SFHMPcMyAjUezz15nDdYF3NHGjSj5MpZiJRlGhe5tqcpF+Tln20/7VuKpB5iWIYbTRRrmhUKEghuOG+69hR6KWuGqStSWzuyYnr308zQiNiCaf+FPzdAUtMOIg2RY6U5UYnDf5mYX7C3yRKxb14yYPN4RK7Z7iWk9JVhmBAFO20Q2bO0ZrkkO1l84HsFvLL41OouwT9Edd+P0qOvbXuKlu3NOCXUKCoiRSMlbG/UHyCvtyQym5p4Fbjs58mcQ0jaAJrvccSDsdFaEx0o3Nm4TjzumgrPOcQg0ED7Wr8+9OSV6FRiIbI0zY2deaEbKEuDQx+yrGzT0neoF/p4PU1tCRepzP4HIkZOvRo74GEMbHk46mQer8sFj5Smh4ckn47LWaMbpIOq4P9s1G98nfPtqbz615v2u1Yv7Ot7qf+zg3HcX0e6If/xqvW8nyD+zW16o/6CF/4CzjNMw72hj3o+nmXk6Zcq6HD9X6nKua9qOrK2nGqodtD7BA3vytSJYRlelalEYnyJKU+v/W9Fu+tKu2379kF/i5X7Nik1pcfccrMEvtJCFP5jrOwzKjBqYdl//LPyZPa7vhimtdxfCIAhUZLEhsFq0ZBoD+tYFlkl1XSbuNfxOx949vtyAsIZIlU7PDRzDAXDQZ0VdMmaRQCqC0fmaNLVqpVSAa5VCfpck+1Okz/fLvLHaVPP6llXCMdCHyEDIT6Lxy1NEancZhH1t4OfnuD42wJUVotKtBVjXiNbhgkSCfgdboH3OQF+8YHx5UE4GSmDGs8Wo26EAJKLIyqDoPzhnOWsssUsi/+1M4jVQtEQelmMmwWK97KInLy0jverUfcuH+RFAVKt3IS2NAoUqauM2A8Uc6jtEnWBIpRjycKyvIODVlQEhi04EoEts71ZAsyydAKdOkzw7XIx6rVsJSexG67rSxdlU1ZkBjMUXjMkPiiCCPb3XI8NC9jed5OM8iRASkUT9Noj8THQUaPEUFkksbH/jEvuvXjXzZ3jrOFO8GAxEhkl+2UKXpHrTVOcSE0E+Cuk7OMVFS0TMi2nKBJBMEF4fI6rxFof1C1iKW9sNZE+hGOMAXQf4YhyJDfJOgHbMgGhCbA+c2vs5FNViLQlRGdZyK44Hkp+ocJvogMR/lQkZpqMky9tJ1moRpQeDndxUWQwPDe8djGIEKTQrb29MzApsmXkuQGB6ezrc8gq1+PnsvS9ao3y/zrDnY9ClIAgy2osYESDniWaELx1hiGoghO4llnMKWH+EuuiOmYJQDvm/Dm2wMRjynz51uvAon2Y9ira1OiuqKQLVLpo4ArbdgY8lCEHGdb3bVfuMcj7y901k7XZIJyjItu1rWVomj0vSPTdzkB00kPnwXujhkpDHd9P7x3LG0ZxPfcfXpkd01aKBaUQ4QISDrhMsCLvarFF11gWQtAVVxwn9GzTUNXpYgXch838bHf/xJIShPcBCGwAXkLDe/njBM7lDqf/z4CsXBI/AfZlNdSN+/tOlkC435EnUR8AEBL/UKPj8c02bFzaeAA/KvP9fO1GHwmymAiuP2zWPSsAvbg3OuY8cvTeQ1u9elMHjMZtXmzY3YamXXXkXnN2QhDAAV193TaMaNXEcVqURaaWnh855dz2DjvPLxe13cpl4PA3x8paezqFtFUZIzlc5Rjn3NTMyK7+Xtgd0ZsIxFPLzAyF6GLfwCosCzP/aVl3LYvnjteQaeYkCOzgEVkoV20WJIp9I5XQGMzebyR7xsmFgNS8YWrc5USvoSoYeVdrV73YGNzEiwP/oiqK5e24mZ8sDuQ6UqF6GNnOeY1a4E8x3Jm69VJqqIrknaSlW5EZbJClZYjd4GdAVm7DEcNyHa8g4nRlCP4BJBbA9Wvc2KNkCDWZXwW/633E0IIchtuxNgqRgBPM4eE9DiYYCgkcys29rwRzJg24FrssHqcUAPmSAa1MRGRBUhTfG4CkI5UWNjUHZz1ez5BYGOAD1GLhuhTIdbTWtwxeLCq4PzQ0XjFMEBiyfQsQ88WjBJ2K7gUU6sl4wkHA09iXjHq0sm2PBdw6sHhchLOoK2wqzjIjaa2gwfrZbqUvTTkBWzPAK+rQQBxthWTiM9n8fBBFeieyxjCAoavrrXyVaHZegVX0zGPjChWuLOw9FKhPwxoj5xLLO/FzUkKVaI9MNAklVK+22O7zBU7nf7SBS7KmiQxOMhZwfIMjq+ckp5YYBKFmUNQMQ0dUp/IVMFCl+9AvyNLS2pAl6TfTnWi+7YJ8wDZPrcOgrEBl6Jv/8S2T/4HxpLJEsCNAaiLJZu3X/hb2OkrTG+dS63WX1Rs6+CKKvPixdSKYyv4vyquCU2Ba3OflxtagxSN4jUocVWEW/4DcIZKE5GUxaeZcBiXdWJ00jz7Qj7zmUQIA5fG/PiG84I/DwEPntrKXxUu1lDz95GgP/eXMGPzoZ+880Zv0t7jwKxiBLmxlryC4wYwaGvpyF/EUQhL85Rq8mem9joGXHzK/gfFvY/kzc98filF92lcU+au8fuFcYsdKyYsfpfqI12O2btgxL9ZstbgZroSRyuV2kNjQXoK/fAyhkqxubUsICWPpc1AehCbZzuJPu/9bJFopeq28kIjyQjV47EmHCHxaZVG+FNzqzbfG8yBCF67UDQy08suvC0Lh/HPOIO04IhBMFi2inOXichbJBPU8sk6jUEIhwxsMnRCU+5z9YcaPvvRlKhH7EBxg/arrsogi3BL/kVw/1BI5hUJSDYHOQTtcivnhdyaFqmpg5UgfTQuMkmk/5ugcmE7z50+ynXHlGxA6/18E2jQvwzTgZ8uV0MA3p8DTKss6Q809iZbzo+tOkIIXWbmKGXmDMWnAaj3nRdDWU8KRJLbJdsdYhKGVrS+cQjUVD2ZyA0WLcRW4DLkBwbqiPtgwke45x8G6f8k/ZaaNp/sAMgbMmmi1r4ZQGoOUdtDcNQHsvHXOu/toIXw98Ge7/Ij73/ToykVGMjOYwFdCg0rs6ELTD8KhMPyDQUIg/g+sY1mSCx+nWH4koFAZKdIxdVAFjGM4nq2Iq1GVIoKoW+mDxaP1OKN4Zt7PZimm4vs9PSH+FdXp1BS2URGYQTpwgsG1qUkk31dECMBL9MTcV73+//+fsZYgc0wbc+2z45cOhTjql18QO20v40L892uzeXwcXORap3udUXFNQa2mT0x4QXiDwV+Epu8vhaYsY8n15zek6nkttKR7MPFGeSeMQHMHGxAEJk6pwGKoWdL1QqwAjoMLJdv7/eY12rZnJS9I/liATi3Nt0aqa18MJh690JAOx5Gn8jjyjoTHlla/EiAHjnTrPEdSfYSCIXQyf7ZfAEbARDzucEoATGUcNfer9KjQFFnmW73PQQudpfWk4vGEjoQryDxPV7lEa1BKW9S9TIlMa94VulUEPPGi8KlU3JYFIeK+pfisDr8fNtCl9IlPBP2+0v//h4uuxlaI/2rY8J4bMV3Lap30mlGi4NDJKj/ZAHo73+n/C+KNID0c3gMzwkyo1q2CejE73Eq6AqSdNtse40I92gMWHY6aXas0UNMHiMMRNQh/BUnqijx7gS/JLSd0p4quB/tRotj/FA+iTZNSO95rl3AQ86l+9vwNEcsIbnGy82F2aBgb5JSc7l03VzBPxrV0r1hJ6UpjTrG0UNb1JW23tfXkBHFm8Us9EBxTgeZXHIJFT4SrPK5uBrkoPiMS8So0GugFXo8jKq9RGY+gbxjrTCvPMtPocXYiMTLz50nJ0TXhBgHBbOrwsECp0yl4XboILWw56fzPVc+ox4C0NRk/fnWwseykjTEWBjOGrb/K1RvC72EcGijKf3NPSGfvTrB0BgwNKtv23dneVXtpnIyy7SEEvzcrTnqTNgowvJb5+STGcMLYjnEPgx0jFUZJcGOWLK4Seb046oK3NJx+ltU2VDF8nhcScYfopdKC+BC+EzkuSIiHGbignTt0PgqWmM3z69xs+FHP7reCI/cTw0/39CZa7+bnV2kgOQO74+XhJ6f8JWjmds4Q+q8LXX5WpdFyRiJ2sFZ48FphK2I70unBPaQPT0JFIO19C7xUOty5XFJ6nq3NP2b33n8OCo3t+7bModDb4w6Tqp1LD5hAcNDnRbEeBBPcQ8ToIpYLaJicwHebtYDkx5OTu5hZCwa2mDp2Go1aKZdCAfrDsHsrEgIn4GA8yX64IbRIT5Hlh51OPUYDBXtWuMluYMzEVtMI2Yw92x7eB7Nw3BlfTwvi6fkrZVsOQegUc1+kjOqvRgIJ/Y1ka5BtSZkIreS1Y/HSjuVKQbOerfulckJBIgIqIhGrGDzV2M3XMKn46akXk9UTQIJBMPOiuVX39hRV1oOVlT2qc10b0u0Z5f4F0HKxUDlgZIllJwJM4VIde6ADXxcGGW0XcSm+mG04BT/D9D1EeTKsoCz+xIAr60lH3CCwXPcVBGfRec/HmXlmU0nAnyy7S905Y8WTN9elfkUqpP6Ruc7TQ09IS/xwWFEghm7ZsiYmz5ZidUHVXOSL4n0VwBdlFHW/5Fr9+wbseq7xehwTrPQVEjKjjkc6c/TjfltTIiQoYOnCIFKLTW7gBgnxEjJB/olKfQqdNv/R9rJUEJg6hqFhPzGx+h0xOlDYedmTr+fPsRVr7LnnYGINRvhcfgV4cxW7kYLnUC8JGe/hqPZisdUEw18Y+gjpQz2EHOA4hk1KQNWFwU5WyV+IAf2I1RTGQFiuz2o8ik8D1EG1lzonfXBPtD4lZRmBNPa1MUe/QQ+mEtK+bhrr1aMsTdFCijMXluEqAeMPbSsFdskEbja7USFMk3VymNQQaTwykTsx7W0hqrJIC4X3YXK6iUwaF0OJwIDHXwQYjzuKILDeV1S3Kke6QEGX0Cf11atdU+gkU4SU+tEfPvwlKOcqEAzQKOojOSD5eT3MA30xs/o3IOMnm9AHXDaziQpc8tKXI4OWGZhOXa70eff7KAoMOgITrDdVW+/uW6VaCQjxyQAX3RS8JVDqy+QgSdYMxfKlLCvnSKEyeXFHakjodWZkEBx1phXEP0B2tQWmI7QLEeO1bXqunXRZdtM2LzSWQ2Y2TxlwtltbB3TxSu73KB3YviMw4cJVNtYDo80sI7nBwSK/CMAYQ7LAyyrDYfyLuA28Qp5GMwz3xTx44IbNXNMfOuDZA8Yu6EXaAc8c8NIBT5/3+XH6hyJgKVppBEGn3rIv5ItmX6i8jZt2ZF9w1so29q/9CBykCEd7fM3MKLz5AovrcaYD9H0mOyOAmcLp9YL8t3clHlS6/kbNnUHwQ6giFt3v4gvBb6BBgwe80gS9HoNvxMgLn/6HcmY/aqW9aJliIHp9/6Wwp3PTx07ad1Vd/DBMnawi94vo//+L5uSnx3uaSy4vAn+NK68peixX75NSQwRTjuo0WS4dRUQcUgOkjyfPTyuRFXNFwHWf/DeiJgcumpXnEuwxpU+ZhVY6JOy6uiXOT59S3qTJQY95NpSyxg9ZRtCDwA6LtkMkGESQ2SH+qyyFJT8G3hV5khzhRaQJnT8Z7JTSr4vqgkxW0Ww6zXHySd+lJbvreYzX24+Bh9o2cxDo/FKFZqLCgMBQT8v1eDbx+A5vMpl6P2L9+i7ye2Mi/Ah4heFFj+w4m1ha456d3WUzT+q9zkPDu5ahAfgB1R+CjfUn/SDU3Dnq5Apt71M2VldnjMYel/MtPr70Qu4z7PPBF28RbiDqy+6br89fTOW+5184Lsp9QPf+ckdbcFN2eDt49peAErS2GnsYNsLzXLWRBNj4yrpZYDXiYRv3wISnlRWRV8ruKv1ePD32IRBzlJ8zR3HzGDxAPU1PffeMPoBNQSs5xts5EGzV1aXpFnhN1VnFdAPfi1fkW/rjHU0Cnq/jF/48MQW7TIy+ASg5A24gKWnO22rYh+cHrqnwN73KJZ6HrOsHQ1XmHGHbSuvVpZSWZPFShp+SqHqwKeH5QwVxvuuFoN38PPg1jtCG42iSXJ7Ft+YLDq9xlev7kYo3CGM0eZ4VGXe2iqbJcxGd1eNRdijwPIkR/HAsiv65k8iYoXzmSrCWTjjExkt5POJxlODeTQ05FpjSUgzo1TRKHoWR8gmTkSHyohptMHfja7xTyHtn5J5V0hzHoBGcNs8NPzhObH3NtdPDc0sXDy+//ustID7pvXAHyUSpsx/ZeQm17QLAU6yglgfGgtfh9rzkkGadgEstU/0o3oy6u+WZYS4nwqd1BACAk68nGNRUVgebO6XxmPNOUxoOv4pCCv3NpC3+DoZ6C4gwzzss3nLfC+L4I6Sd+LLOaLUU3dpaLp72soq32DkM6INONuBIjZwsxTdwAAQDU3Si5qE29+Hckyw+/nVA640EQuEaDVLbY3PnhJ+Q2EPOmep1HoWYU5UJwza3tutujksrCNQXwH1qNOap8ageIUQvzXU9xy9NBJhLup8GJXmp8vUa+BKNXFqtNyOVhhH0ZZs8c1TEgslmPylrums4Ifg5ut7ems+BCYPDIDmjAL5f670/zVvAeI0i+QDo5HuKYs4e89e2HVsJ1TPlXqMQtf0QgfOOEWQr3yWUbBTuGqnksnISihgeQusHgCTGDOvvfvAhU940VR9xFSjyhUVfB9pEkl/as5POqkCHphcfuV5A9NmN5fuKMjaAOecd3UkIIiLDShf5Cd7WVrwT7lhdNx1Q1cERxlQFo07jmHYdWK6UrSR7nkIHrUwWOtVG75o8G1L4mPrceb0oCm3CWAsR4vdZve2RY5vxas3ReDPnDzRgcWLyX0+O7NXuXwcvJCws0ZvRHV6cjVq8XD8S0p2BVWqFUZajGnAs0iUnFA1BdYzFt90Kv5rav5e1HvbEMWWePeNz+STYj47nGfDw2eYzMZKT1/U5eD6/rUtIupu35k3mukx2gyBN3cmWlTTTWBaRdURi6eIXX2YL5G1YlSXV6cH8i87wyfCEDYA7Qu+vk8AeFThOCD/4FE5SLGvIk+IUy6I4jgTRLHQglJE9jciZO4bAX/hdkiAhsw0DxM0khtI52c6HmGAIQjKR588jKOnqRis0NZ8XOcG3yIGklBhYEV68alAu6231dfspOhp9Wa+YTnylpv9Ug5BD2vAw6K3QB3pA/8D4C/8B/3+d/46nO7UnFAUK9Qj1w9Jr4Vl6FqVHT9tRkVac7TBZUKWI6MkqibA9EUX7rzNFMptaeA244ufJxhCxGRPodgibBwurt3CzSAN11MDboTLWSpiua+syz7kMInCqXuPXB5+0Mq1GLCWeZXnRmi2kRvwtRFkSW8VEvjdbKE+P6UFnQbvYtTT1M/1FAfy0dQ5BPZl301zhzLegEoCpL/gJELGr5AVfIDpH5IsAH1Z/X+m0er6rePUdUC1cjD9dXQFc/mlQJ0rUz88O/jgGqvzRRuheGldw+l7s5wV+fJd9L4sdZCelL9GfYRBn/b3oDcvtn+pU6/TBiBsB9pn7a6D1XlLjfd0xTlCcYmmRZTzPdQLlvkrTOq3lF00Ub0uNBAadbQPBeil2OYCX8J24HA5y7SzbBvGJ75tLT0q/Bh4oaubQ4io7x+A/dgbmPkx7QtoW2a6pTg5WFXyBJokduMv3BEJ8qyYx2H3KMLbZKWDheOWI24F5ytr2b/Nqe5oHXc/tf0+CDd2jOE1CdSSq5p2oVrxY/tuLj3gHfVNw2uGr3h4/mXDEiN+X4EXVz/g3nFyY1WdHyHTLTArGzidieM1mT2q5yt8CUROXveQ7eaOegoqT79aTRMa6oOjzA6lpyWvsyZc+tVWF4OohnOXcqZlMobxpv9v11/ZD5PslNsOrP/dlL3U33XdcnkNtJdJSNDfhmBySia1LQ45GhdGVc8HR1yiKAg8hNEWRTbUL11uJquo9dohk8N+qYnEtPBkhg+q/FY1Hgw///2RA+i/R9D8AePlE3zcAbP6zxdpZ69R5fSYAHAoAEPjZUOPQpO/4sZqb5XX+YtO1tI3km1+zqf/k92FTE4T4bXM0sndGxhVSEXT9thgXVk1NmcG2HZJvzlk+bF7lJWXIqp2+NzWgdf2bNP8k90VS5zCt52yFdAPfqraFHN0mtX5VILPK1AZKZ9SGzo0KEXIMczUIdK/aUHzzqJqgwWatHCq7yjw8D5gl8SRnL02HlJkpL37Ox+feR90DskqSmjsk5SJ9D8tPJ3vbZLaF3EnmdsjrXvnNCLUPLMvrnvkDshFsBzvIyUJKlOxNUZ7mCAL23C0955jyCmuuceUJyDVBPmzko7JFEtyOdYvXwYcz3X5i5BlsONj8FztLR4mCG+gck6WnN6QVpZ7Cd5A+fSs1uvEPHrZ208FeFn1HV6MMIHcpDoi5lSwVK1sQMOc8OWDwMtlvyCcBxYeicUeZIPvud5L5hqs/8eYpjt7PvGVDE5OWxsnqtwzFqzA4uUo3vckMkME2hCLvHwF80WGsFqzOmY6kTUkNrrYJAH4GZpBo9rMgRQofpB2JQZCxOyFBVk96gpyuWgW1lz3TT0dLyq44ORkBLHs6SKDZXxakIO6vCdKQ9z2SKTz3Wiy3OpDcEs/jQRX0+zcFefD714ICkvafkmp4PpZG9P5rbG0poqSTWZpREPNmzZtHPHqQvE9tzUUOpaNwYkcFDvqvAt7CP+Zp5V4RKIwoUXh8OrtIrvW6GTM0G+9UzDSyvZk1lHEdS8qRXGyqyzpmeZ0/E7k6a5YljupIfwpF7acg4V5pFb5s2Zxps2bN2bDn0aV7Gxk3jGN4I7iDKdj6BXREHH5WTuLq6lFABLk1pYhp8tGHWdPW7nJhZU8T7G6s+kunExLkWpBz6jekfCH45adPAVDNVo6PwZtK1IMI3GpNm1rrutlNs6XgWDooqwUBOVHmzzw4c2nUjTS2nkj7y2kwuTHXI//EVG5QQ0wZczsSVhUzBCpqBSyqMTbE1Dcc67K5s8WhGDc50UI1O03dzp47pFq4DhyIvirEkZp+kSiMvDztmNSl+8axS/DXr2/qpS04UX3ryHX1jWuP6sxBxxV7cPSmiCmyeZmHpY+4+iLREf97nbVi9kDArXtH9lzZd+kIhG++Fp1nQvTdDHq005u2cG7nywlkCa6KOKF5bvkkiEKRecCiwvxkC7GBOHJf1sTLlKILi+gkGo+ogJrJRSncT9HwWzSpaKqpEk+UORts4CElrP0JkMdQwwT0Xl45qlweB5cHwVOIvbAAglfyKGpgOyzJuHSjWs6xadD4cknpK3JsBkz26n0zReZgaw/RYqBldBQz6ziLfLwh/IATxrYdocsY325I8iuNPS/CAsgs9S6kgWIDnYgkUuaUIFo8dgrasZiS1D9i4lvU7pgkbKpc7HP14muoNvH5vHAHaSS2LdBP2HKQgkaoaZFuUbX1kvIhzOUDN/LMHj4kr3l2MA0LV9wumIxJyM84NxPFFaZiS4D2RL3b7lwzHySoYNulODimSuwpRHstFqLTjFyak25T6WHceJlkJ1xmDk6wIUC6lc2mCDQfRMy0nqwPDpEnmmhwmQtIKzD+HKNoJ0OmKsMJI8B8lG5zzstAAIa64CJG2tRTu1tk+Ua2zhT0KFoKh48EDWrOFuuywCQA7DQpmo62BAIJzoSxibPrSklJEAUJztHK6GTJwYzLdjA1vnvoyLEz1/fhUTdr96+CwawVg0ikJIiJygwA1wkSQk58ydW8yMdIWX0OThfDZKfx9UUmHCCNweUjR498s/SCuMGNZTFOUnYt24P4cLNTtMrCqYrJZAgb5pzFqG7Bcq5Ct+gPBt0vby4Dug7yKkfoqxz4K5T2eWJnCNaC5akk/xngO0SgeoZndIhzxM2gARxoK8P1eInlA9odEclaRyjX/5y6XWOg4aOQwv1efAzhzIeu1mA/69s64TOP68QTNxamxSQzWFG6Xk6CTWL7lrBSMe08KKXNgoHkyHlGUcIHqZs5dSX03H8eEFEmzRqJom9QzSQ2KEy39wdZKnMadlBCBwSstogBW6HKE9zTtDnttt2WDhi6rCEP0NhGtrm2Q2fJ4nuMSoOhEGUGrYIWI5aSINK6i6RrJ1roFh0Mfqf2TmQAgWPsp/eunHnwsB4qMRoUax46XBu61TX7RaPLftC69pA2AoPpYG5i4TZVpGLIOLoT9DaALyKmrOXRFy8B3bnp3z4EFGUJSoX3ZWeSH03YSLUsfc1SfHKXAdNO4uX1VJersfmanfmycBoafzwgLXi4NWkZlO8PDtl9ZloYzxWte0dz61nX2YO09gd0CAdz2mCisAFpL7mqIVmOIYPuSdZOHxfriW3w5YOteWxQo7kWKjT/2rwJ+WuilTrbx8d/+dA4Y/IDMhZKBMMSQI2HNO+fuCb4ymsXDGZllDkaYNFbWejxlHe0lN9oIHuVJSiKpKZcBGGeznZZbZa8wcgPx1RG3xUXujDPJuYrzFUlHJHgWk0WKZz2d2yPRSG8bUrbGq5T0tWCH8ZpNENFM/vA8xgNrj/CFSFnyeYu7KU+bM5WM3SkLVlM2chLdGthuua+0FzzK4U5vrZY34O0awCUfQDSSD6UVeCrGh9QqtauQ26/ZTziVuFQ93QrYqt1ldK8txgfU6CRoRVc4vHJzZHT38nc9bQ4bu4UnqttyLEeD3mDtvPYnBffeS3YC+Dp8jXm8bzztm4R7O7fjDzP+TZOVwg31bwa2lrmSr8lTQO8x/U2C895YeVuiqTsId8F1I+9nbSqkRTqaY12A+xr2ttZ0LkX0VwAkDOSu97382rhFaI3SI8F99Cdpc4i1y5RVLj4doHJnQgiAxgR9Me6lYvFAACcOPtPFjkXUjQTuXjEdl/E1m7Oy5IL2P8LXt5J8kjoP2ruPNql697e2rsd4KNs0sSmxgQtm5o07Ln+NLUvs/SsKNG8wN4B3/Q80dku9sM5SeGCLJ4hM/B7k3Yrm5ge9M/SIPpuHAK3p8+wFOvSV1XguA3Wq0UClT7oBnMWvM5XKSjzMAsItOxVDlCpy/Fck7lvVYYNDdRUK3m/kzZiz0KGqqA2Z+Pe7NITEr/3wa7gql9yWEFLIUSCqQwJ0XOF2fkZJLO4bZarNcCaBWkO/cMVBEzE+KtCQBftGMRnSRh7N5FQlQvN81xH55KmxlSEhE3K95nKdn9iMA+xJjrzh7fEZ5PKZQpeOtZwBrbcmpz4gQ2so6YJlFPq7n4Aitm9+zjPMUmTgO1yFYhaEpoLAe+TBMWKXoTWqoLaDcExxjg5u3FM8gPFwCs0aYAmKHaJeKmwnm3cpoj27HKPgXSnoLg4/WIBJ58TonvkPiQZwkJgFq+IPGCtKBECAikEN6lNXMUxDkjp8N3SKkSfRiCSqNpg0Awk5Bh6CR4XAEdG7So40hcX5KWOPclOQ2vIXG0w+W6J3Y2fIVxu/mHGvbyCCQxMj4eXac2SonT8WsryNy8fcTtZ/4C3E9tGCXY39t/GsLHws5m6bU9PQSfItwNBf77bv1CRb3/HwO3jBQ==") format("woff2");
+        }
+
+        /* Igualar el ancho conjunto de los dos enlaces principales hasta que cargue Bricolage. */
+        @font-face {
+            font-family: "Bricolage Actions Fallback";
+            src: local("Arial");
+            font-weight: 500;
+            size-adjust: 106.81%;
+        }
+
+        :root {
+            --sage-900: #173c3b;
+            --sage-700: #465d60;
+            --ink-900: #273031;
+            --ink-700: #5d6c6d;
+            --paper-50: #e5ebea;
+            --paper-100: #f4f7f6;
+            --app-background: var(--paper-100);
+            --surface: #fcfdfd;
+            --surface-sage: #e8f1ed;
+            --line-soft: #dce6e4;
+            --line-strong: #b4c7c6;
+            --shadow-soft: 0 12px 32px rgb(39 48 49 / 6%);
+            --heading-section: clamp(1.8rem, 3vw, 2.4rem);
+            --gutter: clamp(1rem, 4.5vw, 4rem);
+            --section-space: clamp(2.5rem, 4.5vw, 4.5rem);
+            --wompi-mint: #b0f2ae;
+            --wompi-forest: #00825a;
+            --wompi-ink: #2c2a29;
+        }
+        * { box-sizing: border-box; }
+        * { margin: 0; padding: 0; }
+        html { --nav-height: 71px; scroll-padding-top: var(--nav-height); }
+        #contenido > :is(header, section) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-content: center;
+            min-height: 0;
+        }
+        body {
+            background: var(--surface);
+            font: 400 1rem/1.6 "Bricolage Grotesque Variable", Arial, sans-serif;
+            color: var(--ink-900);
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--sage-900); text-underline-offset: .2em; }
+        :focus-visible { outline: 3px solid #3b766d; outline-offset: 3px; }
+        .glyph { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+        .shell { width: min(calc(100% - var(--gutter) * 2), 1216px); margin-inline: auto; }
+        .band { padding-block: var(--section-space); border-top: 1px solid var(--line-soft); }
+        .tint, .hero, .site-footer { background: var(--paper-100); }
+        .split, .security-container { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+        .split > *, .hero-grid > * { min-width: 0; }
+        .copy h2, .security-copy h2, .faq h2, .story-closing h2 {
+            font-size: var(--heading-section); line-height: 1.12; letter-spacing: -.04em; font-weight: 600; color: var(--sage-900); text-wrap: balance;
+        }
+        .copy > p:not(.kicker), .security-copy > p:last-child, .lead, .story-closing p {
+            margin-top: 1rem; max-width: 51ch; color: var(--ink-700); font-size: clamp(1rem, 1.5vw, 1.13rem); line-height: 1.62;
+        }
+        .kicker, .section-kicker { margin-bottom: .9rem; font-size: .76rem; line-height: 1.5; font-weight: 600; letter-spacing: .115em; text-transform: uppercase; color: var(--sage-700); }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.6rem; }
+        .action, .text-link, .desktop-link, .menu-link, .nav-mobile summary {
+            display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px;
+            font-weight: 500; text-decoration: none; line-height: 1.3;
+        }
+        .action { border: 1px solid transparent; border-radius: 12px; background: var(--sage-900); padding: .8rem 1rem; color: white; text-align: center; }
+        .action:hover { background: var(--sage-700); }
+        .action.secondary, .action.inverse { border-color: var(--line-strong); color: var(--sage-900); background: var(--surface); }
+        .action.secondary:hover, .action.inverse:hover { background: var(--paper-50); }
+        .text-link { margin-top: .75rem; text-decoration: underline; text-underline-offset: .3em; }
+        .skip-link { position: fixed; z-index: 100; top: .5rem; left: .5rem; transform: translateY(-160%); padding: .75rem; color: white; background: var(--sage-900); }
+        .skip-link:focus { transform: none; }
+
+        /* Navegación */
+        .site-nav { position: sticky; z-index: 10; top: 0; background: var(--surface); border-bottom: 1px solid var(--line-soft); container-type: inline-size; }
+        .nav-shell { min-height: 70px; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.8rem, 2vw, 1.8rem); }
+        .logo, .footer-brand { display: inline-flex; align-items: center; font-size: 1.68rem; text-decoration: none; }
+        .verdme-wordmark { color: var(--ink-900); font-weight: 600; letter-spacing: -.045em; }
+        .verdme-wordmark > span { color: var(--sage-700); }
+        .logo { margin-right: auto; min-height: 44px; }
+        .logo-icon, .footer-brand svg { width: 40px; height: 43px; }
+        .desktop-link, .nav-mobile summary, .nav-register { font-size: .92rem; }
+        .desktop-link:hover, .menu-link:hover, .nav-mobile summary:hover { text-decoration: underline; }
+        .nav-mobile { position: relative; }
+        .nav-mobile summary { cursor: pointer; list-style: none; min-width: 44px; color: var(--sage-900); }
+        .nav-mobile summary::-webkit-details-marker { display: none; }
+        .nav-mobile[open] summary .glyph { transform: rotate(180deg); }
+        .nav-mobile-panel {
+            position: absolute; top: 100%; right: 0; width: min(16rem, 90vw);
+            max-height: calc(100dvh - 77px); overflow: auto; overscroll-behavior: contain;
+            padding: .55rem;
+            border: 1px solid var(--line-soft); border-radius: 14px; background: var(--surface);
+            box-shadow: 0 15px 36px rgb(23 60 59 / 13%); font-size: .95rem;
+        }
+        .nav-shortcuts, .nav-support { border-top: 1px solid var(--line-soft); margin-top: .4rem; padding-top: .4rem; }
+        .menu-link { display: flex; justify-content: flex-start; border-radius: 6px; padding: .55rem .8rem; }
+        @container (width > 920px) {
+            .nav-mobile-panel { left: -.8rem; right: auto; }
+            .nav-shortcuts, .menu-link.has-desktop-shortcut { display: none; }
+        }
+        @container (920px < width < 1024px) {
+            .nav-shell { gap: .8rem; }
+            .account-link { padding-left: .8rem; }
+        }
+        @container (width <= 920px) {
+            .desktop-link { display: none; }
+            .nav-mobile { position: static; }
+            .nav-mobile-panel { right: var(--gutter); }
+        }
+        @media (max-width: 355px) {
+            .nav-shell .logo { font-size: 1.38rem; }
+            .nav-shell .logo-icon { width: 32px; }
+            .nav-mobile-panel .menu-link { padding-inline: .45rem; }
+        }
+        .menu-link:hover { background: var(--paper-100); }
+        .account-link { padding-left: clamp(.5rem, 2vw, 1.5rem); border-left: 1px solid var(--line-soft); }
+        .login-navigation-status { position: fixed; z-index: 15; top: 5rem; right: 1rem; background: var(--surface); padding: .7rem 1rem; border: 1px solid var(--line-soft); border-radius: 12px; }
+
+        /* Portada y ejemplo de relaciones clínicas */
+        /* Una acción comercial destacada por sección. Los vínculos de lectura se integran al texto. */
+        .home .nav-register { background: transparent; border-color: var(--line-strong); color: var(--sage-900); }
+        .home .nav-register:hover { background: var(--surface-sage); border-color: var(--sage-700); }
+        .hero-copy .actions { column-gap: 1.35rem; row-gap: .4rem; }
+        .quiet-link {
+            display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+            min-height: 44px; color: var(--sage-900); text-decoration: none; font-weight: 500; line-height: 1.3;
+        }
+        .quiet-link .glyph { width: 1.05rem; height: 1.05rem; }
+        .quiet-link:hover, .quiet-link:focus-visible { text-decoration: underline; }
+        .copy .quiet-link { margin-top: 1rem; }
+        .topic-link { font-weight: 500; text-decoration-color: #849e98; text-decoration-thickness: 1px; }
+        .topic-link:hover, .topic-link:focus-visible { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+        .home .story-closing .team-contact { margin-top: 1rem; font-size: 1rem; }
+        .home .story-closing .topic-link { display: inline-block; padding-block: .6rem; }
+        .home .tour-button {
+            font-size: .9rem; color: var(--sage-700); background: transparent;
+            border: 0; border-radius: 9px; padding: .35rem .55rem; gap: .42rem;
+        }
+        .home .tour-button:hover { color: var(--sage-900); background: var(--paper-50); }
+        .home .tour-button-icon { width: 24px; height: 24px; background: transparent; border: 1px solid var(--line-strong); }
+        .home .team-capabilities .centers-features li { border-color: var(--line-soft); }
+        .home .team-capabilities .centers-features li:first-child { border: none; }
+        .home .team-capabilities .centers-features p { font-size: 1rem; margin-top: .25rem; }
+        @media (max-width: 480px) {
+            .home .nav-shell { gap: .45rem; }
+            .home .nav-register { padding: .65rem .7rem; }
+            .home .team-cycle-layout .copy > .action { width: 100%; }
+            .hero-copy .actions { row-gap: .2rem; }
+            .home .clinical-network figcaption { gap: .4rem; }
+            .home .tour-button { padding-inline: .2rem; font-size: .85rem; max-width: none; }
+            .home .tour-verb { display: none; }
+            .home .tour-button > span::first-letter { text-transform: uppercase; }
+        }
+        .hero-grid { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); align-items: center; gap: clamp(1.5rem, 3vw, 3rem); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+        .hero .kicker { display: flex; align-items: center; gap: .7rem; text-wrap: balance; }
+        .hero .kicker::before { content: ""; display: block; width: 1.65rem; height: 2px; background: #668984; }
+        .hero h1 { max-width: 21ch; margin: .9rem 0; font-size: clamp(2.2rem, 3.55vw, 3.2rem); font-weight: 600; line-height: 1.045; letter-spacing: -.055em; color: var(--sage-900); }
+        .hero h1 span { display: block; color: var(--sage-700); }
+        .hero .action { font-size: .96rem; }
+        .clinical-network { min-width: 0; padding: clamp(10px, 1.2vw, 18px); background: #f4f7f6; border: 1px solid var(--line-strong); border-radius: 20px; }
+        .clinical-network figcaption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 0; color: var(--sage-900); }
+        .clinical-network figcaption strong, .clinical-network figcaption small { display: block; }
+        .clinical-network figcaption strong { font-size: 1.2rem; }
+        .clinical-network > svg { display: block; width: 100%; height: auto; }
+        .hero .clinical-network > svg { margin-top: .75rem; }
+        /* Mantener el texto en su sitio aunque el SVG llegue en otro fragmento del HTML. */
+        #contenido > .hero { align-content: stretch; }
+        .clinical-network:not(.is-touring) .cycle-play[hidden] {
+            display: inline-flex;
+            visibility: hidden;
+        }
+        @media (max-width: 740px) {
+            .hero-grid { align-content: start; }
+        }
+        @media (min-width: 741px) {
+            /* La portada siempre supera una pantalla. Anticipar la barra vertical sin alterar las medidas en vw. */
+            body { min-height: calc(100svh + 1px); }
+            .hero .actions { font-family: "Bricolage Grotesque Variable", "Bricolage Actions Fallback", Arial, sans-serif; }
+            /* Centrar las columnas dentro de una fila estable mientras llega el HTML por partes. */
+            .hero-grid { width: min(calc(100% - var(--gutter) * 2), 1320px); padding-block: clamp(.75rem, 2svh, 1.5rem); align-content: center; }
+            .hero .clinical-network {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto auto;
+            }
+            /* La reserva y el SVG comparten celda y proporción incluso con el SVG aún incompleto. */
+            .hero .clinical-network::before {
+                content: "";
+                width: 100%;
+                aspect-ratio: 660 / 620;
+                margin-top: .75rem;
+                pointer-events: none;
+            }
+            .hero .clinical-network > svg, .hero .clinical-network::before {
+                grid-area: 2 / 1;
+                max-height: clamp(460px, calc(100svh - var(--nav-height) - 10rem), 760px);
+            }
+        }
+        .clinical-network .wire { fill: none; stroke-width: 1.25; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+        .hero .clinical-network .edge[data-links~="familia"] { --flow-route-color: #b38361; stroke: var(--flow-route-color); }
+        .hero .clinical-network .edge[data-links~="individual"] { --flow-route-color: #4b8b76; stroke: var(--flow-route-color); }
+        .hero .clinical-network .edge[data-links~="grupal"] { --flow-route-color: #7886ad; stroke: var(--flow-route-color); }
+        .clinical-network .flow-dot { fill: var(--flow-route-color, #396b56); stroke: none; pointer-events: none; }
+        .clinical-network .edge.muted .flow-dot { display: none; }
+        @media (prefers-reduced-motion: reduce) { .clinical-network .flow-dot { display: none; } }
+        .clinical-network .node { cursor: pointer; }
+        .clinical-network svg .node:focus:not(:focus-visible) { outline: none; }
+        .clinical-network .node[aria-pressed="true"] .outline { stroke: var(--sage-900); stroke-width: 4; }
+        .clinical-network .node:is(:hover, :focus-visible) .outline {
+            stroke: var(--sage-700); stroke-width: 3; filter: drop-shadow(0 0 3px rgb(70 93 96 / 18%));
+        }
+        .clinical-network .muted { opacity: .26; }
+        .hero .clinical-network { position: relative; }
+        figcaption { margin-top: .65rem; color: var(--ink-700); font-size: .85rem; line-height: 1.4; }
+
+        .disclosure { border-bottom: 1px solid var(--line-soft); }
+        .disclosure summary { display: flex; justify-content: space-between; align-items: center; list-style: none; gap: 1rem; min-height: 50px; padding: .75rem 0; font-weight: 500; color: var(--sage-900); cursor: pointer; }
+        .disclosure summary::-webkit-details-marker { display: none; }
+        .disclosure summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); }
+        .disclosure[open] > summary::after { transform: rotate(225deg); }
+        .disclosure > p { color: var(--ink-700); padding-bottom: 1rem; }
+        .disclosure figure { margin-bottom: 1rem; }
+        .faq { align-items: start; }
+        .faq .disclosure:first-child { border-top: 1px solid var(--line-strong); }
+        .payment-flow { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 1px solid var(--line-soft); }
+        .payment-flow > h3 { font-size: 1.4rem; color: var(--sage-900); }
+        .payment-flow ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin: 1rem 0; list-style: none; }
+        .payment-flow li { position: relative; display: flex; align-items: center; gap: .65rem; padding: .8rem; border-radius: 9px; background: var(--paper-100); color: var(--sage-900); }
+        .payment-flow li + li::before { content: "›"; position: absolute; left: -.85rem; color: var(--sage-700); }
+        .payment-flow > p { color: var(--ink-700); max-width: 78ch; }
+        .payments-visual { max-width: 550px; margin: 0 auto; }
+        .wompi-checkout { line-height: 1.6; }
+        .wompi-checkout * { font-family: Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+        .wompi-checkout svg, .wompi-checkout img { max-width: 100%; }
+        .wompi-checkout-note { margin: .8rem auto; font-size: .85rem; text-align: center; }
+        .team-cycle-layout { grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); }
+        .team-cycle-layout .copy > .action { margin-top: 1.6rem; }
+        .team-cycle { background: #f7faf8; }
+        .cycle-map {
+            position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+            grid-template-areas: "patient patient" "reception cash" "agendaLaura agendaAndres" "laura andres" "follow follow" "support support";
+            gap: 20px clamp(8px,2vw,26px); padding: 16px clamp(8px,2vw,26px); margin-block: .75rem 1rem;
+            background: radial-gradient(ellipse at 50% 0%, #e4efe8, transparent 64%), #f0f5f2; border-radius: 16px;
+        }
+        .cycle-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+        .cycle-lines .wire { stroke: var(--flow-route-color, #89a99a); }
+        .cycle-lines .edge:is([data-links~="agendaLaura"], [data-links~="laura"]) { --flow-route-color: #98613f; }
+        .cycle-lines .edge:is([data-links~="agendaAndres"], [data-links~="andres"]) { --flow-route-color: #53668e; }
+        .cycle-map .node {
+            display: flex; justify-self: center; align-items: center; gap: .55rem; width: max-content; max-width: 100%;
+            padding: .45rem .85rem .45rem .45rem; color: #21473e; background: #fff; border: 1px solid #b6cbc1;
+            border-radius: 15px; text-align: left; font: inherit; box-shadow: 0 2px 4px rgb(25 62 49 / 5%);
+        }
+        .cycle-map .node[aria-pressed="true"] { border-color: #527c68; box-shadow: 0 0 0 2px #a9c5b5; }
+        .cycle-map .node.muted { opacity: .62; }
+        .clinical-network .node:is(:hover, :focus-visible) { opacity: 1; }
+        .cycle-map .node:is(:hover, :focus-visible) {
+            border-color: var(--sage-700); outline: 1px solid var(--sage-700); outline-offset: 2px;
+            box-shadow: 0 0 0 4px rgb(70 93 96 / 12%);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .clinical-network .node-visual { transform-box: fill-box; transform-origin: center; }
+            .clinical-network .node-visual, .cycle-map .node { transition: scale 160ms ease-out; }
+            .clinical-network .node:is(:hover, :focus-visible) > .node-visual,
+            .cycle-map .node:is(:hover, :focus-visible) { scale: 1.04; }
+        }
+        .cycle-map strong, .cycle-map small { display: block; line-height: 1.3; }
+        .cycle-map small { font-size: .85rem; color: #495f55; }
+        .cycle-faces { display: inline-flex; align-items: center; flex: none; }
+        .cycle-faces svg { width: 42px; height: 42px; }
+        .cycle-faces svg + svg { margin-left: -12px; }
+        .cycle-patient { grid-area: patient; }
+        .cycle-reception { grid-area: reception; }
+        .cycle-agendaLaura { grid-area: agendaLaura; }
+        .cycle-agendaAndres { grid-area: agendaAndres; }
+        .cycle-map .agenda-mark { width: 22px; height: 22px; }
+        .cycle-cash { grid-area: cash; }
+        .cycle-map .cycle-laura { grid-area: laura; background: #fbf2e8; }
+        .cycle-map .cycle-andres { grid-area: andres; background: #eaf1f6; }
+        .cycle-map .cycle-follow { grid-area: follow; color: var(--sage-900); background: #dce9e2; }
+        .cycle-follow .glyph { width: 28px; height: 28px; margin: 0 .3rem; }
+        .cycle-support {
+            grid-area: support; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: .65rem; padding: .85rem; background: #e3ece6; border-radius: 14px;
+        }
+        .cycle-support h3 { grid-column: 1 / -1; margin: 0; text-align: center; color: #345447; font-size: .95rem; }
+        .cycle-support .node { justify-self: stretch; width: 100%; justify-content: center; }
+        @media (max-width: 520px) {
+            .cycle-map { column-gap: 6px; }
+            .cycle-map :is(.cycle-laura,.cycle-andres,.cycle-director,.cycle-access,.cycle-reception,.cycle-cash,.cycle-agendaLaura,.cycle-agendaAndres) { flex-direction: column; text-align: center; padding: .5rem; width: 100%; }
+            .cycle-faces svg { width: 36px; height: 36px; }
+        }
+        .team-cycle .cycle-map { margin-bottom: 0; }
+        .tour-button {
+            padding: .3rem .65rem .3rem .4rem; gap: .4rem; border-radius: 999px;
+            border-color: var(--line-strong); color: var(--sage-900); background: #e4efe9;
+            font-family: inherit; font-size: .88rem; cursor: pointer;
+        }
+        .tour-button:hover { background: var(--paper-50); }
+        .tour-button-icon {
+            display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+            background: var(--surface); color: var(--sage-900);
+        }
+        .cycle-play { flex: 0 0 auto; max-width: 45%; }
+        .cycle-play[hidden] { display: none; }
+        .hero-grid, .team-cycle-layout { position: relative; }
+        .tour-leader { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; color: #42796a; }
+        .tour-leader[hidden] { display: none; }
+        .cycle-guide {
+            z-index: 3; position: relative; width: min(100%, 19rem); margin: .8rem 0; padding: .8rem 1rem;
+            border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface);
+            box-shadow: 0 5px 20px rgb(23 60 59 / 12%); scroll-margin-block: calc(var(--nav-height) + .5rem) .5rem;
+        }
+        .cycle-guide.is-lateral { position: absolute; margin: 0; }
+        .cycle-guide .guide-count, .cycle-guide .guide-heading { display: inline; }
+        .cycle-guide .guide-count { margin-inline-end: .5rem; }
+        .guide-count { display: block; margin-bottom: .3rem; color: var(--sage-700); font-size: .85rem; }
+        .cycle-map.is-touring .node[aria-pressed="true"] { outline: 3px solid #527c68; outline-offset: 3px; }
+        .guide-heading { display: block; color: var(--sage-900); }
+        .payment-methods { margin-block: 1rem; }
+        .payment-methods p { margin: 0 0 .5rem; font-size: .88rem; color: var(--sage-700); }
+        .payment-methods ul { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+        .payment-methods li { max-width: 100%; padding: .22rem .65rem; border-radius: 1rem; background: #e8f1ed; color: var(--sage-900); font-size: .84rem; line-height: 1.4; }
+        .guide-copy { margin-block: .4rem .6rem; color: var(--sage-700); }
+        .guide-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .guide-actions button { min-height: 44px; padding: .4rem .8rem; font: inherit; border-radius: 9px; border: 1px solid var(--line-strong); color: var(--sage-900); background: var(--surface); cursor: pointer; }
+        .guide-actions .guide-next { background: var(--sage-900); color: white; }
+        .guide-title { display: flex; align-items: flex-start; justify-content: space-between; gap: .4rem; }
+        .guide-exit { flex: 0 0 44px; height: 44px; margin: -.45rem -.65rem 0 0; background: transparent; border: 0; border-radius: 8px; color: var(--sage-700); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+        .guide-exit:hover { background: var(--paper-50); }
+        .guide-actions button:disabled { opacity: .5; cursor: default; }
+        .team-capabilities .centers-feature-icon { color: white; }
+        .team-capabilities .centers-features p { color: var(--ink-700); }
+        @media (max-width: 920px) { .team-cycle-layout { grid-template-columns: minmax(0,1fr); } }
+        .teams { background: var(--sage-900); color: var(--surface); }
+        .teams .copy h2 { color: white; }
+        .teams .kicker, .teams .copy > p:not(.kicker), .centers-features p, .team-example figcaption { color: #d0dfd9; }
+        .teams .action { margin-top: 1.25rem; }
+        .teams :focus-visible { outline-color: white; }
+        .centers-features, .security-list, .team-example ul { list-style: none; }
+        .centers-features li, .security-list li { display: flex; align-items: flex-start; gap: 1rem; padding-block: 1.15rem; border-top: 1px solid #466563; }
+        .centers-features h3, .security-list h3 { font-size: 1.08rem; line-height: 1.4; }
+        .centers-feature-icon, .security-list-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2b504d; }
+        .centers-feature-icon svg, .security-list-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .team-example { margin-top: 1.75rem; max-width: 23rem; }
+        .team-example figcaption { padding-bottom: .5rem; font-weight: 500; }
+        .team-example li { display: flex; align-items: baseline; gap: 1rem; border-top: 1px solid #466563; padding: .4rem 0; font-size: .9rem; }
+        .team-example strong { display: inline-block; margin-right: .4rem; }
+        .security-section { padding: var(--section-space) var(--gutter); }
+        .security-container { width: min(100%, 1216px); margin-inline: auto; }
+        .security-list li { border-color: var(--line-soft); }
+        .security-list li:first-child { border-top: 0; }
+        .security-list-icon { background: var(--paper-50); color: var(--sage-900); }
+        .security-list p { margin-top: .25rem; color: var(--ink-700); }
+        .story-closing { padding: var(--section-space) var(--gutter); text-align: center; background: #e5eeea; }
+        .story-closing .sprig { width: 52px; height: 62px; margin-bottom: .8rem; }
+        .story-closing p { margin-inline: auto; }
+        .story-closing .actions { justify-content: center; }
+        .site-footer { padding: 3rem var(--gutter) 1.25rem; border-top: 1px solid var(--line-soft); }
+        .footer-container { max-width: 1216px; margin: auto; }
+        .footer-brand { min-height: 44px; }
+        .footer-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 2.2rem; }
+        .footer-grid h2 { margin-bottom: .5rem; color: var(--sage-900); font-size: 1.05rem; }
+        .footer-grid ul { list-style: none; }
+        .footer-grid li a { display: inline-flex; align-items: center; min-height: 44px; }
+        .footer-copy { max-width: 37ch; }
+        .footer-copy, .footer-grid li, .footer-copyright { color: var(--ink-700); font-size: .94rem; }
+        .footer-copyright { margin-top: 1.8rem; padding-top: 1.3rem; border-top: 1px solid var(--line-strong); }
+
+        @media (min-width: 741px) and (max-width: 1023px) {
+            .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .footer-grid > :first-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 920px) {
+            .hero-grid { gap: 1.5rem; }
+        }
+        @media (max-width: 740px) {
+            .hero-grid, .split, .security-container, .footer-grid { grid-template-columns: minmax(0,1fr); }
+            .hero-grid { gap: 1.8rem; padding-block: 2.4rem 1.8rem; }
+            .hero h1 { font-size: clamp(2rem, 7.3vw, 2.45rem); }
+            html { --nav-height: 61px; }
+            .nav-shell { min-height: 60px; }
+            .nav-mobile summary span { display: none; }
+            .nav-mobile summary::before { content: ""; width: 18px; height: 14px; border-block: 1.5px solid; background: linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat; }
+            .nav-mobile summary .glyph { display: none; }
+            .nav-mobile-panel { position: absolute; left: var(--gutter); right: var(--gutter); top: 100%; width: auto; }
+            .payment-flow ol { grid-template-columns: 1fr 1fr; gap: .5rem; }
+            .payment-flow li + li::before { content: none; }
+            .footer-grid { gap: 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            .actions { align-items: stretch; flex-direction: column; }
+            .action { min-height: 46px; }
+            .payment-flow li { font-size: .9rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* Dos opciones comerciales; composición de index-propuesta-4, paleta de la landing. */
+        .pricing-section {
+
+            padding:clamp(16px,3vh,32px) var(--gutter);
+            display:flex;
+            align-items:center;
+            border-top:1px solid var(--line-soft);
+            background:var(--app-background);
+        }
+        .pricing-shell { width:min(100%,1080px); margin:0 auto; }
+        .pricing-heading { max-width:730px; margin:0 0 1.75rem; }
+        .pricing-heading .section-kicker { margin-bottom:.75rem; }
+        .pricing-heading h2 { margin:0; color:var(--ink-900); font-size:clamp(1.85rem,3vw,2.35rem); font-weight:600; letter-spacing:-.035em; line-height:1.12; }
+        .pricing-heading > p:last-child { margin:.75rem 0 0; color:var(--ink-700); font-size:1rem; line-height:1.6; }
+        .pricing-plans { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:20px; }
+        .pricing-card {
+            --plan-surface:var(--surface);
+            --plan-ink:var(--ink-900);
+            --plan-muted:var(--ink-700);
+            --plan-accent:var(--sage-700);
+            min-width:0;
+            padding:clamp(16px,2vw,26px);
+            display:flex;
+            flex-direction:column;
+            border:1px solid var(--line-soft);
+            border-radius:24px;
+            background:var(--plan-surface);
+            color:var(--plan-ink);
+            box-shadow:0 16px 36px -32px rgb(39 48 49 / 28%);
+        }
+        .pricing-card.is-team { --plan-surface:var(--sage-900); --plan-ink:#EAF1EF; --plan-muted:#C4D4D2; --plan-accent:#B4C7C6; border-color:var(--sage-900); }
+        .pricing-card h3 { margin:0 0 6px; color:var(--plan-ink); font-size:1.75rem; font-weight:600; letter-spacing:-.025em; line-height:1.2; }
+        .pricing-audience { margin:0; color:var(--plan-muted); font-size:1rem; line-height:1.5; }
+        .pricing-amount { margin:14px 0 4px; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:var(--plan-ink); line-height:1.2; }
+        .pricing-amount strong { font-size:clamp(2.2rem,4.2vw,3rem); font-weight:600; letter-spacing:-.04em; }
+        .pricing-amount span { color:var(--plan-muted); font-size:1rem; }
+        .pricing-features { margin:14px 0 18px; padding:0; display:grid; gap:7px; list-style:none; }
+        .pricing-features li { display:flex; align-items:flex-start; gap:10px; color:var(--plan-ink); font-size:1rem; line-height:1.45; }
+        .pricing-features svg { width:20px; height:20px; margin-top:2px; flex:none; fill:none; stroke:var(--plan-accent); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .pricing-terms { margin:0 0 22px; color:var(--plan-muted); font-size:.9rem; line-height:1.55; }
+        .pricing-card .pricing-plan-action { min-height:48px; max-width:100%; margin-top:auto; padding:12px 20px; align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:12px; font-size:1rem; font-weight:500; line-height:1.4; text-align:center; white-space:normal; }
+        .pricing-plan-action svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .pricing-card.is-team .pricing-plan-action { background:var(--surface); color:var(--sage-900); }
+        .pricing-card.is-team .pricing-plan-action:hover { background:#D6E9D8; }
+        .pricing-card .pricing-plan-action:focus-visible { outline:2px solid var(--plan-accent); outline-offset:4px; }
+        .pricing-card.is-team .pricing-plan-action:focus-visible { outline-color:#fff; }
+        .pricing-legal { margin:22px 0 0; color:var(--ink-700); font-size:.9rem; line-height:1.6; }
+        .pricing-legal p { margin:0 0 .25rem; }
+        .pricing-legal-links { display:flex; flex-wrap:wrap; gap:4px 20px; }
+        .pricing-legal a { display:inline-flex; align-items:center; min-width:44px; min-height:44px; max-width:100%; padding-block:8px; color:var(--sage-900); text-underline-offset:.2em; }
+        .pricing-legal a:focus-visible { outline:2px solid var(--sage-700); outline-offset:3px; }
+        .pricing-switch { display:none; }
+        .pricing-legal { margin-top:12px; }
+        .pricing-legal summary { width:fit-content; cursor:pointer; padding-block:10px; min-height:44px; }
+        @media (max-width:720px) {
+            .pricing-heading { margin-bottom:12px; }
+            .pricing-switch { display:flex; gap:1rem; padding:0; border:0; margin:0 0 12px; }
+            .pricing-switch legend { position:absolute; clip-path:inset(50%); }
+            .pricing-switch label { display:flex; align-items:center; gap:.35rem; cursor:pointer; min-height:44px; }
+            .pricing-switch input { accent-color:var(--sage-900); }
+            .pricing-plans { grid-template-columns:1fr; }
+            .pricing-shell:has(input[value="basic"]:checked) .is-team,
+            .pricing-shell:has(input[value="team"]:checked) .pricing-card:not(.is-team) { display:none; }
+        }
+
+        .app-demo-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Checkout ilustrativo aprobado */
+
+        .wompi-checkout {
+            width: 100%;
+            max-width: 780px;
+            color: var(--wompi-ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            min-height: 1050px;
+            overflow: hidden;
+            background: #FFFFFF;
+            border-radius: 14px;
+            box-shadow: 0 22px 52px rgba(44, 42, 41, 0.15);
+            position: relative;
+        }
+
+        .checkout-layout::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 4px;
+            z-index: 2;
+            background: repeating-linear-gradient(135deg, #FFF9F9 0, #FFF9F9 9px, #FBE9E9 9px, #FBE9E9 18px);
+        }
+
+        .checkout-merchant {
+            background: #F7FFF6;
+            padding: 2rem 1.35rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wompi-symbol {
+            width: 44px;
+            height: 44px;
+            align-self: flex-start;
+            margin-bottom: 3.4rem;
+        }
+
+        .checkout-eyebrow {
+            color: #595653;
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .checkout-merchant h3 {
+            font-size: 1.08rem;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.85rem;
+        }
+
+        .merchant-info-pill {
+            border: 1.5px solid #484542;
+            border-radius: 999px;
+            padding: 0.4rem 0.62rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.32rem;
+            color: #514E4B;
+            font-size: 0.7rem;
+            line-height: 1;
+            margin-bottom: 1.2rem;
+            white-space: nowrap;
+        }
+
+        .merchant-info-pill b {
+            display: grid;
+            place-items: center;
+            width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            color: #FFFFFF;
+            background: #343230;
+            font-size: 0.58rem;
+        }
+
+        .merchant-concept {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.86rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 0.35rem;
+        }
+
+        .merchant-managed {
+            color: #4E4B48;
+            font-size: 0.74rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .checkout-payment {
+            padding: 3.5rem 2rem 2rem;
+            min-width: 0;
+        }
+
+        .checkout-question,
+        .payment-group-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #3B3937;
+        }
+
+        .checkout-question { margin-bottom: 0.55rem; }
+
+        .checkout-amount-box {
+            min-height: 64px;
+            border: 1px solid #E1DFDD;
+            border-radius: 9px;
+            display: grid;
+            grid-template-columns: 26px 1fr 26px;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            margin-bottom: 2.75rem;
+            box-shadow: 0 1px 2px rgba(44, 42, 41, 0.04);
+        }
+
+        .checkout-valid {
+            display: grid;
+            place-items: center;
+            width: 21px;
+            height: 21px;
+            border-radius: 999px;
+            color: var(--wompi-forest);
+            background: var(--wompi-mint);
+            font-size: 0.74rem;
+            font-weight: 900;
+        }
+
+        .checkout-amount {
+            justify-self: center;
+            font-size: 2rem;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .checkout-payment h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.7rem;
+        }
+
+        .payment-group-label {
+            color: #4E4B48;
+            font-weight: 500;
+            margin: 1.35rem 0 0.55rem;
+        }
+
+        .wompi-option {
+            min-height: 58px;
+            border: 1px solid #D8D5D2;
+            border-radius: 10px;
+            padding: 0.65rem 0.72rem;
+            display: flex;
+            align-items: center;
+            gap: 0.62rem;
+            margin-bottom: 0.48rem;
+            background: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(44, 42, 41, 0.055);
+            min-width: 0;
+        }
+
+        .option-icon {
+            width: 31px;
+            height: 31px;
+            flex: 0 0 31px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            color: #FFFFFF;
+            background: #302E2C;
+            font-size: 0.64rem;
+            font-weight: 800;
+        }
+
+        .option-icon.card-icon::before {
+            content: "";
+            width: 15px;
+            height: 10px;
+            border: 1.5px solid #FFFFFF;
+            border-radius: 2px;
+            box-shadow: inset 0 3px 0 rgba(255,255,255,0.25);
+        }
+
+        .option-icon.transfer-icon {
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .option-icon.transfer-icon::before,
+        .option-icon.transfer-icon::after {
+            position: absolute;
+            color: #FFFFFF;
+            font-size: 0.78rem;
+        }
+
+        .option-icon.transfer-icon::before { content: "↷"; top: 1px; left: 6px; }
+        .option-icon.transfer-icon::after { content: "↶"; right: 6px; bottom: 1px; }
+
+        .option-icon.credit-icon {
+            position: relative;
+        }
+
+        .option-icon.credit-icon::before {
+            content: "";
+            width: 17px;
+            height: 15px;
+            border: 1.5px solid #FFFFFF;
+            border-radius: 3px;
+            box-shadow: inset 0 -6px 0 rgba(255,255,255,0.12);
+        }
+
+        .option-icon.credit-icon::after {
+            content: "$";
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            font-size: 0.52rem;
+            font-weight: 800;
+        }
+
+        .option-icon.card-icon::after {
+            content: "$";
+            width: 10px;
+            height: 10px;
+            margin-left: -6px;
+            margin-top: 8px;
+            display: grid;
+            place-items: center;
+            border-radius: 999px;
+            color: #302E2C;
+            background: #FFFFFF;
+            border: 1px solid #302E2C;
+            font-size: 0.42rem;
+            font-weight: 900;
+        }
+
+        .option-copy {
+            min-width: 0;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #4B4845;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+
+        .option-copy small {
+            display: block;
+            color: #696562;
+            font-size: 0.59rem;
+            font-weight: 500;
+            margin-top: 0.1rem;
+        }
+
+        .option-partners {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.42rem;
+            margin-left: auto;
+            min-width: 108px;
+            font-size: 0.62rem;
+            font-style: italic;
+            font-weight: 900;
+        }
+
+        .bank-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: var(--wompi-ink);
+            position: relative;
+            flex: 0 0 auto;
+        }
+
+        .bank-mark::before,
+        .bank-mark::after {
+            content: "";
+            position: absolute;
+            left: 7px;
+            width: 10px;
+            height: 3px;
+            border-radius: 3px;
+            background: #FFFFFF;
+            transform: skew(-14deg);
+        }
+
+        .bank-mark::before { top: 7px; box-shadow: 3px 5px 0 #FFFFFF; }
+        .bank-mark::after { top: 12px; left: 5px; }
+
+        .nequi-brand {
+            color: #210022;
+            font-size: 1.1rem;
+            font-style: normal;
+            line-height: 1;
+            position: relative;
+        }
+
+        .nequi-brand::before {
+            content: "";
+            position: absolute;
+            left: -4px;
+            top: 1px;
+            width: 4px;
+            height: 4px;
+            background: #F6007F;
+            border-radius: 1px;
+        }
+
+        .pse-brand {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 999px;
+            color: #FFFFFF;
+            background: radial-gradient(circle at 70% 30%, #2F6DB2, #082F63 72%);
+            font-size: 0.58rem;
+            font-weight: 500;
+        }
+
+        .daviplata-brand {
+            color: #EF5A78;
+            font-size: 0.5rem;
+            line-height: 0.82;
+            text-align: center;
+            font-style: normal;
+        }
+
+        .sumas-brand {
+            min-width: 23px;
+            min-height: 23px;
+            display: grid;
+            place-items: center;
+            padding: 2px;
+            color: #2458C6;
+            background: #FFB91D;
+            font-size: 0.47rem;
+            line-height: 0.72;
+            text-align: center;
+            font-style: normal;
+        }
+
+        .amex-brand {
+            min-width: 25px;
+            min-height: 23px;
+            display: grid;
+            place-items: center;
+            padding: 2px;
+            color: #FFFFFF;
+            background: #1976B9;
+            font-size: 0.46rem;
+            line-height: 0.72;
+            text-align: center;
+            font-style: normal;
+        }
+
+        .visa-brand {
+            color: #1637B7;
+            font-size: 0.82rem;
+            font-style: italic;
+        }
+
+        .mastercard {
+            width: 24px;
+            height: 14px;
+            position: relative;
+        }
+
+        .mastercard::before,
+        .mastercard::after {
+            content: "";
+            position: absolute;
+            top: 1px;
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+        }
+
+        .mastercard::before { left: 1px; background: #EA001B; }
+        .mastercard::after { right: 1px; background: #FF9900; opacity: 0.9; }
+
+        .option-arrow {
+            color: #4A4744;
+            margin-left: auto;
+            font-size: 1.45rem;
+            line-height: 1;
+            font-weight: 300;
+        }
+
+        .option-partners + .option-arrow { margin-left: 0.15rem; }
+
+        .method-logo {
+            width: 31px;
+            height: 31px;
+            flex: 0 0 31px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nequi-method {
+            color: #210022;
+            font-size: 1.35rem;
+            font-weight: 900;
+            position: relative;
+        }
+
+        .nequi-method::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 1px;
+            background: #F6007F;
+            position: absolute;
+            top: 4px;
+            left: 1px;
+        }
+
+        .daviplata-method {
+            color: #EF5A78;
+            font-size: 0.5rem;
+            line-height: 0.8;
+            font-weight: 800;
+            text-align: center;
+            border: 1px solid #FF9BB0;
+            border-radius: 8px;
+            width: 27px;
+            height: 22px;
+            flex-basis: 31px;
+            margin-inline: 2px;
+        }
+
+        .qr-method {
+            border-radius: 999px;
+            background:
+                linear-gradient(90deg, #FFFFFF 2px, transparent 2px) 4px 4px / 7px 7px,
+                linear-gradient(#FFFFFF 2px, transparent 2px) 4px 4px / 7px 7px,
+                var(--wompi-ink);
+            border: 4px solid var(--wompi-ink);
+            box-shadow: inset 0 0 0 2px #FFFFFF;
+        }
+
+        .method-logo .bank-mark {
+            width: 27px;
+            height: 27px;
+        }
+
+        .method-logo .pse-brand {
+            width: 27px;
+            height: 27px;
+        }
+
+        .cash-icon::after {
+            content: "$";
+            width: 13px;
+            height: 9px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #FFFFFF;
+            border-radius: 2px;
+            font-size: 0.48rem;
+        }
+        /* Propuesta 8. Cada sección ocupa el espacio que necesita el ejemplo. */
+        .hero .clinical-network, .team-cycle { background: var(--surface); box-shadow: var(--shadow-soft); }
+        .hero .clinical-network > svg, .hero .clinical-network::before { max-height: min(550px, max(420px, 61svh)); }
+        .hero-grid { padding-block: clamp(2rem, 4.2vw, 4rem); }
+        .hero h1 { max-width: 19ch; text-wrap: balance; font-size: clamp(2.25rem, 4.4vw, 3.9rem); }
+        .hero .lead { max-width: 44ch; }
+        .hero .actions { margin-top: 1.35rem; }
+        .clinical-network figcaption strong { line-height: 1.22; }
+        .clinical-network figcaption small { line-height: 1.3; margin-top: .25rem; }
+        .clinical-network .cycle-play { flex: none; }
+        .team-cycle .cycle-map { row-gap: 16px; margin-bottom: 0; }
+        .team-cycle .cycle-map .node { min-height: 44px; }
+        .team-cycle-layout { gap: clamp(1.8rem, 4vw, 4rem); }
+        .team-toggle:not([hidden]) {
+            display: flex; align-items: center; justify-content: space-between; gap: .65rem;
+            width: 100%; padding: .65rem .8rem; border: 1px solid var(--line-strong); background: var(--paper-100);
+            border-radius: 15px; font: inherit; font-weight: 550; color: var(--sage-900); cursor: pointer; text-align: left;
+        }
+        .team-toggle[aria-expanded="true"] .glyph { transform: rotate(180deg); }
+        .team-portraits, .case-people { display: flex; align-items: center; }
+        .team-portraits svg, .case-people svg { width: 42px; height: 42px; }
+        :is(.team-portraits, .case-people) svg + svg { margin-left: -15px; }
+        .home :is(.team-cycle, .team-toggle)[hidden] { display: none; }
+        .journey { max-width: 1080px; }
+        .journey-picker {
+            display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center;
+            gap: clamp(2rem, 5vw, 5rem); margin-top: 2rem; min-width: 0; border: 0;
+        }
+        .journey-picker legend, .journey-track input {
+            position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
+        }
+        .journey-track { position: relative; display: grid; gap: .4rem; }
+        .journey-track::before {
+            content: ""; position: absolute; top: 10%; bottom: 10%; left: 1.95rem;
+            width: 1px; background: var(--line-strong);
+        }
+        .journey-track label {
+            position: relative; display: flex; gap: .95rem; align-items: center; min-height: 65px;
+            border: 1px solid transparent; border-radius: 15px; padding: .65rem .8rem; cursor: pointer;
+            color: var(--sage-700); font-size: 1.1rem; font-weight: 550; line-height: 1.3;
+        }
+        .journey-track label:hover { background: var(--surface-sage); }
+        .journey-track label small { display: block; color: var(--ink-700); font-size: .91rem; font-weight: 400; margin-top: .15rem; }
+        .step-icon {
+            flex: none; width: 2.3rem; height: 2.3rem; display: grid; place-items: center;
+            color: var(--sage-700); background: var(--surface); border-radius: 50%; border: 1px solid var(--line-strong);
+        }
+        .journey-track input:checked + label { background: #e0ede7; border-color: #a2bdb3; color: var(--sage-900); }
+        .journey-track input:checked + label .step-icon { color: white; background: var(--sage-900); border-color: var(--sage-900); }
+        .journey-track input:focus-visible + label { outline: 3px solid var(--sage-700); outline-offset: 2px; }
+        .story-frame {
+            border-radius: 22px; background: var(--surface); border: 1px solid var(--line-strong);
+            box-shadow: var(--shadow-soft); --inset: clamp(1rem, 2vw, 1.9rem);
+        }
+        .case-header {
+            border-radius: 21px 21px 0 0; padding: 1rem var(--inset); display: flex; gap: .75rem; align-items: center;
+            background: linear-gradient(112deg, #ebf2ef, #f3f7f6); border-bottom: 1px solid var(--line-soft);
+        }
+        .case-header svg:first-child { width: 52px; flex: none; }
+        .case-header div { line-height: 1.3; }
+        .case-header strong { font-size: 1.15rem; color: var(--sage-900); }
+        .case-header small { display: block; font-size: .95rem; color: var(--sage-700); }
+        .case-header .glyph { margin-left: auto; color: var(--sage-700); width: 25px; height: 25px; }
+        .case-pages { display: grid; padding: 1.3rem var(--inset) .85rem; }
+        .case-pages article { grid-area: 1/1; display: flex; flex-direction: column; visibility: hidden; min-width: 0; }
+        .case-pages h3 { font-size: clamp(1.2rem, 2vw, 1.48rem); line-height: 1.2; color: var(--sage-900); font-weight: 600; letter-spacing: -.02em; }
+        .case-pages p { color: var(--sage-700); line-height: 1.45; margin-top: .55rem; }
+        .case-pages article > a {
+            display: inline-flex; gap: .6rem; align-items: center; align-self: flex-start; min-height: 44px;
+            margin-top: auto; font-weight: 550; text-decoration: none; line-height: 1.3;
+        }
+        .case-pages article > a:hover { text-decoration: underline; }
+        .case-pages article > a::after { content: ""; width: .42rem; height: .42rem; flex: none; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+        .snapshot { display: grid; margin: 1rem 0 .75rem; gap: .5rem; font-size: .95rem; line-height: 1.35; color: var(--sage-700); }
+        .snapshot strong, .payment b { color: var(--sage-900); font-weight: 600; display: block; }
+        .appointments > div { display: flex; align-items: center; gap: .75rem; background: #edf5f0; padding: .55rem .8rem; border-radius: 13px; }
+        .appointments > div + div { background: #fcf3e9; }
+        .appointments .case-people { margin-left: auto; }
+        .appointments time { flex: none; display: grid; text-align: center; font-size: .74rem; color: #285646; background: white; border: 1px solid #bdd1c6; border-top: 4px solid #52816c; padding: .15rem .5rem; border-radius: 8px; }
+        .appointments time b { font-size: 1rem; line-height: 1.1; }
+        .appointments > div + div time { color: #795037; border-color: #dfc6ad; border-top-color: #b77a51; }
+        .appointments > div > .glyph { width: 30px; height: 30px; margin: .35rem; }
+        .notebook > div { border-left: 3px solid #89ac9c; background: #f1f6f3; padding: .65rem .9rem; }
+        .payment { padding: 1rem; background: #eef4f1; border-radius: 12px; }
+        .payment > div + div { display: flex; gap: 1rem; justify-content: space-between; }
+        .usage { display: flex; gap: .32rem; margin: .6rem 0; }
+        .usage i { height: .5rem; border-radius: .2rem; background: #c9dcd4; flex: 1; }
+        .usage i:nth-child(-n+2) { background: #3f7766; }
+        .journey-picker:has(#ir-cita:checked) #cita,
+        .journey-picker:has(#ir-preparacion:checked) #preparacion,
+        .journey-picker:has(#ir-atencion:checked) #atencion,
+        .journey-picker:has(#ir-finanzas:checked) #finanzas,
+        .journey-picker:has(#ir-seguimiento:checked) #seguimiento { visibility: visible; animation: appear .24s ease-out; }
+        @keyframes appear { from { opacity: .25; transform: translateY(4px); } }
+        @media (prefers-reduced-motion: reduce) { .home .case-pages article { animation: none; } }
+        .security-list li { padding-block: 1rem; }
+        .security-list li:first-child { padding-top: 0; }
+        .security-list li:last-child { padding-bottom: 0; }
+        .security-list p { line-height: 1.45; }
+        .security-list-icon { background: var(--surface-sage); }
+        .security-list li:nth-child(2) .security-list-icon { background: #fcf0e2; }
+        .security-list li:nth-child(3) .security-list-icon { background: #e8eff6; }
+        .security-list .topic-link { font-weight: 600; }
+        .pricing-section { padding-block: var(--section-space); }
+        .story-closing { padding-block: clamp(2.5rem, 4vw, 4rem); }
+        .story-closing .sprig { width: 40px; height: 48px; }
+        @media (max-width: 920px) {
+            .team-cycle-layout { gap: 1rem; max-width: 640px; }
+            .team-cycle-layout .copy > .action { margin-top: 1.1rem; }
+            .journey-picker { gap: 1.25rem; grid-template-columns: minmax(0,1fr); margin-top: 1.25rem; }
+            .journey { max-width: 640px; }
+            .journey-track { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; }
+            .journey-track label { flex-direction: column; gap: .35rem; font-size: clamp(.78rem, 3.5vw, .95rem); padding: .35rem 0; text-align: center; }
+            .journey-track label small, .journey-track label .long { display: none; }
+            .journey-track::before { top: 1.55rem; height: 1px; left: 10%; right: 10%; width: auto; }
+            .case-header { padding-block: .65rem; }
+            .case-header svg:first-child { width: 44px; }
+            .case-pages { padding-block: 1rem .6rem; }
+            .security-container { grid-template-columns: minmax(0,1fr); max-width: 640px; gap: 1.3rem; }
+            .hero h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
+        }
+        @media (max-width: 560px) {
+            .hero-grid { padding-block: 2rem; gap: 1.3rem; }
+            .hero h1 { font-size: clamp(2.05rem, 9vw, 2.55rem); }
+            .hero .kicker, .journey .kicker { font-size: .72rem; }
+            .hero .clinical-network figcaption strong, .team-cycle figcaption strong { font-size: 1rem; }
+            .clinical-network figcaption small { font-size: .8rem; }
+            .team-cycle .cycle-map { padding-inline: .5rem; }
+            .cycle-map .node { overflow-wrap: anywhere; }
+            .cycle-support { padding: .5rem; }
+            .case-header .glyph { display: none; }
+            .case-header small { font-size: .85rem; }
+            .snapshot { font-size: .9rem; }
+            .appointments > div { gap: .5rem; padding-inline: .5rem; }
+            .case-people svg { width: 33px; height: 33px; }
+            .security-list li { gap: .65rem; }
+            .security-list-icon { width: 32px; height: 32px; border-radius: 9px; }
+        }
+        @media (max-width: 370px) {
+            .case-people { display: none; }
+            .journey-track label { font-size: .73rem; }
+            .clinical-network figcaption { flex-wrap: wrap; }
+        }
+        .menu-link { min-height: 44px; align-items: center; }
+        .hero .clinical-network > svg { margin-top: .6rem; }
+        .case-people svg { flex: none; }
+        .case-header small { font-size: .89rem; }
+        .team-toggle:not([hidden]) { justify-content: flex-start; }
+        .team-toggle > .glyph { margin-left: auto; }
+        .team-cycle .node small { line-height: 1.38; }
+        @media (prefers-reduced-motion: no-preference) {
+            .clinical-network .flow-dot { animation: route-preview 4s both; }
+            .clinical-network .is-touring .flow-dot, .clinical-network.is-touring .flow-dot { animation: none; }
+            @keyframes route-preview { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+        }
+        @media (max-width: 1100px) {
+            .hero .clinical-network figcaption strong { font-size: 1rem; }
+            .hero .clinical-network .tour-verb { display: none; }
+            .hero .clinical-network .cycle-play > span::first-letter { text-transform: uppercase; }
+        }
+        @media (max-width: 740px) {
+            .hero .clinical-network > svg { max-height: none; }
+            .home .hero .actions { margin-top: .95rem; }
+        }
+
+
+        @media (min-width: 921px) { .journey-track .short { display: none; } }
+@media (max-width: 640px), (min-width: 741px) and (max-width: 1110px) {
+  /* En el SVG estrecho, usar dos líneas por proceso y conservar los vínculos de la familia. */
+  .hero .clinical-network > svg text[font-size="16"] { font-size: 23px; transform: translateY(6px); }
+  .hero .clinical-network > svg text[font-size="17"] { font-size: 25px; transform: translateY(-6px); }
+  .hero .clinical-network > svg :is(text[font-size="10"][letter-spacing], .group-detail, .node text[font-size="12"]) { display: none; }
+  .hero .clinical-network > svg text[font-size="10"]:not([letter-spacing]) { font-size: 20px; transform: translateY(-10px); }
+  .hero .clinical-network > svg text[font-size="11"] { font-size: 19px; transform: translateY(17px); }
+  .hero .clinical-network > svg .edge rect { display: none; }
+  .hero .clinical-network > svg .edge text { font-size: 19px; }
+  .hero .clinical-network > svg { overflow: visible; margin-bottom: 1.25rem; }
+  .hero .clinical-network > svg > text:last-child { font-size: 19px; transform: translate(-10px, 18px); }
+}
+    </style>
+</head>
+<body class="home">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <svg class="app-demo-symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><defs><symbol id="demo-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M12 14h2M7 18h2"/></symbol><symbol id="demo-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.3-4.3 2.7-6.5 7-6.5s6.7 2.2 7 6.5"/></symbol><symbol id="demo-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="demo-process" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M8 5h7a3 3 0 0 1 3 3v2M16 12H9a3 3 0 0 0-3 3v2"/></symbol><symbol id="demo-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="demo-wallet" viewBox="0 0 24 24"><path d="M4 6h15a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3h12M15 12h6v4h-6a2 2 0 0 1 0-4Z"/></symbol><symbol id="demo-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 2-.5 2.2-2.1 1.2-2.2-.7-2 3.4 1.7 1.5v2.4l-1.7 1.5 2 3.4 2.2-.7 2.1 1.2L10 20h4l.5-2.2 2.1-1.2 2.2.7 2-3.4-1.7-1.5V10l1.7-1.5-2-3.4-2.2.7-2.1-1.2L14 2h-4Z"/></symbol><symbol id="demo-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M13 8l4 4-4 4M8 12h9"/></symbol><symbol id="demo-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-14-3 5 3 5"/></symbol><symbol id="demo-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="demo-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="demo-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="demo-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="demo-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3Z"/><path d="M3 11h18"/></symbol><symbol id="demo-note" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8M8 16h8"/></symbol><symbol id="demo-edit" viewBox="0 0 24 24"><path d="m16 3 5 5M4 20l4-1L21 6a2.1 2.1 0 0 0-3-3L5 16ZM4 20h6"/></symbol><symbol id="demo-reschedule" viewBox="0 0 24 24"><path d="M7 3v4M17 3v4M3 10h13M11 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><circle cx="17" cy="17" r="5"/><path d="M17 14v3l2 1"/></symbol><symbol id="demo-cancel" viewBox="0 0 24 24"><path d="M7 3v4M17 3v4M3 10h18M11 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M16 16l5 5M21 16l-5 5"/></symbol><symbol id="demo-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M3 7h18M5 7l-3 7h6ZM19 7l-3 7h6Z"/></symbol><symbol id="demo-brain" viewBox="0 0 24 24"><path d="M12 18V5a3 3 0 0 0-6-1 4 4 0 0 0-3 7 4 4 0 0 0 3 7 3 3 0 0 0 6 1M12 5a3 3 0 0 1 6-1 4 4 0 0 1 3 7 4 4 0 0 1-3 7 3 3 0 0 1-6 1M6 8l2 2M18 8l-2 2M6 15l2-1M18 15l-2-1"/></symbol><symbol id="demo-plan" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6M9 19h4"/></symbol><symbol id="demo-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="demo-speaker" viewBox="0 0 24 24"><path d="m11 5-6 4H2v6h3l6 4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol><symbol id="demo-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol><symbol id="demo-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M12 6v12"/></symbol><symbol id="demo-hand" viewBox="0 0 24 24"><path d="m3 16 5-4 4 2h4a2 2 0 0 1 0 4h-5M3 16l4 5 4-2h6l5-5a2 2 0 0 0-3-2l-3 2"/><circle cx="15" cy="6" r="3"/></symbol><symbol id="demo-user-check" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21c.3-4.4 2.7-7 7-7 2 0 3.6.6 4.8 1.7M16 18l2 2 4-5"/></symbol><symbol id="demo-undo" viewBox="0 0 24 24"><path d="M3 8v5h5M3 13a8 8 0 1 1 3 6"/></symbol><symbol id="demo-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="demo-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21c.3-4.4 2.7-7 7-7 2 0 3.6.6 4.8 1.7M18 7v8M14 11h8"/></symbol><symbol id="team-a0" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#71918c"/><clipPath id="team-clip0"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip0)"><circle cx="60" cy="60" r="47" fill="#71918c" opacity=".18"/><g fill="#543c32"><path d="M34 54 Q23 15 60 17 Q95 16 88 62 L98 96 H25Z"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#71918c"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#e4b294"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#e4b294"/><g fill="#543c32"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a1" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#c58d7d"/><clipPath id="team-clip1"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip1)"><circle cx="60" cy="60" r="47" fill="#c58d7d" opacity=".18"/><g fill="#63442e"><path d="M36 42 Q15 42 23 80 L34 89 L41 54 M84 42 Q105 42 97 80 L86 89 L79 54"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#c58d7d"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc2a5"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc2a5"/><g fill="#63442e"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M34 43 L25 37 L25 49Z M86 43 L95 37 L95 49Z" fill="#c58d7d"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#548c80"/><clipPath id="team-clip2"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip2)"><circle cx="60" cy="60" r="47" fill="#548c80" opacity=".18"/><g fill="#593d2d"><path d="M34 54 Q23 15 60 17 Q95 16 88 62 L98 96 H25Z"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#548c80"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc0a0"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc0a0"/><g fill="#593d2d"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a3" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#b58b62"/><clipPath id="team-clip3"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip3)"><circle cx="60" cy="60" r="47" fill="#b58b62" opacity=".18"/><g fill="#302b28"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#b58b62"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#c99069"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#c99069"/><g fill="#302b28"><path d="M35 44 Q27 16 60 16 Q94 16 86 45 L76 28 Q52 39 40 30Z"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a4" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#8276a5"/><clipPath id="team-clip4"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip4)"><circle cx="60" cy="60" r="47" fill="#8276a5" opacity=".18"/><g fill="#a86c39"><circle cx="36" cy="34" r="16"/><circle cx="53" cy="23" r="16"/><circle cx="73" cy="26" r="16"/><circle cx="86" cy="43" r="16"/><circle cx="31" cy="56" r="16"/><circle cx="87" cy="66" r="16"/><circle cx="32" cy="77" r="16"/><circle cx="84" cy="86" r="16"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#8276a5"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#f0c5aa"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#f0c5aa"/><g fill="#a86c39"><circle cx="38" cy="31" r="10"/><circle cx="49" cy="23" r="10"/><circle cx="61" cy="22" r="10"/><circle cx="74" cy="26" r="10"/><circle cx="84" cy="38" r="10"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a5" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#55768e"/><clipPath id="team-clip5"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip5)"><circle cx="60" cy="60" r="47" fill="#55768e" opacity=".18"/><g fill="#302c28"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#55768e"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#a87555"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#a87555"/><g fill="#302c28"><circle cx="38" cy="31" r="10"/><circle cx="49" cy="23" r="10"/><circle cx="61" cy="22" r="10"/><circle cx="74" cy="26" r="10"/><circle cx="84" cy="38" r="10"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><path d="M38 61 Q60 90 82 61 L77 73 Q60 87 43 73Z" fill="#302c28"/><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a6" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#254a49"/><clipPath id="team-clip6"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip6)"><circle cx="60" cy="60" r="47" fill="#254a49" opacity=".18"/><g fill="#382c28"><circle cx="78" cy="19" r="17"/></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#254a49"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#e0ab8a"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#e0ab8a"/><g fill="#382c28"><path d="M35 45 Q25 15 60 17 Q95 15 86 45 Q65 38 54 28 Q48 40 35 45"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol><symbol id="team-a7" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#697d64"/><clipPath id="team-clip7"><circle cx="60" cy="60" r="47"/></clipPath><g clip-path="url(#team-clip7)"><circle cx="60" cy="60" r="47" fill="#697d64" opacity=".18"/><g fill="#776456"></g><path d="M15 120 Q18 87 48 80 H72 Q103 87 105 120Z" fill="#697d64"/><rect x="51" y="65" width="18" height="23" rx="7" fill="#ebc3a7"/><ellipse cx="60" cy="49" rx="24" ry="31" fill="#ebc3a7"/><g fill="#776456"><path d="M35 44 Q27 16 60 16 Q94 16 86 45 L76 28 Q52 39 40 30Z"/></g><circle cx="51" cy="49" r="2" fill="#40332e"/><circle cx="69" cy="49" r="2" fill="#40332e"/><g fill="none" stroke="#465d60" stroke-width="2"><rect x="40" y="43" width="18" height="13" rx="5"/><rect x="62" y="43" width="18" height="13" rx="5"/><path d="M58 49 H62"/></g><path d="M54 64 Q60 70 66 64" stroke="#9c6357" stroke-width="1.7" fill="none"/></g></symbol></defs></svg>
+
+<nav class="site-nav" aria-label="Navegación principal">
+    <div class="shell nav-shell">
+        <a class="logo" href="#inicio" aria-label="Verdme, ir al inicio">
+            <svg class="logo-icon" aria-hidden="true" width="64" height="64" viewBox="0 0 200 210">
+                    <path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/>
+                    <path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/>
+                    <path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/>
+                </svg>
+            <span class="verdme-wordmark">Verd<span>me</span></span>
+        </a>
+        <details class="nav-mobile">
+            <summary aria-label="Soluciones y navegación">
+                <span>Soluciones</span
+                ><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-down"></use></svg>
+            </summary>
+            <div class="nav-mobile-panel">
+                <div class="nav-group">
+                    <a class="menu-link" href="revision/historia-clinica-para-psicologos.html">Historia clínica</a><a class="menu-link" href="revision/agenda-para-psicologos.html">Agenda de citas</a><a class="menu-link" href="revision/software-para-centros-de-psicologia.html">Centros de psicología</a><a class="menu-link" href="revision/cobros-para-psicologos.html">Cobros y paquetes</a><a class="menu-link" href="revision/rda-para-psicologos.html">Datos para el RDA</a>
+                </div>
+                <div class="nav-shortcuts">
+                    <a class="menu-link" href="#seguridad">Seguridad</a>
+                    <a class="menu-link" href="#planes">Planes</a>
+                    <a class="menu-link" href="#preguntas">Preguntas frecuentes</a>
+                </div>
+                <div class="nav-support">
+                    <a class="menu-link has-desktop-shortcut" href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a>
+                    <a
+                        class="menu-link"
+                        href="https://wa.me/573156269673?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20para%20conocer%20Verdme%20y%20resolver%20algunas%20dudas."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Hablar con un asesor</a
+                    >
+                </div>
+            </div>
+        </details>
+        <a class="desktop-link" href="#seguridad">Seguridad</a>
+        <a class="desktop-link" href="#planes">Planes</a>
+        <a class="desktop-link" href="#preguntas">Preguntas frecuentes</a>
+        <a class="desktop-link account-link" href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a>
+        <a class="action nav-register" href="https://app.verdme.com/signup" data-login-link>Crear cuenta</a>
+    </div>
+</nav>
+<div class="login-navigation-status" role="status" aria-live="polite" hidden>Abriendo <span class="verdme-wordmark">Verd<span>me</span></span>…</div>
+<main id="contenido">
+    <header class="hero" id="inicio">
+        <div class="shell hero-grid">
+            <div class="hero-copy">
+                <p class="kicker">Consulta independiente y en equipo</p>
+                <h1>Software para psicólogos en Colombia</h1>
+                <p class="lead">Con <span class="verdme-wordmark">Verd<span>me</span></span> puedes atender por tu cuenta y en equipo. Lleva varios procesos clínicos por paciente, cada uno con sus propias sesiones, notas y plan terapéutico.</p>
+                <div class="actions">
+                    <a class="action" href="https://app.verdme.com/signup" data-login-link>Empezar como independiente</a>
+                    <a class="quiet-link" href="#centros">Ver opciones para equipos<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+                </div>
+            </div>
+            <figure id="procesos" class="clinical-network" aria-labelledby="network-title">
+    <figcaption><span><strong id="network-title">Una paciente, tres procesos</strong><small>Ejemplo con datos ficticios</small></span>
+        <button type="button" class="action tour-button cycle-play" aria-haspopup="dialog" aria-controls="hero-guide" hidden>
+            <svg class="tour-button-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13 9.5v13l10-6.5z"/></svg>
+            <span><span class="tour-verb">Iniciar </span>visita guiada</span>
+        </button>
+    </figcaption>
+    <svg viewBox="0 0 660 620" role="group" aria-label="Daniel, sus pacientes y sus tres procesos clínicos">
+        <defs><clipPath id="red-retrato"><circle r="33"/></clipPath></defs>
+        <rect x="7" y="181" width="646" height="132" rx="18" fill="#edf2ef" aria-hidden="true"/>
+        <g class="edge" data-links="ana lorena"><path class="wire" d="M158 420 H285" stroke="#a7aaa7"/><rect x="175" y="391" width="94" height="22" rx="11" fill="#f4f7f6"/><text x="222" y="406" text-anchor="middle" font-size="12" fill="#465d60">Madre e hija</text></g>
+        <g class="edge" data-links="psicologo familia">
+            <path id="clinical-flow-psicologo-familia" class="wire" d="M330 102 C330 155 113 135 113 205"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="0s" repeatCount="indefinite"><mpath href="#clinical-flow-psicologo-familia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="psicologo individual">
+            <path id="clinical-flow-psicologo-individual" class="wire" d="M330 102 V205"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#clinical-flow-psicologo-individual"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="psicologo grupal">
+            <path id="clinical-flow-psicologo-grupal" class="wire" d="M330 102 C330 155 547 135 547 205"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#clinical-flow-psicologo-grupal"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="ana familia">
+            <path id="clinical-flow-ana-familia" class="wire" d="M113 298 V382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="-4.2s" repeatCount="indefinite"><mpath href="#clinical-flow-ana-familia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="lorena familia">
+            <path id="clinical-flow-lorena-familia" class="wire" d="M113 298 C113 345 290 325 290 382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6.4s" begin="0s" repeatCount="indefinite"><mpath href="#clinical-flow-lorena-familia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="lorena individual">
+            <path id="clinical-flow-lorena-individual" class="wire" d="M330 298 V382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#clinical-flow-lorena-individual"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="lorena grupal">
+            <path id="clinical-flow-lorena-grupal" class="wire" d="M547 298 C547 345 370 325 370 382"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#clinical-flow-lorena-grupal"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="grupal carlos">
+            <path id="clinical-flow-grupal-carlos" class="wire" d="M570 298 C650 330 650 460 455 520"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6.4s" begin="-4.2s" repeatCount="indefinite"><mpath href="#clinical-flow-grupal-carlos"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="grupal sofia">
+            <path id="clinical-flow-grupal-sofia" class="wire" d="M580 298 C650 360 630 460 547 520"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="6s" begin="0s" repeatCount="indefinite"><mpath href="#clinical-flow-grupal-sofia"/></animateMotion>
+            </circle>
+        </g>
+        <g class="edge" data-links="grupal david">
+            <path id="clinical-flow-grupal-david" class="wire" d="M590 298 C655 360 655 460 625 520"/>
+            <circle class="flow-dot" r="2.8" aria-hidden="true">
+                <animateMotion dur="5.6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#clinical-flow-grupal-david"/></animateMotion>
+            </circle>
+        </g>
+        <g class="node" data-id="psicologo" data-guide-title="Psicólogo tratante" tabindex="0" role="button" aria-labelledby="psicologo-texto-1" transform="translate(330 42)"><g class="node-visual"><circle r="32.3" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.85)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#173c3b"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d9ad91"/><ellipse cy="-7" rx="13" ry="18" fill="#d9ad91"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#403934"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text id="psicologo-texto-1" y="52.3" text-anchor="middle" font-size="16" font-weight="650">Daniel · Psicólogo tratante</text> <text y="67.3" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g class="node" data-id="ana" data-guide-title="Ana" tabindex="0" role="button" aria-labelledby="ana-texto-1 ana-texto-2" transform="translate(120 420)"><g class="node-visual"><circle r="38" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#3e302d"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#edbf9f"/><ellipse cy="-7" rx="13" ry="18" fill="#edbf9f"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#3e302d"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text id="ana-texto-1" y="58" text-anchor="middle" font-size="16" font-weight="650">Ana</text> <text id="ana-texto-2" y="73" text-anchor="middle" font-size="11" fill="#5d6c6d">Hija · 1 proceso</text></g></g>
+        <g class="node" data-id="lorena" data-guide-title="Lorena" tabindex="0" role="button" aria-labelledby="lorena-texto-1 lorena-texto-2" transform="translate(330 420)"><g class="node-visual"><circle r="43.699999999999996" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(1.15)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#604a40"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#efc2a6"/><ellipse cy="-7" rx="13" ry="18" fill="#efc2a6"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#604a40"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text id="lorena-texto-1" y="63.699999999999996" text-anchor="middle" font-size="16" font-weight="650">Lorena</text> <text id="lorena-texto-2" y="78.69999999999999" text-anchor="middle" font-size="11" fill="#5d6c6d">3 procesos activos</text></g></g>
+        <g class="node" data-id="carlos" tabindex="0" role="button" aria-label="Carlos" transform="translate(455 547)"><g class="node-visual"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#8096ad"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#d6a182"/><ellipse cy="-7" rx="13" ry="18" fill="#d6a182"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#393331"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Carlos</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g class="node" data-id="sofia" tabindex="0" role="button" aria-label="Sofía" transform="translate(547 547)"><g class="node-visual"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-17 4 Q-23 -29 0 -29 Q23 -29 18 7 L21 20 H-21Z" fill="#382b25"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#b98e75"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#c78f70"/><ellipse cy="-7" rx="13" ry="18" fill="#c78f70"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#382b25"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">Sofía</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g class="node" data-id="david" tabindex="0" role="button" aria-label="David" transform="translate(625 547)"><g class="node-visual"><circle r="29.64" fill="white" stroke="#8aa1a2" class="outline"/><g transform="scale(0.78)" clip-path="url(#red-retrato)"><circle r="33" fill="#e5ebea"/><path d="M-27 34 Q-24 13 -8 12 H8 Q24 13 27 34" fill="#71918c"/><path d="M-6 5 H6 V16 Q0 23 -6 16Z" fill="#e8b99a"/><ellipse cy="-7" rx="13" ry="18" fill="#e8b99a"/><path d="M-15 -9 Q-19 -29 0 -27 Q17 -26 16 -7 Q4 -10 -2 -20 Q-8 -11 -15 -9" fill="#594537"/><circle cx="-5" cy="-7" r="1.2" fill="#453b37"/><circle cx="5" cy="-7" r="1.2" fill="#453b37"/><path d="M-4 1 Q0 5 4 1" fill="none" stroke="#a86d5d" stroke-width="1.3"/></g><text y="49.64" text-anchor="middle" font-size="16" font-weight="650">David</text><text y="64.64" text-anchor="middle" font-size="11" fill="#5d6c6d"></text></g></g>
+        <g data-node-group="procesos-clinicos" role="group" aria-label="Procesos clínicos">
+        <g class="node" data-id="familia" data-guide-title="Proceso familiar" tabindex="0" role="button" aria-labelledby="familia-texto-1 familia-texto-2 familia-texto-3 familia-texto-4"><g class="node-visual"><rect x="20" y="205" width="186" height="93" rx="13" fill="#fffaf5" stroke="#b38361" class="outline"/><text id="familia-texto-1" x="113" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text> <text id="familia-texto-2" x="113" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Familiar</text> <text id="familia-texto-3" x="113" y="272" text-anchor="middle" font-size="12" fill="#465d60">Ana + Lorena</text> <text id="familia-texto-4" x="113" y="288" text-anchor="middle" font-size="10" fill="#465d60">2 participantes</text></g></g>
+        <g class="node" data-id="individual" data-guide-title="Proceso individual" tabindex="0" role="button" aria-labelledby="individual-texto-1 individual-texto-2 individual-texto-3 individual-texto-4"><g class="node-visual"><rect x="237" y="205" width="186" height="93" rx="13" fill="#edf6f1" stroke="#4b8b76" class="outline"/><text id="individual-texto-1" x="330" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text> <text id="individual-texto-2" x="330" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Individual</text> <text id="individual-texto-3" x="330" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena</text> <text id="individual-texto-4" x="330" y="288" text-anchor="middle" font-size="10" fill="#465d60">1 participante</text></g></g>
+        <g class="node" data-id="grupal" data-guide-title="Proceso grupal empresarial" tabindex="0" role="button" aria-labelledby="grupal-texto-1 grupal-texto-2 grupal-texto-3 grupal-texto-4"><g class="node-visual"><rect x="454" y="205" width="186" height="93" rx="13" fill="#f1f3fa" stroke="#7886ad" class="outline"/><text id="grupal-texto-1" x="547" y="227" text-anchor="middle" font-size="10" letter-spacing="1" fill="#465d60">PROCESO CLÍNICO</text> <text id="grupal-texto-2" x="547" y="251" text-anchor="middle" font-size="17" font-weight="650" fill="#273031">Grupal<tspan class="group-detail"> empresarial</tspan></text> <text id="grupal-texto-3" x="547" y="272" text-anchor="middle" font-size="12" fill="#465d60">Lorena + compañeros</text> <text id="grupal-texto-4" x="547" y="288" text-anchor="middle" font-size="10" fill="#465d60">4 participantes</text></g></g>
+        </g><text x="547" y="614" text-anchor="middle" font-size="12" fill="#465d60">Compañeros de empresa</text>
+    </svg>
+                <div id="hero-guide" class="cycle-guide" role="dialog" aria-labelledby="hero-step-title" aria-describedby="hero-step-count hero-step-copy" hidden>
+                    <div class="guide-title">
+                        <div><span class="guide-count" id="hero-step-count"></span>
+                    <strong class="guide-heading" id="hero-step-title" tabindex="-1"></strong></div>
+                        <button type="button" class="guide-exit" aria-label="Cerrar visita" title="Cerrar visita"><span aria-hidden="true">×</span></button>
+                    </div>
+                    <p class="guide-copy" id="hero-step-copy" aria-live="polite"></p>
+                    <div class="guide-actions">
+                        <button type="button" class="guide-back">Anterior</button>
+                        <button type="button" class="guide-next">Siguiente</button>
+                    </div>
+                </div>
+            </figure>
+        </div>
+    </header>
+
+    <section class="band" id="centros" aria-labelledby="centers-title">
+        <div class="shell split team-cycle-layout">
+            <div class="copy">
+                <p class="kicker">Consulta independiente y centros</p>
+                <h2 id="centers-title">Tu consulta y tu equipo, en espacios separados</h2>
+                <p>Cambia de tu consulta a la del centro sin salir de Verdme. Cada espacio conserva su agenda y sus pacientes.</p>
+                <p>Con los <a class="topic-link" href="revision/software-para-centros-de-psicologia.html">permisos por rol</a>, puedes autorizar a recepción a programar citas y registrar pagos sin darle acceso a las notas clínicas.</p>
+                <a
+                    class="action"
+                    href="https://wa.me/573156269673?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Verdme%20para%20mi%20cl%C3%ADnica%20o%20equipo."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Solicitar una demostración</a
+                >
+            </div>
+            <button hidden type="button" class="team-toggle" aria-expanded="false" aria-controls="equipo-diagrama">
+                <span class="team-portraits" aria-hidden="true">
+                    <svg viewBox="0 0 120 120"><use href="#team-a2"/></svg>
+                    <svg viewBox="0 0 120 120"><use href="#team-a4"/></svg>
+                    <svg viewBox="0 0 120 120"><use href="#team-a5"/></svg>
+                </span>
+                <span>Ver ejemplo de equipo</span>
+                <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#demo-down"/></svg>
+            </button>
+            <figure id="equipo-diagrama" class="clinical-network team-cycle">
+                <figcaption>
+                    <span><strong>Así se reparten las tareas</strong><small>Ejemplo ficticio de una configuración de roles</small></span>
+                    <button type="button" class="action tour-button cycle-play" aria-haspopup="dialog" aria-controls="team-guide" hidden>
+                        <svg class="tour-button-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13 9.5v13l10-6.5z"/></svg>
+                        <span><span class="tour-verb">Iniciar </span>visita guiada</span>
+                    </button>
+                </figcaption>
+                <div class="cycle-map">
+                  <svg class="cycle-lines" aria-hidden="true">
+                    <g class="edge" data-links="patient reception">
+                        <path id="team-flow-patient-reception" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="5.6s" begin="0s" repeatCount="indefinite"><mpath href="#team-flow-patient-reception"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="reception cash">
+                        <path id="team-flow-reception-cash" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#team-flow-reception-cash"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="reception agendaLaura">
+                        <path id="team-flow-reception-agendalaura" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#team-flow-reception-agendalaura"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="reception agendaAndres">
+                        <path id="team-flow-reception-agendaandres" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="5.6s" begin="-4.2s" repeatCount="indefinite"><mpath href="#team-flow-reception-agendaandres"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="agendaLaura laura">
+                        <path id="team-flow-agendalaura-laura" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6.4s" begin="0s" repeatCount="indefinite"><mpath href="#team-flow-agendalaura-laura"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="agendaAndres andres">
+                        <path id="team-flow-agendaandres-andres" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6s" begin="-1.6s" repeatCount="indefinite"><mpath href="#team-flow-agendaandres-andres"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="laura follow">
+                        <path id="team-flow-laura-follow" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="5.6s" begin="-3.2s" repeatCount="indefinite"><mpath href="#team-flow-laura-follow"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="andres follow">
+                        <path id="team-flow-andres-follow" class="wire"/>
+                        <circle class="flow-dot" r="2.8" aria-hidden="true">
+                            <animateMotion dur="6.4s" begin="-4.2s" repeatCount="indefinite"><mpath href="#team-flow-andres-follow"/></animateMotion>
+                        </circle>
+                    </g>
+                    <g class="edge" data-links="follow reception"><path class="wire"/></g>
+                  </svg>
+                  <button type="button" class="node cycle-patient" data-id="patient" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a0"></use></svg><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a1"></use></svg></span><span><strong>Lorena y Ana</strong><small>Solicitan atención</small></span></button>
+                  <button type="button" class="node cycle-reception" data-id="reception" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a2"></use></svg></span><span><strong>Camila</strong><small>Recepción y agenda</small></span></button>
+                  <button type="button" class="node cycle-cash" data-id="cash" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a3"></use></svg></span><span><strong>Mateo</strong><small>Cobros de citas agendadas</small></span></button>
+                  <button type="button" class="node cycle-agendaLaura" data-id="agendaLaura" aria-pressed="false"><svg class="glyph agenda-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span><strong>Agenda de Laura</strong><small>Sesión con Lorena y Ana</small></span></button>
+                  <button type="button" class="node cycle-agendaAndres" data-id="agendaAndres" aria-pressed="false"><svg class="glyph agenda-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-calendar"></use></svg><span><strong>Agenda de Andrés</strong><small>Sesión con Lorena</small></span></button>
+                  <button type="button" class="node cycle-laura" data-id="laura" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a4"></use></svg></span><span><strong>Laura atiende a Lorena y Ana</strong><small>Proceso familiar</small></span></button>
+                  <button type="button" class="node cycle-andres" data-id="andres" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a5"></use></svg></span><span><strong>Andrés atiende a Lorena</strong><small>Proceso individual</small></span></button>
+                  <button type="button" class="node cycle-follow" data-id="follow" aria-pressed="false"><span class="cycle-faces"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-note"></use></svg></span><span><strong>Registro de la sesión</strong><small>Notas, incapacidades y órdenes según la atención</small></span></button>
+                  <div class="cycle-support" role="group" aria-labelledby="cycle-support-title">
+                    <h3 id="cycle-support-title">Funciones transversales del centro</h3>
+                  <button type="button" class="node cycle-access" data-id="access" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a7"></use></svg></span><span><strong>Daniel</strong><small>Roles y accesos</small></span></button>
+                  <button type="button" class="node cycle-director" data-id="director" aria-pressed="false"><span class="cycle-faces"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a6"></use></svg></span><span><strong>Valentina</strong><small>Operación y finanzas</small></span></button>
+                  </div>
+                </div>
+                <div id="team-guide" class="cycle-guide" role="dialog" aria-labelledby="cycle-step-title" aria-describedby="cycle-step-count cycle-step-copy" hidden>
+                    <div class="guide-title">
+                        <div><span class="guide-count" id="cycle-step-count"></span>
+                    <strong class="guide-heading" id="cycle-step-title" tabindex="-1"></strong></div>
+                        <button type="button" class="guide-exit" aria-label="Cerrar visita" title="Cerrar visita"><span aria-hidden="true">×</span></button>
+                    </div>
+                    <p class="guide-copy" id="cycle-step-copy"></p>
+                    <div class="guide-actions">
+                        <button type="button" class="guide-back">Anterior</button>
+                        <button type="button" class="guide-next">Siguiente</button>
+                    </div>
+                </div>
+            </figure>
+        </div>
+    </section>
+
+    <section class="band tint" id="pacientes" aria-labelledby="journey-title">
+        <div class="shell journey">
+            <div class="copy">
+                <p class="kicker">Una consulta en cinco pasos</p>
+                <h2 id="journey-title">De la primera cita al seguimiento</h2>
+            </div>
+            <fieldset class="journey-picker">
+                <legend>Elige una etapa del proceso de Lorena</legend>
+                <div class="journey-track">
+                    <input type="radio" name="etapa" id="ir-cita" aria-controls="cita" checked>
+                    <label for="ir-cita">
+                        <span class="step-icon"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-calendar"/></svg></span>
+                        <span>Agendar<small>Elige el proceso y la hora</small></span>
+                    </label>
+                    <input type="radio" name="etapa" id="ir-preparacion" aria-controls="preparacion">
+                    <label for="ir-preparacion">
+                        <span class="step-icon"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-folder"/></svg></span>
+                        <span>Preparar<small>Retoma las notas y el plan</small></span>
+                    </label>
+                    <input type="radio" name="etapa" id="ir-atencion" aria-controls="atencion">
+                    <label for="ir-atencion">
+                        <span class="step-icon"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-edit"/></svg></span>
+                        <span>Atender<small>Registra la sesión</small></span>
+                    </label>
+                    <input type="radio" name="etapa" id="ir-finanzas" aria-controls="finanzas">
+                    <label for="ir-finanzas">
+                        <span class="step-icon"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-wallet"/></svg></span>
+                        <span>Cobrar<small>Consulta los abonos y el saldo</small></span>
+                    </label>
+                    <input type="radio" name="etapa" id="ir-seguimiento" aria-controls="seguimiento">
+                    <label for="ir-seguimiento">
+                        <span class="step-icon"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-clock"/></svg></span>
+                        <span><span class="long">Dar seguimiento</span><span class="short">Seguir</span><small>Revisa las próximas citas</small></span>
+                    </label>
+                </div>
+                <div class="story-frame">
+                    <div class="case-header">
+                        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#team-a0"/></svg>
+                        <div><strong>Lorena</strong><small>Ejemplo ficticio de atención</small></div>
+                        <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#demo-process"/></svg>
+                    </div>
+                    <div class="case-pages">
+                        <article id="cita">
+                            <h3>Una cita para el proceso correcto</h3>
+                            <p>Daniel selecciona el proceso individual de Lorena. El viernes la atenderá junto a Ana en una sesión familiar.</p>
+                            <div class="snapshot appointments">
+                                <div><time datetime="2026-05-04"><b>04</b> May</time><span><strong>Lunes · Individual</strong>9 a 10 a. m.</span><span class="case-people"><svg viewBox="0 0 120 120"><use href="#team-a0"/></svg></span></div>
+                                <div><time datetime="2026-05-08"><b>08</b> May</time><span><strong>Viernes · Familiar</strong>4 a 5 p. m.</span><span class="case-people"><svg viewBox="0 0 120 120"><use href="#team-a0"/></svg><svg viewBox="0 0 120 120"><use href="#team-a1"/></svg></span></div>
+                            </div>
+                            <a href="revision/agenda-para-psicologos.html">Explorar la agenda</a>
+                        </article>
+                        <article id="preparacion">
+                            <h3>El contexto de la última sesión</h3>
+                            <p>Antes de recibir a Lorena, Daniel revisa el plan terapéutico y las notas del proceso individual.</p>
+                            <div class="snapshot notebook">
+                                <div><strong>Objetivo individual</strong>Identificar momentos de descanso en la rutina diaria.</div>
+                                <div><strong>Para retomar hoy</strong>Revisar el registro de actividades de la semana.</div>
+                            </div>
+                            <a href="revision/historia-clinica-para-psicologos.html">Ver cómo se organiza la historia clínica</a>
+                        </article>
+                        <article id="atencion">
+                            <h3>Notas para cada participante</h3>
+                            <p>Daniel registra lo que trabajó con Lorena. En la sesión familiar puede documentar por separado las notas de cada participante según sus permisos.</p>
+                            <div class="snapshot notebook">
+                                <div><strong>Sesión individual · 4 de mayo</strong>Lorena identificó dos pausas en su jornada.</div>
+                                <div><strong>Acuerdo para la próxima sesión</strong>Revisar cómo se sintió durante las pausas.</div>
+                            </div>
+                            <a href="revision/rda-para-psicologos.html">Ver los datos de consulta externa</a>
+                        </article>
+                        <article id="finanzas">
+                            <h3>¿Cuántas sesiones quedan y cuánto falta por pagar?</h3>
+                            <p>Daniel comparte el enlace de la primera cuota del paquete. Cuando Wompi confirma el pago, Verdme registra el abono en Finanzas.</p>
+                            <div class="snapshot payment">
+                                <div><strong>2 de 5 sesiones utilizadas · Quedan 3</strong><span class="usage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+                                <div><span>Abono por PSE</span><b>$250.000</b></div>
+                                <div><span>Saldo pendiente</span><b>$250.000</b></div>
+                            </div>
+                            <a href="revision/cobros-para-psicologos.html">Explorar cobros y paquetes</a>
+                        </article>
+                        <article id="seguimiento">
+                            <h3>¿Quién sigue sin próxima cita?</h3>
+                            <p>Al terminar la semana, Daniel revisa qué procesos tienen otra sesión programada y cuáles debe retomar con sus pacientes.</p>
+                            <div class="snapshot appointments">
+                                <div><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#demo-calendar"/></svg><span><strong>Individual · Lorena</strong>Lunes 11 de mayo</span></div>
+                                <div><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#demo-clock"/></svg><span><strong>Familiar · Lorena y Ana</strong>Por programar</span></div>
+                            </div>
+                            <a href="revision/agenda-para-psicologos.html#detalle">Ver el seguimiento en la agenda</a>
+                        </article>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </section>
+
+    <section class="security-section" id="seguridad" aria-labelledby="security-title">
+        <div class="security-container">
+            <div class="security-copy">
+                <p class="section-kicker">Práctica clínica en Colombia</p>
+                <h2 id="security-title">La información clínica en manos de quien corresponde</h2>
+                <p>Define por rol quién puede consultar o editar cada bloque de información en tu espacio de trabajo.</p>
+            </div>
+            <ul class="security-list">
+                <li id="datos-rda">
+                    <span class="security-list-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#demo-note"/></svg></span>
+                    <div>
+                        <h3><a class="topic-link" href="revision/rda-para-psicologos.html">Resumen Digital de Atención (RDA)</a></h3>
+                        <p>Registra datos del paciente y de la consulta externa. Guardarlos en Verdme no acredita su envío ni su aceptación por el Ministerio de Salud.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="security-list-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#demo-folder"/></svg></span>
+                    <div>
+                        <h3><a class="topic-link" href="revision/historia-clinica-para-psicologos.html#expediente">Expediente de historia clínica en PDF</a></h3>
+                        <p>Elige los procesos y genera una copia protegida con contraseña. El contenido compartido depende de las aprobaciones de los participantes.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="security-list-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+                    <div>
+                        <h3>Cifrado y trazabilidad</h3>
+                        <p>Verdme cifra las notas clínicas y los archivos. Puedes consultar el historial de revisiones de los registros clínicos estructurados según tus permisos.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+
+    <section class="pricing-section" id="planes" aria-labelledby="pricing-title">
+        <div class="pricing-shell">
+            <div class="pricing-heading">
+                <h2 id="pricing-title">Elige cómo empezar.</h2>
+            </div>
+
+            <fieldset class="pricing-switch">
+                <legend>Ver plan</legend>
+                <label><input type="radio" name="pricing-view" value="basic" checked> Basic</label>
+                <label><input type="radio" name="pricing-view" value="team"> Equipos</label>
+            </fieldset>
+            <div class="pricing-plans">
+                <article class="pricing-card" aria-labelledby="pricing-basic-title">
+                    <h3 id="pricing-basic-title">Basic</h3>
+                    <p class="pricing-audience">Psicólogos independientes</p>
+                    <p class="pricing-amount"><strong>$99.000</strong><span>COP / mes</span></p>
+                    <ul class="pricing-features">
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Pacientes y agenda de sesiones</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Procesos individuales, de pareja, familiares y grupales</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Historia clínica, notas y plan terapéutico</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Cobros online y seguimiento en Finanzas</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Datos clínicos cifrados y acceso 24/7</span></li>
+                    </ul>
+                    <a class="action pricing-plan-action" href="https://app.verdme.com/signup" data-login-link
+                        >Crear mi cuenta</a
+                    >
+                </article>
+
+                <article class="pricing-card is-team" aria-labelledby="pricing-team-title">
+                    <h3 id="pricing-team-title">Equipos</h3>
+                    <p class="pricing-audience">Centros de atención psicológica</p>
+                    <p class="pricing-amount"><strong>A tu medida</strong></p>
+                    <ul class="pricing-features">
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Basic para cada psicólogo</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Agenda compartida del equipo</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Cobros y pagos centralizados</span></li>
+                        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Roles y permisos según la función de cada persona</span></li>
+                    </ul>
+                    <a
+                        class="action pricing-plan-action"
+                        href="https://wa.me/573156269673?text=Hola%2C%20quiero%20conocer%20Verdme%20para%20mi%20organizaci%C3%B3n%20y%20cotizar%20un%20plan%20para%20mi%20equipo."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Cotizar para mi equipo</a
+                    >
+                </article>
+            </div>
+            <details class="pricing-legal">
+                <summary>Condiciones de Basic</summary>
+                <p>Cobro mensual recurrente, sin anualidad. Puedes activar y cancelar tu suscripción desde <span class="verdme-wordmark">Verd<span>me</span></span>. Sin permanencia,
+                        penalidades ni costos ocultos. Conservas el acceso hasta terminar el periodo pagado.</p>
+                <div class="pricing-legal-links">
+                    <a href="https://app.verdme.com/legal/subscriptions/v5/terms">Términos de la suscripción</a>
+                    <a href="https://app.verdme.com/legal/subscriptions/v5/cancellation-refund"
+                        >Cancelación y conservación de tu información</a
+                    >
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section class="band" id="preguntas" aria-labelledby="faq-title">
+        <div class="shell split faq">
+            <h2 id="faq-title">Preguntas frecuentes</h2>
+            <div>
+                <details class="disclosure">
+                    <summary>¿Puedo atender por mi cuenta y en un centro desde la misma plataforma?</summary>
+                    <p>
+                        Sí. Puedes elegir entre tu consulta independiente y el espacio del centro al que estás vinculado.
+                        En el centro, los permisos configurados para tus roles determinan qué agendas y pacientes puedes consultar y qué cobros puedes gestionar.
+                    </p>
+                </details>
+                <details class="disclosure">
+                    <summary>¿Puedo atender a parejas, familias y grupos?</summary>
+                    <p>
+                        Sí. Vincula a los participantes a un mismo proceso. Cada uno conserva su propia ficha y puede
+                        participar también en otras intervenciones.
+                    </p>
+                </details>
+                <details class="disclosure">
+                    <summary>¿Puedo generar la historia clínica en PDF?</summary>
+                    <p>En la ficha del paciente, abre Historia clínica y elige Generar historia. Indica quién solicita el documento y qué procesos incluir. Puedes generar la historia completa de los procesos seleccionados o un resumen para un tercero autorizado según el alcance de la autorización.</p>
+                    <p>Consultar, generar y descargar requieren permisos distintos. La información compartida depende de las aprobaciones de los demás participantes. Puedes revisar los procesos incluidos, los estados y las descargas en Ver trazabilidad.</p>
+                </details>
+                <details class="disclosure">
+                    <summary>¿Cómo cobro sesiones y paquetes con Wompi?</summary>
+                    <p>
+                        Conecta tu cuenta de Wompi y configura la URL de eventos. Puedes compartir el enlace de cobro
+                        por WhatsApp y recibir el pago en tu cuenta de Wompi.
+                    </p>
+                    <p>
+                        Si ofreces un paquete de sesiones a un paciente, define la cantidad de sesiones, el precio y,
+                        si acuerdan pagar por cuotas, el valor y vencimiento de cada una. En Finanzas puedes consultar
+                        cuántas sesiones ha usado, cuánto ha pagado y qué saldo queda pendiente.
+                    </p>
+                    <div class="payment-methods">
+                        <p id="payment-methods-label">Medios de pago según tu configuración de Wompi Colombia</p>
+                        <ul aria-labelledby="payment-methods-label">
+                            <li>Tarjetas de débito y crédito</li>
+                            <li>PSE</li>
+                            <li>Botón Bancolombia</li>
+                            <li>QR Bancolombia</li>
+                            <li>Nequi</li>
+                            <li>DaviPlata</li>
+                            <li>Efectivo en corresponsales de Bancolombia</li>
+                            <li>Puntos Colombia</li>
+                            <li>Crédito SU+Pay</li>
+                            <li>Compra ahora y paga después con Bancolombia</li>
+                        </ul>
+                    </div>
+                </details>
+                <details class="disclosure">
+                    <summary>¿Cómo puedo controlar el acceso a mi cuenta?</summary>
+                    <p>Según las opciones de tu cuenta, puedes configurar una clave de acceso, una contraseña o códigos temporales. En el historial de accesos puedes revisar los dispositivos, cerrar una sesión activa o reportar actividad que no reconozcas.</p>
+                </details>
+                <details class="disclosure">
+                    <summary>¿Cuántos profesionales puedo vincular y cómo solicito una cotización?</summary>
+                    <p>
+                        La capacidad depende de las licencias contratadas. Puedes consultar las licencias en uso y
+                        disponibles. Para incorporar a tu equipo,
+                        <a
+                            class="inline-link"
+                            href="https://wa.me/573156269673?text=Hola%2C%20quiero%20conocer%20Verdme%20para%20mi%20organizaci%C3%B3n%20y%20cotizar%20un%20plan%20para%20mi%20equipo."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >solicita una cotización</a
+                        >
+                        indicando el número de profesionales. Si ya tienes cuenta y necesitas ayuda,
+                        <a href="https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.
+                    </p>
+                </details>
+                <details class="disclosure">
+                    <summary>¿Basic tiene permanencia?</summary>
+                    <p>
+                        Basic se cobra mensualmente, sin anualidad ni permanencia. Puedes cancelar desde Ajustes → Licencia.
+                        Se detienen las renovaciones y conservas el acceso hasta el fin del periodo pagado.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-closing" id="acceso" aria-labelledby="closing-title">
+        <div class="story-closing-inner">
+            <svg class="sprig" viewBox="24 18 160 190" aria-hidden="true" focusable="false">
+          <path d="M94 196C89 166 86 132 101 100M101 100L96 91M101 100L110 92M101 100L102 110" fill="none" stroke="#416861" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/>
+          <path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/>
+          <path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/>
+        </svg>
+            <h2 id="closing-title">Empieza con <span class="verdme-wordmark">Verd<span>me</span></span></h2>
+            <p>Organiza tus sesiones, notas y cobros en un solo lugar.</p>
+            <div class="actions">
+                <a class="action" href="https://app.verdme.com/signup" data-login-link>Crear mi cuenta</a>
+            </div>
+            <p class="team-contact">¿Trabajas en equipo? <a
+                    class="topic-link"
+                    href="https://wa.me/573156269673?text=Hola%2C%20quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20Verdme%20para%20mi%20cl%C3%ADnica%20o%20equipo."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Solicita una demostración</a>.</p>
+        </div>
+    </section>
+</main>
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div>
+                    <a class="footer-brand" href="#inicio" aria-label="Verdme, volver al inicio">
+                        <svg viewBox="0 0 200 210" aria-hidden="true"><path d="M99 96C60 94 31 65 35 29C75 31 103 58 99 96Z" fill="#416861"/><path d="M105 97C106 57 134 29 173 33C170 73 145 100 105 97Z" fill="#D78867"/><path d="M100 104C135 123 147 155 129 185C93 167 78 136 100 104Z" fill="#D9B05F"/></svg>
+                        <span class="verdme-wordmark">Verd<span>me</span></span>
+                    </a>
+                    <p class="footer-copy">Gestión clínica para psicólogos independientes y centros de atención psicológica.</p>
+                </div>
+                <div>
+                    <h2>Contacto</h2>
+                    <ul>
+                        <li><a href="revision/contact.html">Conoce al equipo</a></li>
+                        <li><a href="https://wa.me/573156269673?text=Hola%2C%20quisiera%20informaci%C3%B3n%20general%20sobre%20Verdme." target="_blank" rel="noopener noreferrer">Información por WhatsApp</a></li>
+                        <li><a href="https://wa.me/573116436966?text=Hola%20Victoria%2C%20me%20gustar%C3%ADa%20conocer%20Verdme%20y%20resolver%20algunas%20dudas%20sobre%20los%20planes." target="_blank" rel="noopener noreferrer">Consultar planes con Victoria</a></li>
+                        <li><a href="https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." target="_blank" rel="noopener noreferrer">Soporte por WhatsApp</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2><span class="verdme-wordmark">Verd<span>me</span></span></h2>
+                    <ul>
+                        <li><a href="https://app.verdme.com/signup" class="btn-create-account" data-login-link>Crear cuenta</a></li>
+                        <li><a href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a></li>
+                        <li><a href="https://app.verdme.com/legal/subscriptions/v5/terms">Términos de la suscripción</a></li>
+                        <li><a href="https://app.verdme.com/legal/subscriptions/v5/cancellation-refund">Cancelación y conservación de tu información</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-copyright">© 2026 <span class="verdme-wordmark">Verd<span>me</span></span>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        (() => {
+            const menu = document.querySelector('.nav-mobile');
+            if (!menu) return;
+
+            document.addEventListener('click', (event) => {
+                if (menu.open && !menu.contains(event.target)) menu.open = false;
+            });
+
+            menu.addEventListener('focusout', (event) => {
+                if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+            });
+
+            menu.querySelectorAll('.nav-mobile-panel a').forEach((link) => {
+                link.addEventListener('click', () => { menu.open = false; });
+            });
+
+            menu.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && menu.open) {
+                    menu.open = false;
+                    menu.querySelector('summary').focus();
+                }
+            });
+        })();
+    </script>
+    <script>
+        (() => {
+            const status = document.querySelector('.login-navigation-status');
+            if (!status) return;
+
+            document.querySelectorAll('[data-login-link]').forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    status.hidden = false;
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => { window.location.assign(link.href); });
+                    });
+                });
+            });
+
+            window.addEventListener('pageshow', () => { status.hidden = true; });
+        })();
+    </script>
+<script>
+        (() => {
+            // Inicio del motor compartido por la portada y las páginas especializadas.
+            function setupTour(figure, map, descriptions, route) {
+                const docked = figure.hasAttribute('data-docked');
+                const play = figure.querySelector('.cycle-play');
+                const nodes = figure.querySelectorAll('.node');
+                let anchor;
+                const guide = figure.querySelector('.cycle-guide');
+                const heading = guide.querySelector('.guide-heading');
+                const back = guide.querySelector('.guide-back');
+                const next = guide.querySelector('.guide-next');
+                let step = 0;
+                function show(id) {
+                    const transversal = id === 'access' || id === 'director';
+                    const selectedGroup = figure.querySelector('.node[data-id="' + id + '"]')?.closest('[data-node-group]')?.dataset.nodeGroup;
+                    const related = new Set([id]);
+                    for (const edge of figure.querySelectorAll('.edge')) {
+                        const links = edge.dataset.links.split(' ');
+                        const active = !id || links.includes(id) || links.includes(selectedGroup);
+                        edge.classList.toggle('muted', !transversal && !active);
+                        if (active) links.forEach(link => related.add(link));
+                    }
+                    for (const node of nodes) {
+                        const group = node.closest('[data-node-group]')?.dataset.nodeGroup;
+                        const groupSelected = group && group !== selectedGroup && related.has(group);
+                        node.classList.toggle('muted', !!id && !transversal && !node.closest('.cycle-support') && !related.has(node.dataset.id) && !groupSelected);
+                        node.setAttribute('aria-pressed', String(node.dataset.id === id));
+                    }
+                }
+                const desktopLayout = matchMedia(docked || figure.matches('.team-cycle') ? '(min-width: 921px)' : '(min-width: 741px)');
+                const shell = figure.parentElement;
+                const originalSpot = document.createComment('posición de la guía en móvil');
+                guide.before(originalSpot);
+                const ns = 'http://www.w3.org/2000/svg';
+                const leader = document.createElementNS(ns, 'svg');
+                leader.classList.add('tour-leader');
+                leader.setAttribute('aria-hidden', 'true');
+                const line = document.createElementNS(ns, 'path');
+                line.setAttribute('fill', 'none');
+                line.setAttribute('stroke', 'currentColor');
+                line.setAttribute('stroke-width', '1.8');
+                line.setAttribute('stroke-linejoin', 'round');
+                const dot = document.createElementNS(ns, 'circle');
+                dot.setAttribute('r', '3.5');
+                dot.setAttribute('fill', 'currentColor');
+                leader.append(line, dot);
+                leader.setAttribute('hidden', '');
+                shell.append(leader);
+                function positionGuide() {
+                    if (guide.hidden || !anchor) return;
+                    const lateral = desktopLayout.matches;
+                    if (lateral && guide.parentElement !== shell) shell.append(guide);
+                    else if (!lateral && guide.parentElement !== figure) originalSpot.after(guide);
+                    guide.classList.toggle('is-lateral', lateral);
+                    const bounds = shell.getBoundingClientRect();
+                    const card = figure.getBoundingClientRect();
+                    const target = anchor.getBoundingClientRect();
+                    const endX = target.left - bounds.left;
+                    const endY = target.top - bounds.top + target.height / 2;
+                    if (docked && !lateral) {
+                        leader.setAttribute('hidden', '');
+                        return;
+                    }
+                    if (lateral && !docked) {
+                        guide.style.left = Math.max(0, card.left - bounds.left - guide.offsetWidth - 20) + 'px';
+                        guide.style.top = Math.max(0, Math.min(endY - guide.offsetHeight / 2, bounds.height - guide.offsetHeight)) + 'px';
+                    } else {
+                        guide.style.left = guide.style.top = '';
+                    }
+                    const tip = guide.getBoundingClientRect();
+                    const x = (lateral ? tip.right : tip.left) - bounds.left;
+                    const y = tip.top - bounds.top + tip.height / 2;
+                    const lane = card.left - bounds.left + (lateral ? -9 : 5);
+                    line.setAttribute('d', `M ${x} ${y} H ${lane} V ${endY} H ${endX}`);
+                    dot.setAttribute('cx', endX);
+                    dot.setAttribute('cy', endY);
+                    leader.removeAttribute('hidden');
+                }
+                const tourLayout = new ResizeObserver(positionGuide);
+                [shell, figure, guide].forEach(element => tourLayout.observe(element));
+                desktopLayout.addEventListener('change', positionGuide);
+                let opener = play;
+                function setGuideCopy(copy) {
+                    const wordmark = document.querySelector('.logo .verdme-wordmark');
+                    const parts = copy.split(/(\bVerdme\b)/);
+                    guide.querySelector('.guide-copy').replaceChildren(
+                        ...parts.map(part => part === 'Verdme' ? wordmark.cloneNode(true) : part)
+                    );
+                }
+                function revealGuide() {
+                    guide.hidden = false;
+                    positionGuide();
+                    heading.focus({ preventScroll: true });
+                    if (docked && !desktopLayout.matches) {
+                        const top = document.querySelector('.site-nav').getBoundingClientRect().bottom;
+                        const space = top + guide.offsetHeight + 24;
+                        const target = anchor.getBoundingClientRect();
+                        if (space + target.height < innerHeight && innerHeight > 520) {
+                            const bounds = figure.getBoundingClientRect();
+                            // Evitar desplazar un diagrama que ya cabe completo debajo de la guía.
+                            const bottom = Math.max(bounds.top - top, bounds.bottom - innerHeight + 12);
+                            window.scrollBy({ top: Math.min(bottom, target.top - space), behavior: 'instant' });
+                            return;
+                        }
+                    }
+                    guide.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                }
+                function visit(index) {
+                    const id = route[index];
+                    step = index;
+                    anchor = map.querySelector('[data-id="' + id + '"]');
+                    show(id);
+                    play.hidden = true;
+                    guide.hidden = false;
+                    map.classList.add('is-touring');
+                    guide.querySelector('.guide-count').textContent = `Paso ${step + 1} de ${route.length}`;
+                    if (docked) guide.style.setProperty('--progress', (step + 1) * 100 / route.length + '%');
+                    heading.textContent = anchor.dataset.guideTitle || anchor.querySelector('strong')?.textContent || anchor.getAttribute('aria-label');
+                    setGuideCopy(descriptions[id]);
+                    back.disabled = step === 0;
+                    next.textContent = step === route.length - 1 ? 'Finalizar visita' : 'Siguiente';
+                    revealGuide();
+                }
+                function finish(event) {
+                    const keepScrollPosition = event.type === 'click' && event.detail > 0;
+                    const scrollTop = window.scrollY;
+                    guide.hidden = true;
+                    leader.setAttribute('hidden', '');
+                    map.classList.remove('is-touring');
+                    play.hidden = false;
+                    show('');
+                    if (docked) {
+                        opener.focus({ preventScroll: true });
+                        opener.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                        return;
+                    }
+                    opener.focus({ preventScroll: keepScrollPosition });
+                    if (keepScrollPosition && window.scrollY !== scrollTop) {
+                        window.scrollTo({ top: scrollTop, behavior: 'instant' });
+                    }
+                }
+                play.addEventListener('click', () => { opener = play; visit(0); });
+                back.addEventListener('click', () => visit(step - 1));
+                next.addEventListener('click', (event) => step + 1 < route.length ? visit(step + 1) : finish(event));
+                guide.querySelector('.guide-exit').addEventListener('click', finish);
+                figure.parentElement.addEventListener('keydown', event => {
+                    if (event.key === 'Escape' && !guide.hidden) finish(event);
+                });
+                for (const node of nodes) {
+                    const openStep = () => {
+                        opener = node;
+                        visit(route.indexOf(node.dataset.id));
+                    };
+                    node.addEventListener('click', openStep);
+                    if (node.matches('svg .node')) {
+                        node.addEventListener('keydown', event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                openStep();
+                            }
+                        });
+                    }
+                }
+                play.hidden = false;
+            }
+            function updateFlowSpeed(svg) {
+                const screenMatrix = svg.getScreenCTM();
+                if (!screenMatrix) return;
+
+                const screenScale = Math.hypot(screenMatrix.a, screenMatrix.b);
+                const pixelsPerSecond = 24;
+                for (const animation of svg.querySelectorAll('.flow-dot animateMotion')) {
+                    const path = animation.closest('.edge').querySelector('.wire');
+                    const screenLength = path.getTotalLength() * screenScale;
+                    if (screenLength > 0) {
+                        animation.setAttribute('dur', `${screenLength / pixelsPerSecond}s`);
+                    }
+                }
+            }
+            // Fin de la navegación compartida.
+            function setupIndependentPractice(figure) {
+                const descriptions = {
+                    psicologo: 'Daniel atiende a Lorena en tres procesos. Lorena comparte el proceso familiar con su hija Ana y el grupal con Carlos, Sofía y David, compañeros de su empresa.',
+                    lorena: 'Lorena participa en los tres procesos. Cada uno tiene sus propios objetivos, participantes y notas.',
+                    individual: 'En las sesiones individuales, Daniel y Lorena trabajan en los objetivos de su plan terapéutico.',
+                    familia: 'Daniel atiende a Lorena y a Ana juntas. Las notas del proceso familiar reúnen lo que trabajan como madre e hija.',
+                    ana: 'Ana es hija de Lorena y comparte con ella las sesiones del proceso familiar.',
+                    grupal: 'Daniel acompaña a cuatro compañeros de empresa en un mismo proceso grupal.',
+                    carlos: 'Carlos comparte las sesiones grupales con Lorena, Sofía y David.',
+                    sofia: 'Sofía participa en el mismo proceso grupal que sus compañeros de empresa.',
+                    david: 'David completa el grupo de cuatro participantes que se reúnen con Daniel.'
+                };
+                setupTour(figure, figure, descriptions, Object.keys(descriptions));
+                const diagram = figure.querySelector(':scope > svg');
+                new ResizeObserver(() => updateFlowSpeed(diagram)).observe(diagram);
+            }
+            function setupTeam(figure) {
+                const descriptions = {
+                    patient: 'Lorena y Ana solicitan atención familiar. Lorena también solicita atención individual.',
+                    reception: 'Camila registra a las pacientes y programa sus citas. Su rol en este ejemplo permite agendar sin consultar las notas clínicas.',
+                    agendaLaura: 'Laura consulta su propia agenda y abre la sesión familiar programada con Lorena y Ana.',
+                    agendaAndres: 'Andrés consulta su propia agenda y abre la sesión individual programada con Lorena.',
+                    cash: 'Desde las citas de la agenda, Mateo registra pagos y consulta los saldos autorizados. El pago puede ocurrir antes o después de la atención.',
+                    laura: 'Laura atiende a Lorena y Ana juntas. Documenta las sesiones y el plan terapéutico del proceso familiar.',
+                    andres: 'Andrés lleva el proceso individual de Lorena. El acceso a los registros de otros procesos depende de los permisos.',
+                    follow: 'Cada tratante registra las notas y los datos clínicos de cada paciente en esa sesión. Según su práctica y sus permisos, puede consignar diagnósticos, alergias, factores de riesgo e información sobre incapacidades, formulación y órdenes. Si se requiere otra cita, recepción la programa desde la agenda.',
+                    director: 'Valentina consulta la operación y las finanzas del equipo según los permisos asignados.',
+                    access: 'Daniel administra usuarios, roles y permisos. La consulta clínica requiere los accesos correspondientes.'
+                };
+                const map = figure.querySelector('.cycle-map');
+                connectMap(map);
+                const route = ['patient', 'reception', 'cash', 'agendaLaura', 'laura', 'agendaAndres', 'andres', 'follow', 'access', 'director'];
+                setupTour(figure, map, descriptions, route);
+            }
+            function connectMap(map) {
+                const diagram = map.querySelector('.cycle-lines');
+                const connections = diagram.querySelectorAll('.edge');
+                function drawConnections() {
+                    const bounds = map.getBoundingClientRect();
+                    for (const edge of connections) {
+                        const [from, to] = edge.dataset.links.split(' ');
+                        const start = map.querySelector('[data-id="' + from + '"]').getBoundingClientRect();
+                        const end = map.querySelector('[data-id="' + to + '"]').getBoundingClientRect();
+                        const x = start.left + start.width / 2 - bounds.left;
+                        const y = start.bottom - bounds.top;
+                        const destX = end.left + end.width / 2 - bounds.left;
+                        const destY = end.top - bounds.top;
+                        const middle = (y + destY) / 2;
+                        let path = 'M' + x + ' ' + y + ' C' + x + ' ' + middle + ' ' + destX + ' ' + middle + ' ' + destX + ' ' + destY;
+                        if (from === 'reception' && to === 'cash') {
+                            path = 'M' + (start.right - bounds.left) + ' ' + (start.top + start.height / 2 - bounds.top)
+                                + ' L' + (end.left - bounds.left) + ' ' + (end.top + end.height / 2 - bounds.top);
+                        } else if (destY < y) {
+                            const right = from === 'director';
+                            const port = right ? 'right' : 'left';
+                            const lane = right ? bounds.width - 3 : from === 'access' ? 3 : 7;
+                            const sy = start.top + start.height / 2 - bounds.top;
+                            const ey = end.top + end.height / 2 - bounds.top;
+                            path = 'M' + (start[port] - bounds.left) + ' ' + sy + ' H' + lane + ' V' + ey + ' H' + (end[port] - bounds.left);
+                        }
+                        edge.querySelector('.wire').setAttribute('d', path);
+                    }
+                    updateFlowSpeed(diagram);
+                }
+                new ResizeObserver(drawConnections).observe(map);
+            }
+            // Fin del trazado compartido.
+            setupIndependentPractice(document.querySelector('.hero .clinical-network'));
+            const team = document.querySelector('.team-cycle');
+            const toggle = document.querySelector('.team-toggle');
+            const narrow = matchMedia('(max-width: 920px)');
+            function teamLayout() {
+                toggle.hidden = !narrow.matches;
+                team.hidden = narrow.matches && toggle.getAttribute('aria-expanded') === 'false' &&
+                    !team.querySelector('.cycle-map').classList.contains('is-touring');
+                toggle.setAttribute('aria-expanded', String(!team.hidden && narrow.matches));
+                toggle.querySelector('span:last-of-type').textContent = team.hidden ? 'Ver ejemplo de equipo' : 'Ocultar ejemplo';
+            }
+            toggle.addEventListener('click', () => {
+                if (toggle.getAttribute('aria-expanded') === 'true' && team.querySelector('.cycle-map').classList.contains('is-touring')) {
+                    team.querySelector('.guide-exit').click();
+                    toggle.focus();
+                }
+                toggle.setAttribute('aria-expanded', String(team.hidden));
+                teamLayout();
+            });
+            narrow.addEventListener('change', teamLayout);
+            teamLayout();
+            setupTeam(team);
+
+        })();
+    </script>
+</body>
+</html>
