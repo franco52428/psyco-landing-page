@@ -29,6 +29,14 @@ Decisiones del 16 de diciembre de 2026 a partir de la [auditoría inicial](../ps
 | La minificación ahorra transferencia y las lecturas de tamaños agrupadas evitan recalcular el diseño en cada vista. | Mantener fuentes legibles. El compilador procesa los bloques simples `<style>` y `<script>` y conserva el CSS desde el comentario `/* Checkout ilustrativo aprobado */`. Si cambia la estructura, revisar el compilador. Probar también tras redimensionar las vistas de Pacientes y Finanzas. |
 | Bricolage Grotesque Variable se repetía completa en cada página. | Mantener WOFF2 incrustado, pesos 200–800 y licencia SIL OFL 1.1 en sus metadatos. Para nuevos caracteres, regenerar el subconjunto desde `psyco-web/public/fonts/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2` con FontTools y Brotli. Incluir el español, signos y textos de las tres páginas, también los que genera JavaScript. Verificar los glifos, tildes, ñ, cifras y saltos de línea. |
 
+### Estabilidad de la portada en escritorio · 16 de diciembre de 2026
+
+Desde 741 px, el navegador puede pintar el texto antes de recibir el diagrama. El centrado se hace dentro de la fila disponible. En la misma celda del SVG se reserva su proporción `660 / 620` y se deja espacio para el botón de visita guiada y la fila de controles. Si cambia el `viewBox` o el tamaño de los controles, revisar esas reservas. Evitar alturas fijas que recorten la guía.
+
+La portada es más larga que la ventana. El mínimo de `100svh + 1px` en el cuerpo hace que la barra vertical esté presente desde el primer dibujo sin alterar las medidas en `vw`. Para mantener los dos enlaces principales en las mismas líneas mientras llega Bricolage, la fuente de respaldo local usa la relación entre los anchos de ambos textos en Bricolage y en Arial (439 / 410,77). Recalcular si cambian las etiquetas, la fuente o el peso.
+
+Probar `dist/index.html` en frío a 1350 × 940 con barra de desplazamiento clásica y superpuesta. Comparar varias cargas y revisar los eventos de desplazamiento en Chrome. Para reproducir el caso, servir el HTML en dos partes, con una pausa de unos 190 ms antes del SVG de procesos. Comparar las posiciones finales y el cambio de línea de los botones con la versión anterior. Probar la visita guiada y el regreso del foco con Escape.
+
 ## Preparar y comprobar la entrega
 
 1. Revisar `git status --short`. Editar en la raíz. Con Node.js y npm, ejecutar `npm ci` al preparar el entorno o cambiar las dependencias y después `npm run build` en cada iteración del sitio. El compilador no genera el ZIP.
