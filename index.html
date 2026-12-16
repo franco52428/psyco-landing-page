@@ -3,21 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verdme | Software para psicólogos y clínicas psicológicas</title>
-    <meta name="description" content="Software para psicólogos y clínicas psicológicas en Colombia. Gestiona varios procesos por paciente, atención individual y grupal, agenda y cobros online.">
+    <title>Software para psicólogos en Colombia | Verdme</title>
+    <meta name="description" content="Software para psicólogos en Colombia. Gestiona varios procesos clínicos por paciente, agenda, historia clínica y cobros con Wompi, por tu cuenta o en equipo.">
     <meta name="theme-color" content="#F4F7F6">
     <link rel="canonical" href="https://verdme.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="Verdme">
     <meta property="og:url" content="https://verdme.com/">
-    <meta property="og:title" content="Verdme | Software para psicólogos y clínicas psicológicas">
-    <meta property="og:description" content="Software para psicólogos y clínicas psicológicas en Colombia. Gestiona varios procesos por paciente, atención individual y grupal, agenda y cobros online.">
+    <meta property="og:title" content="Software para psicólogos en Colombia | Verdme">
+    <meta property="og:description" content="Software para psicólogos en Colombia. Gestiona varios procesos clínicos por paciente, agenda, historia clínica y cobros con Wompi, por tu cuenta o en equipo.">
     <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://verdme.com/#organizacion",
+    "name": "Verdme",
+    "url": "https://verdme.com/",
+    "contactPoint": [
+        { "@type": "ContactPoint", "contactType": "Información general", "url": "https://wa.me/573156269673?text=Hola%2C%20quisiera%20informaci%C3%B3n%20general%20sobre%20Verdme." },
+        { "@type": "ContactPoint", "contactType": "Soporte por WhatsApp", "url": "https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://verdme.com/#sitio",
+    "name": "Verdme",
+    "url": "https://verdme.com/",
+    "inLanguage": "es-CO",
+    "publisher": { "@id": "https://verdme.com/#organizacion" },
+    "about": { "@id": "https://verdme.com/#software" }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://verdme.com/#software",
+    "publisher": { "@id": "https://verdme.com/#organizacion" },
     "name": "Verdme",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web",
@@ -26,13 +53,15 @@
         "Varios procesos clínicos por paciente",
         "Procesos individuales, de pareja, familiares y grupales",
         "Sesiones, notas y planes terapéuticos por proceso",
-        "Registro de datos para RDA",
-        "Agenda y gestión de pacientes",
-        "Cobros con Wompi y seguimiento de saldos",
-        "Agendas y permisos del equipo"
+        "Espacios de trabajo para la consulta independiente y las organizaciones",
+        "Roles y permisos personalizables por el centro de atención psicológica",
+        "Historia clínica, gestión de pacientes y agenda de citas",
+        "Registro de datos para el Resumen Digital de Atención (RDA)",
+        "Cobros online con Wompi, registro de pagos y seguimiento de saldos",
+        "Paquetes de sesiones para pacientes con planes de pago por cuotas"
     ],
     "url": "https://verdme.com/",
-    "description": "Software para psicólogos y clínicas psicológicas en Colombia. Gestiona varios procesos por paciente, atención individual y grupal, agenda y cobros online.",
+    "description": "Software para psicólogos en Colombia. Gestiona varios procesos clínicos por paciente, agenda, historia clínica y cobros con Wompi, por tu cuenta o en equipo.",
     "offers": {
         "@type": "Offer",
         "name": "Verdme Basic",
@@ -1377,9 +1406,9 @@
     <header class="hero" id="inicio">
         <div class="shell hero-grid">
             <div class="hero-copy">
-                <p class="kicker">Para psicólogos independientes, equipos y clínicas</p>
-                <h1>Pensado para todas las necesidades de tu práctica profesional</h1>
-                <p class="lead">Más que un software, <span class="verdme-wordmark">Verd<span>me</span></span> te ofrece una gestión integral que tiene en cuenta las particularidades de la atención psicológica.</p>
+                <p class="kicker">Consulta independiente y trabajo en equipo</p>
+                <h1>Software para psicólogos en Colombia</h1>
+                <p class="lead">Con <span class="verdme-wordmark">Verd<span>me</span></span> puedes llevar varios procesos clínicos por paciente. Cada proceso conserva sus propias sesiones, notas y plan terapéutico.</p>
                 <div class="actions">
                     <a class="action" href="https://app.verdme.com/signup" data-login-link>Soy profesional independiente</a
                     ><a class="action secondary" href="#centros">Tengo una clínica o un equipo</a>
@@ -1497,10 +1526,10 @@
     <section class="band" id="centros" aria-labelledby="centers-title">
         <div class="shell split team-cycle-layout">
             <div class="copy">
-                <p class="kicker">Gestión del equipo</p>
-                <h2 id="centers-title">Para equipos y clínicas</h2>
-                <p>Crea roles según cómo trabaja tu centro. Tú eliges qué información pueden consultar y qué tareas pueden realizar las personas que tengan ese rol. Después, asigna ese rol a las personas que lo necesitan.</p>
-                <p>Por ejemplo, puedes permitir que el personal de recepción programe citas, que el personal de caja registre pagos y que los profesionales tratantes consulten y actualicen los registros clínicos que les corresponden.</p>
+                <p class="kicker">Centros de atención psicológica</p>
+                <h2 id="centers-title">Roles y permisos para tu equipo</h2>
+                <p>En Verdme puedes pasar del espacio de tu consulta independiente al de tu organización. En cada espacio trabajas con los pacientes y la agenda que le corresponden.</p>
+                <p>Tu centro define los permisos de cada rol y lo asigna a cada usuario según su función. Por ejemplo, recepción puede programar citas y registrar pagos sin acceder a la historia clínica.</p>
                 <details class="disclosure team-capabilities"><summary>¿Qué puede gestionar el equipo?</summary><ul class="centers-features">
                 <li>
                     <span class="centers-feature-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3M15 15h2"/></svg></span>
@@ -1644,9 +1673,9 @@
     <section class="band tint" id="pacientes" aria-labelledby="patient-showcase-title">
         <div class="shell patient-showcase">
             <div class="copy">
-                <p class="kicker">Diseño de experiencia</p>
-                <h2 id="patient-showcase-title">Una plataforma intuitiva y fácil de usar.</h2>
-                <p>Desde la ficha de tu paciente puedes retomar lo trabajado en la última sesión y agendar la próxima cita.</p>
+                <p class="kicker">Historia clínica y agenda</p>
+                <h2 id="patient-showcase-title">Retoma cada proceso clínico donde lo dejaste</h2>
+                <p>Desde la ficha del paciente, elige el proceso, revisa las notas de la última sesión y agenda la próxima cita.</p>
             </div>
             <div>
                 <figure
@@ -1675,8 +1704,8 @@
                     <p class="kicker">Finanzas y cobros</p>
                     <h2 id="finance-showcase-title"><span class="verdme-wordmark">Verd<span>me</span></span> integra el cobro online</h2>
                     <p>
-                        Envía a tu paciente un enlace para pagar una sesión o un paquete. Cuando se aprueba el pago,
-                        <span class="verdme-wordmark">Verd<span>me</span></span> lo registra en Finanzas para que veas cuánto has recibido y qué saldos quedan pendientes.
+                        Comparte un enlace de cobro por una sesión, un paquete o una cuota. Cuando Wompi confirma el pago,
+                        <span class="verdme-wordmark">Verd<span>me</span></span> lo registra en Finanzas y actualiza el saldo pendiente.
                     </p>
                     <div class="payment-methods">
                         <p id="payment-methods-label">Medios de pago según tu configuración de Wompi Colombia</p>
@@ -1783,7 +1812,7 @@
                 <p class="section-kicker">Registro clínico estructurado</p>
                 <h2 id="rda-title">Datos para el RDA, integrados en tu práctica.</h2>
                 <p>
-                    Registra datos para el Resumen Digital de Atención (RDA).
+                    Registra los datos del paciente y de la consulta externa para el Resumen Digital de Atención (RDA).
                 </p>
             </div>
             <fieldset class="rda-picker">
@@ -1969,8 +1998,8 @@
                 <details class="disclosure">
                     <summary>¿Puedo gestionar varios procesos con un mismo paciente?</summary>
                     <p>
-                        Sí. Desde su ficha puedes consultar los procesos vinculados y revisar las sesiones, las notas y el plan
-                        terapéutico de cada intervención.
+                        Sí. Por ejemplo, un paciente puede participar en un proceso individual y en uno de pareja.
+                        Desde su ficha puedes consultar las sesiones, las notas y el plan terapéutico de cada proceso por separado.
                     </p>
                 </details>
                 <details class="disclosure">
@@ -1981,10 +2010,15 @@
                     </p>
                 </details>
                 <details class="disclosure">
-                    <summary>¿Cómo recibo pagos de mis pacientes?</summary>
+                    <summary>¿Cómo cobro sesiones y paquetes con Wompi?</summary>
                     <p>
-                        Conecta tu cuenta de Wompi con tus credenciales de integración y configura la URL de eventos. Después
-                        puedes compartir enlaces de cobro y consultar en Finanzas los pagos y sus estados.
+                        Conecta tu cuenta de Wompi y configura la URL de eventos. Puedes compartir el enlace de cobro
+                        por WhatsApp y recibir el pago en tu cuenta de Wompi.
+                    </p>
+                    <p>
+                        Si ofreces un paquete de sesiones a un paciente, define la cantidad de sesiones, el precio y,
+                        si acuerdan pagar por cuotas, el valor y vencimiento de cada una. En Finanzas puedes consultar
+                        cuántas sesiones ha usado, cuánto ha pagado y qué saldo queda pendiente.
                     </p>
                 </details>
                 <details class="disclosure">
@@ -1994,10 +2028,10 @@
                     <p><strong>En una sesión con varios participantes</strong> puedes abrir la ficha de cada persona y registrar sus notas y hallazgos por separado. Los registros clínicos estructurados conservan un historial de revisiones y el equipo puede consultarlos o editarlos según los permisos de cada bloque.</p>
                 </details>
                 <details class="disclosure">
-                    <summary>¿Cómo se administran las agendas, los pacientes y los cobros del equipo?</summary>
+                    <summary>¿Puedo atender por mi cuenta y en un centro desde la misma plataforma?</summary>
                     <p>
-                        Los usuarios autorizados pueden programar sesiones de profesionales vinculados, buscar pacientes y
-                        registrar pagos. El centro configura qué tareas puede realizar cada rol.
+                        Sí. Puedes elegir entre tu consulta independiente y el espacio del centro al que estás vinculado.
+                        En el centro, tu rol determina qué agendas y pacientes puedes consultar y qué cobros puedes gestionar.
                     </p>
                 </details>
                 <details class="disclosure">
@@ -2019,8 +2053,8 @@
                             rel="noopener noreferrer"
                             >solicita una cotización</a
                         >
-                        indicando el número de profesionales. Si ya tienes cuenta y necesitas ayuda, escribe a
-                        <a href="mailto:support@verdme.com">support@verdme.com</a>.
+                        indicando el número de profesionales. Si ya tienes cuenta y necesitas ayuda,
+                        <a href="https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a>.
                     </p>
                 </details>
                 <details class="disclosure">
@@ -2070,9 +2104,9 @@
                 <div>
                     <h2>Contacto</h2>
                     <ul>
-                        <li>Información y asesoría: <a href="mailto:info@verdme.com">info@verdme.com</a></li>
-                        <li>WhatsApp: <a href="https://wa.me/573156269673?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20para%20conocer%20Verdme%20y%20resolver%20algunas%20dudas." target="_blank" rel="noopener noreferrer">+57 315 626 9673</a></li>
-                        <li>Soporte: <a href="mailto:support@verdme.com">support@verdme.com</a></li>
+                        <li><a href="https://wa.me/573156269673?text=Hola%2C%20quisiera%20informaci%C3%B3n%20general%20sobre%20Verdme." target="_blank" rel="noopener noreferrer">Información por WhatsApp</a></li>
+                        <li><a href="https://wa.me/573116436966?text=Hola%20Victoria%2C%20me%20gustar%C3%ADa%20conocer%20Verdme%20y%20resolver%20algunas%20dudas%20sobre%20los%20planes." target="_blank" rel="noopener noreferrer">Consultar planes con Victoria</a></li>
+                        <li><a href="https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." target="_blank" rel="noopener noreferrer">Soporte por WhatsApp</a></li>
                     </ul>
                 </div>
                 <div>
