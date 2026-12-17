@@ -4,9 +4,14 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "review": "node scripts/build.mjs --review",
-    "check": "node scripts/check.mjs && node --test scripts/coverage.test.mjs"
+    "check": "node scripts/check.mjs && node --test scripts/*.test.mjs",
+    "check:browser": "node scripts/browser.mjs",
+    "social": "node scripts/social-card.mjs",
+    "clicks": "node scripts/clicks.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2"
   }
 }

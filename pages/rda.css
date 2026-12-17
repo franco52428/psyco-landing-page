@@ -1,15 +1,16 @@
-.rda-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-        .rda-data { padding: clamp(16px, 2vw, 26px); border-radius: 18px; background: var(--surface-sage); }
-        .rda-data + .rda-data { background: #f5eee4; }
-        .rda-data-heading { display: flex; align-items: center; gap: 12px; }
-        .rda-data-heading svg { width: 38px; height: 38px; padding: 8px; flex: none; background: #ffffffbf; border-radius: 12px; fill: none; stroke: var(--sage-900); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-        .rda-data h3 { margin: 0; font-size: 1.25rem; color: var(--sage-900); }
-        .rda-data ul { margin: 12px 0 0; padding: 0; list-style: none; }
-        .rda-data li { padding: 8px 0; border-top: 1px solid #173c3b26; }
-        .rda-data li:last-child { padding-bottom: 0; }
-        .rda-data h4, .rda-data li p { margin: 0; font-size: 1rem; line-height: 1.4; }
-        .rda-data li p, .rda-scope { color: var(--ink-700); }
-        .rda-scope { margin: 12px 0 0; font-size: .94rem; }
-        @media (max-width: 700px) {
-            .rda-columns { grid-template-columns: 1fr; }
-        }
+.rda-data { padding: clamp(16px, 2vw, 26px); border-radius: 18px; background: var(--surface-sage); }
+.rda-data-heading { display: flex; align-items: center; gap: 12px; }
+.rda-data-heading svg { width: 38px; height: 38px; padding: 8px; flex: none; background: #ffffffbf; border-radius: 12px; fill: none; stroke: var(--sage-900); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.rda-data h3 { margin: 0; font-size: 1.25rem; color: var(--sage-900); }
+.rda-data ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.rda-data li { padding: 8px 0; border-top: 1px solid #173c3b26; }
+.rda-data li:last-child { padding-bottom: 0; }
+.rda-data h4, .rda-data li p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.rda-data li p, .rda-scope { color: var(--ink-700); }
+.rda-scope { margin: 12px 0 0; font-size: .94rem; }
+
+.new-session .tour-chart-title { padding:10px 20px; min-height:72px; }
+.new-session .tour-chart-title span { gap:20px; color:var(--sage-900); }
+.new-session .tour-chart-title small { line-height:22px; }
+.new-session .tour-chart-title small b { margin-left:6px; font-weight:500; }
+.new-session .tour-chart-title small svg { vertical-align:middle; }

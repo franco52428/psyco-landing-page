@@ -70,6 +70,26 @@ Medición puntual de Lighthouse en `http://127.0.0.1:8836/index.html` el 16 de d
 
 Probar `dist/index.html` en frío a 1350 × 940 con barra de desplazamiento clásica y superpuesta. Comparar varias cargas y revisar los eventos de desplazamiento en Chrome. Para reproducir el caso, servir el HTML en dos partes, con una pausa de unos 190 ms antes del SVG de procesos. Comparar las posiciones finales y el cambio de línea de los botones con la versión anterior. Probar la visita guiada y el regreso del foco con Escape.
 
+### Ajustes de la auditoría integral · 16 de diciembre de 2026
+
+Usar `npm run build && npm run check && npm run review && npm run check:browser` tras instalar las dependencias con `npm ci`. La prueba de navegador utiliza Chrome instalado, Playwright y axe-core. Revisa nueve anchos, el alto útil de portátil, los pasos en móvil, las leyendas, el acercamiento y los clics simulados. La tarjeta común de 1200 × 630 se genera con `npm run social` cuando cambia la marca. Mantener el PNG generado en la raíz y regenerar la salida. El navegador no necesita descargar esa tarjeta para mostrar la portada.
+
+El paquete contiene 13 objetos. Publicar primero los recursos y las guías, comprobar sus respuestas y después actualizar la portada y el sitemap. Revisar los archivos nuevos con `git status --short` para incluir los originales de páginas, scripts y recursos en la próxima versión. Los informes internos, el ZIP y las carpetas de pruebas quedan fuera del sitio.
+
+#### Medición de clics comerciales
+
+Los enlaces de alta añaden un origen fijo de [public-links.mjs](scripts/public-links.mjs). `utm_content` distingue la página de salida. La versión de producción solicita `/acciones.json` al hacer clic en registro, WhatsApp comercial o correo de Victoria. El objeto solo contiene `{}`. Los dos parámetros son un código de página y una acción de una lista cerrada. Se omiten cookies, referente y parámetros recibidos. No se hacen solicitudes de medición en revisión, en local ni con Do Not Track o Global Privacy Control activos.
+
+Para contar clics hay que disponer de registros de peticiones del CDN. Antes de activar registros adicionales, revisar coste, acceso y retención. Los registros de infraestructura pueden incluir IP y otros datos técnicos. Si Cloudflare sirve `/acciones.json` desde caché, excluir esa ruta de la caché de Cloudflare o usar registros de la capa que recibe al visitante. Comprobar una petición de prueba de extremo a extremo. No confundir el conteo con visitantes únicos, conversaciones enviadas, registros de cuenta o suscripciones.
+
+Con un archivo de CloudFront W3C tabulado que incluya cabecera `#Fields`, fecha, método, ruta, consulta y estado, usar el siguiente comando en un entorno privado.
+
+```sh
+gzip -dc /ruta/privada/registro.gz | npm run --silent clicks
+```
+
+El resultado CSV agrupa fecha UTC, página, acción y cantidad. Mantener los registros originales fuera del repositorio. Para altas y primeras suscripciones confirmar por separado si la aplicación conserva el código de origen. Si no hay atribución disponible, preguntar cómo conocieron Verdme y registrar solo totales.
+
 ## Preparar y comprobar la entrega
 
 1. Revisar `git status --short`. Editar en la raíz. Con Node.js y npm, ejecutar `npm ci` al preparar el entorno o cambiar las dependencias y después `npm run build` en cada iteración del sitio. El compilador no genera el ZIP.
@@ -81,7 +101,7 @@ node --input-type=module <<'JS'
 import { readdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = name => readFileSync('dist/' + name, 'utf8')
-const files = ['agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html']
+const files = ['acciones.json', 'agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html', 'verdme-social.png']
 assert.deepEqual(readdirSync('dist').sort(), files)
 for (const file of files.filter(name => name.endsWith('.html'))) {
   const page = read(file)
@@ -113,6 +133,8 @@ Entregar los archivos verificados de `dist/` en la raíz de S3. Si se prepara un
 | `index.html` | `text/html` | `/` y `/index.html` |
 | `historia-clinica-para-psicologos.html`, `agenda-para-psicologos.html`, `software-para-centros-de-psicologia.html`, `cobros-para-psicologos.html`, `rda-para-psicologos.html` | `text/html` | La ruta exacta de cada archivo actualizado. Subir los cinco antes de actualizar portada y sitemap. |
 | `contact.html`, `error.html` | `text/html` | `/contact.html`, `/error.html`, según corresponda |
+| `verdme-social.png` | `image/png` | `/verdme-social.png` |
+| `acciones.json` | `application/json` | `/acciones.json*` |
 | `favicon.ico` | `image/x-icon` | `/favicon.ico` |
 | `robots.txt` | `text/plain` | `/robots.txt` |
 | `sitemap.xml` | `application/xml` o `text/xml` | `/sitemap.xml` |

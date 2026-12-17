@@ -20,6 +20,24 @@ function flowMap({rows, edges}, prefix = 'route') {
   return `<div class="cycle-map topic-map"><svg class="cycle-lines" aria-hidden="true">${paths}</svg>${nodes}</div>`;
 }
 
+// La portada usa el mismo marco, encabezado y controles que Equipos.
+// Los cinco pasos y sus conexiones siguen viniendo de la guía RDA.
+export function homeRdaCard(block) {
+  const header = block('<figure class="clinical-network team-cycle">', '<div class="cycle-map" data-needs-js inert>')
+    .replace(/<strong>.*?<\/strong><small>.*?<\/small>/,
+      '<strong>' + tours.rda.title + '</strong><small>Ejemplo de una sesión familiar</small>')
+    .replace('<figure ', '<figure data-docked ')
+    .replace('team-guide', 'rda-guide');
+  const guide = block('<div id="team-guide"', '</figure>')
+    .replace('team-guide', 'rda-guide').replaceAll('cycle-step-', 'rda-step-');
+  return header + guide + flowMap(tours.rda, 'rda-route') + fallback(tours.rda) + '</figure>';
+}
+
+function fallback(tour) {
+  const steps = Object.values(tour.steps).map(step => `<li>${step}</li>`).join('');
+  return `<noscript><p>${tour.subtitle}</p><details><summary>Leer el recorrido</summary><ol>${steps}</ol></details></noscript>`;
+}
+
 export function billingMap() {
   return flowMap(tours.cobros, 'billing-route')
     .replaceAll('<button type="button" class="node"', '<div class="node"')
@@ -29,10 +47,12 @@ export function billingMap() {
 function mapContent(key, tour, block) {
   if (key === 'historia') {
     return block('<svg viewBox="0 0 660 620" role="group"', '<div id="hero-guide"')
+      // El nombre nativo del botón SVG sigue las líneas visibles en cada ancho.
+      .replace(/ aria-labelledby="(?:individual|familia|grupal)-texto-1 [^"]+"/g, '')
       .replace('>Grupal empresarial</text>', '>Grupal<tspan class="group-detail"> empresarial</tspan></text>');
   }
   if (key === 'centros') {
-    return block('<div class="cycle-map">', '<div id="team-guide"')
+    return block('<div class="cycle-map" data-needs-js inert>', '<div id="team-guide"')
       .replace(/(data-id="(agendaLaura|agendaAndres)"[^>]*>)<svg class="glyph agenda-mark"[\s\S]*?<\/svg>/g,
         (_, start, id) => start + illustration(id));
   }
@@ -81,14 +101,13 @@ export function renderTour(key, block, detail) {
   }
   const play = block('<button type="button" class="action tour-button cycle-play"', '</button>') + '</button>';
   const guide = block('<div id="hero-guide"', '<div class="practice-chips"');
-  const fallback = Object.values(tour.steps).map(step => `<li>${step}</li>`).join('');
   return {
     figure: `${sharedIcons(map + detail, block)}
       <figure class="clinical-network ${key === 'centros' ? 'team-cycle' : ''}" data-docked aria-labelledby="tour-title">
-        <figcaption><div><h2 id="tour-title">${tour.title}</h2><small>${key === 'centros' ? 'Ejemplo de permisos configurados' : 'Ejemplo con datos ficticios'}</small></div>${play}</figcaption>
+        <figcaption><div><h2 id="tour-title">${tour.title}</h2>${key === 'centros' ? '<small>Ejemplo de permisos configurados</small>' : ''}</div>${play}</figcaption>
         ${guide}
         ${map}
-        <noscript><p>${tour.subtitle}</p><details><summary>Leer el recorrido</summary><ol>${fallback}</ol></details></noscript>
+        ${fallback(tour)}
       </figure>`,
     script: tourScript(tour.steps, block),
   };

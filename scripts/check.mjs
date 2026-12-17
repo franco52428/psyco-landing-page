@@ -8,9 +8,13 @@ const read = file => readFileSync('dist/' + file, 'utf8');
 const domain = 'https://verdme.com/';
 const files = topics.filter(page => !page.draft).map(page => page.file);
 const html = ['index.html', 'contact.html', 'error.html', ...files];
-const assets = ['favicon.ico', 'robots.txt', 'sitemap.xml'];
+const assets = ['favicon.ico', 'robots.txt', 'sitemap.xml', 'verdme-social.png', 'acciones.json'];
 assert.deepEqual(readdirSync('dist').sort(), [...assets, ...html].sort());
 checkCoverage(Object.fromEntries(html.map(file => [file, read(file)])), false);
+const socialImage = readFileSync('dist/verdme-social.png');
+assert.equal(socialImage.readUInt32BE(16), 1200);
+assert.equal(socialImage.readUInt32BE(20), 630);
+assert.deepEqual(JSON.parse(read('acciones.json')), {});
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 assert.deepEqual(sitemap.sort(), [domain, ...['contact.html', ...files].map(file => domain + file)].sort());
 
@@ -18,6 +22,13 @@ for (const file of html) {
   const page = read(file);
   assert.equal((page.match(/<h1\b/g) || []).length, 1, file);
   assert.ok(page.includes('href="/favicon.ico"'), file);
+  if (file !== 'error.html') {
+    assert.equal(page.match(/property="og:image"/g)?.length, 1, file);
+    assert.ok(page.includes('content="https://verdme.com/verdme-social.png"'), file);
+    assert.ok(page.includes('content="summary_large_image"'), file);
+    assert.ok(page.includes('/acciones.json?p='), file);
+    assert.doesNotMatch(page, /data-action="whatsapp"[^>]*href="[^"]*(?:ayuda|soporte|Didier)/i);
+  }
   assert.match(page, /data:font\/woff2;base64,/);
   assert.doesNotMatch(page, /francisco|contacto-oculto|download-vcard|data-local-only|tel:\+573156269673|WORK,VOICE:\+573156269673/i);
   for (const draft of topics.filter(topic => topic.draft)) assert.ok(!page.includes(draft.file));

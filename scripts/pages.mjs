@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { tours } from '../pages/tours.mjs';
 import { topics } from '../pages/topics.mjs';
-import { billingMap, renderTour, tourStyles } from './tours.mjs';
+import { billingMap, homeRdaCard, renderTour, tourStyles } from './tours.mjs';
+import { productViews } from './product-views.mjs';
 import { detailsFor } from './topic-details.mjs';
 
 const read = file => readFileSync('pages/' + file, 'utf8');
@@ -58,8 +59,9 @@ function links(pages, active) {
 
 function renderPage(layout, page, pages) {
   const { label, heading, intro, action, target, example, questions, closing } = page;
-  const detail = detailsFor(page, layout.block, read(example + '.html'));
-  const tour = renderTour(example, layout.block, detail.content + detail.after);
+  const product = example === 'centros' ? { html: '', css: '', script: '' } : productViews(example, layout.block);
+  const detail = detailsFor(page, layout.block, product.processes || read(example + '.html'), product);
+  const tour = renderTour(example, layout.block, detail.content + (detail.next || "") + detail.after);
   const cta = `<a class="action" href="${target}">${action}</a>`;
   const rows = questions.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('');
   return `<!doctype html>
@@ -70,8 +72,8 @@ function renderPage(layout, page, pages) {
     <meta name="theme-color" content="#F4F7F6">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     ${metadata(page)}
-    ${layout.style}${detail.css}</style>
-    <noscript><style>.clinical-network :is(.cycle-play,.cycle-map),.clinical-network > svg {display:none!important}</style></noscript>
+    ${layout.style}${detail.css}${product.css}</style>
+    <noscript><style>.story-frame,.clinical-network :is(.cycle-play,.cycle-map),.clinical-network > svg {display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -88,12 +90,16 @@ ${layout.nav}
             ${tour.figure}
         </div>
     </header>
+    ${product.html}
     <section class="band" id="detalle">
         ${detail.content}
-        ${example === 'historia' ? read('expediente.html') : ''}
+    </section>
+    ${detail.next || ''}
+    ${example === 'historia' ? read('expediente.html').replace('<!-- vista de expedientes -->', product.record) : ''}
+    <div class="topic-answers">
         <div class="shell answers">${rows}</div>
         ${detail.after ? '<div class="shell supplement">' + detail.after + '</div>' : ''}
-    </section>
+    </div>
     <div class="story-closing">
         <h2>${closing}</h2>
         <div class="actions">${cta}
@@ -107,33 +113,31 @@ ${layout.nav}
 </main>
 ${layout.footer}
 ${tour.script}
+${product.script}
 </body>
 </html>`;
 }
 
 function homeExamples(home, block, page) {
-  const { figure } = renderTour('rda', block, '');
-  // Los símbolos ya están en la portada. Cada visita necesita sus propios identificadores.
-  const diagram = figure.slice(figure.indexOf('<figure')).replaceAll('hero-', 'rda-').replaceAll('tour-title', 'rda-tour-title');
   const section = `<section class="band tint" id="datos-rda" aria-labelledby="rda-title">
-    <div class="shell feature">
+    <div class="shell split team-cycle-layout">
       <div class="intro copy">
         <p class="kicker">${page.label} · Colombia</p>
         <h2 id="rda-title">${page.heading}</h2>
         <p class="lead">${page.intro}</p>
         <div class="actions"><a class="action" href="${page.file}" aria-label="Ver más sobre los datos para el RDA">Ver más</a></div>
       </div>
-      ${diagram}
+      ${homeRdaCard(block)}
     </div>
   </section>`;
   const styles = read('pages.css');
-  const sheet = between(styles, '.sheet {', '.switch {') + between(styles, '.line {', '.note {') +
+  const sheet = between(styles, '.sheet {', '.appointments {') +
     between(styles, '.counts {', '.appointments .next-visit');
   return home.replace('<!-- inicio de RDA -->', section)
     .replace('<!-- resumen de cobros -->', read('cobros.html'))
     .replace('<!-- recorrido de cobros -->', billingMap())
     .replace('/* estilos del resumen de cobros */', '.billing { ' + sheet + ' }')
-    .replace('/* estilos de visita RDA */', '#datos-rda, .billing { ' + read('tours.css') + ' }')
+    .replace('/* estilos del gráfico de cobros */', '#finanzas { ' + read('tours.css') + ' }')
     .replace('/* iniciar visita RDA */', `
             const rda = document.querySelector('#datos-rda figure');
             const map = rda.querySelector('.cycle-map');

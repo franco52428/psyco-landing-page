@@ -107,6 +107,12 @@
   .clinical-network > svg { overflow: visible; margin-bottom: 1.25rem; }
   .clinical-network > svg > text:last-child { font-size: 19px; transform: translate(-10px, 18px); }
 }
+@media (min-width:1200px) and (max-height:755px) {
+  #contenido > .hero { padding-block:.55rem; }
+  .feature .clinical-network > svg { max-height:510px; }
+  .feature .clinical-network .cycle-map { padding-block:.45rem; }
+  .feature .team-cycle .cycle-map { row-gap:13px; }
+}
 @media (max-height: 520px) {
   .feature .cycle-guide:not(.is-lateral) { position: relative; top: auto; }
 }

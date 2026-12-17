@@ -22,7 +22,7 @@ const fields = {
   identificacion: ['documento', 'nombres', 'fecha de nacimiento', 'contacto'],
   demografia: ['lugar de nacimiento', 'residencia', 'caracterización', 'aseguramiento'],
   antecedentes: ['problemas de salud', 'medicamentos', 'familiares'],
-  notas: ['participante', 'sesión', 'Lorena', 'Ana', 'hallazgos'],
+  notas: ['participante', 'sesión', 'detalle de la atención', 'por separado', 'hallazgos'],
   diagnosticos: ['principal', 'relacionados', 'código', 'factores de riesgo', 'intolerancia', 'estado', 'fecha de inicio'],
   ordenes: ['incapacidad', 'periodo', 'días', 'medicamento', 'dosis', 'vía', 'duración', 'procedimiento ordenado'],
 };
@@ -79,7 +79,24 @@ function checkHome(home, catalog) {
   for (const id of ['cita', 'preparacion', 'atencion', 'paso-cobro', 'seguimiento']) {
     assert.ok(sections.pacientes.includes('aria-controls="' + id + '"') &&
       sections.pacientes.includes('<article id="' + id + '">'), 'Falta la etapa ' + id);
+    const step = sections.pacientes.split('<article id="' + id + '">')[1].split('</article>')[0];
+    assert.ok(step.includes('class="tour-canvas"') && step.includes('aria-haspopup="dialog"') &&
+      step.includes('<a href='), 'Falta la vista ampliable o la guía de ' + id);
   }
+  for (const [id, label] of [['preparacion', 'Plan terapéutico'], ['atencion', 'Ficha clínica']]) {
+    const step = sections.pacientes.split('<article id="' + id + '">')[1].split('</article>')[0];
+    assert.ok(step.includes('aria-label="Ampliar ' + label + '"') &&
+      step.includes('</svg>' + label + '</div>'), 'Vista incorrecta en ' + id);
+  }
+  const billingStep = sections.pacientes.split('<article id="paso-cobro">')[1].split('</article>')[0];
+  for (const view of ['Al agendar', 'Registrar pago', 'Paquetes', 'Plan de pagos', 'Link de pago', 'Finanzas']) {
+    assert.ok(billingStep.includes('data-view="' + view + '"'), 'Falta la vista de cobro ' + view);
+  }
+  for (const label of ['Cobro independiente', 'Asociar paquete', 'Cita gratis', 'Decidir después',
+    'Registrar pago recibido', 'Paquetes de sesiones', 'sesiones utilizadas', 'disponibles', 'Saldo pendiente']) {
+    assert.ok(billingStep.includes(label), 'Falta el detalle de cobro ' + label);
+  }
+  assert.equal((billingStep.match(/data-caption/g) || []).length, 6, 'Cada vista de cobro requiere un texto');
   assert.equal((sections.seguridad.match(/<h2\b/g) || []).length, 1, 'Seguridad conserva un único título');
   assert.equal((sections.seguridad.match(/class="security-list"/g) || []).length, 1, 'Una lista de seguridad');
   const location = { historia: 'preguntas', agenda: 'preguntas', centros: 'centros', cobros: 'finanzas', rda: 'datos-rda' };
@@ -91,6 +108,9 @@ function checkHome(home, catalog) {
   const [copy, carousel] = sections.finanzas.split('<div class="billing"');
   assert.ok(copy.includes('class="action" href="cobros-para-psicologos.html"') &&
     carousel && !carousel.includes('>Ver más</a>'), 'Botón de cobros junto al texto');
+  assert.ok(!carousel.includes('aria-haspopup="dialog"') && !carousel.includes('Ampliar') &&
+    carousel.includes('class="billing-nav"') &&
+    carousel.split('class="billing-slide"').length === 3, 'Carrusel de pagos con dos vistas y flechas, sin ampliación');
   expectText(sections.finanzas, ['3 de 5', 'Wompi · PSE', 'Saldo de $250.000'], 'Carrusel');
   assert.ok(!sections.finanzas.includes('href="#planes"'), 'Cobros debe quedar sin enlace a planes');
   for (const [id, marker] of Object.entries({
@@ -100,6 +120,8 @@ function checkHome(home, catalog) {
   assert.equal((sections.planes.match(/class="pricing-card\b/g) || []).length, 2, 'Ambos planes a la vista');
   assert.ok(!sections.inicio.includes('href="#procesos"') && sections.inicio.includes('class="action secondary" href="#centros"'));
   assert.ok(sections['datos-rda'].includes('class="cycle-map topic-map"'), 'Falta el gráfico de RDA');
+  assert.ok(sections['datos-rda'].includes('class="clinical-network team-cycle"') &&
+    sections['datos-rda'].includes('aria-controls="rda-guide"'), 'RDA comparte la tarjeta de Equipos');
   const team = main.match(/<summary>¿Qué puede gestionar el equipo[?]<\/summary>([\s\S]*?)<\/details>/)?.[1];
   assert.ok(team, 'Falta la pregunta de equipo');
   expectText(team, ['Una agenda para todo el equipo', 'Accesos según cada función', 'Pacientes y pagos del equipo', 'Claridad sobre usuarios y licencias'], 'Equipo');
@@ -129,13 +151,14 @@ export function checkCoverage(pages, review) {
     assert.ok(detail, file + ' · falta la explicación');
     const intro = main.match(/<div class="intro">([\s\S]*?)<div class="actions">/)?.[1];
     assert.ok(intro, file + ' · falta la introducción');
-    expectText(intro + detail, required[example], file);
+    const explanation = example === 'historia' ? detail : detail.replace(/<div class="story-frame">[\s\S]*?<\/article>/g, '');
+    expectText(intro + explanation, required[example], file);
     if (example === 'historia') {
       const record = detail.match(/id="expediente"[^>]*>([\s\S]*?)<\/section>/)?.[1];
       assert.ok(record, 'Falta el expediente de historia clínica');
-      expectText(record, ['Generar historia', 'PDF', 'contraseña', 'procesos', 'solicitante',
+      expectText(record, ['menú del paciente', 'Generar historia', 'PDF', 'contraseña', 'procesos', 'solicitante',
         'historia completa', 'resumen para tercero autorizado', 'autorización', 'aprobación',
-        'consultar, generar y descargar', 'Ver trazabilidad', 'descargas', 'tú haces el envío'], 'Expediente');
+        'Terminado', 'Descargar', 'Revisa la copia', 'tú haces el envío'], 'Expediente');
     }
     const fallback = main.match(/<summary>Leer el recorrido<\/summary><ol>(.*?)<\/ol>/s)?.[1];
     assert.equal(fallback, Object.values(tours[example].steps).map(s => '<li>' + s + '</li>').join(''), file + ' · versión sin JS');

@@ -1,5 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { transformSync } from 'esbuild';
+import { publicLinks } from './public-links.mjs';
 import { renderPages } from './pages.mjs';
 import { checkCoverage } from './coverage.mjs';
 
@@ -47,13 +48,13 @@ const pages = {
 };
 const compiled = {};
 for (const [file, source] of Object.entries(pages)) {
-  compiled[file] = publicPage(file, source);
+  compiled[file] = publicPage(file, publicLinks(file, source, review));
 }
 checkCoverage(compiled, review);
 mkdirSync(output, { recursive: true });
 for (const [file, html] of Object.entries(compiled)) {
   writeFileSync(output + '/' + file, html);
 }
-for (const asset of ['favicon.ico', 'robots.txt', 'sitemap.xml']) {
+for (const asset of ['favicon.ico', 'robots.txt', 'sitemap.xml', 'verdme-social.png', 'acciones.json']) {
   copyFileSync(asset, output + '/' + asset);
 }
