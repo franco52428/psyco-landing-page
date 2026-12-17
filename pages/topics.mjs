@@ -1,5 +1,4 @@
 const signup = 'https://app.verdme.com/signup';
-const victoria = 'mailto:victoria@verdme.com';
 const whatsapp = message => 'https://wa.me/573156269673?text=' + encodeURIComponent(message);
 
 export const topics = [
@@ -11,13 +10,13 @@ export const topics = [
     title: 'Historia clínica digital para psicólogos en Colombia | Verdme',
     description: 'Organiza notas y sesiones por proceso en Verdme. Genera la historia clínica en PDF o un resumen para un tercero autorizado según tus permisos.',
     heading: 'Historia clínica para psicólogos, organizada por proceso',
-    intro: 'El viernes, Lorena tuvo una sesión familiar con su hija Ana. Hoy viene a su consulta individual. Abre el proceso individual para revisar sus notas. Desde el menú del paciente puedes <a href="#expediente">generar el expediente en PDF</a> según tus permisos.',
+    intro: 'En Verdme, una persona puede participar en un proceso individual y en otro familiar. Elige el proceso para consultar sus notas y su plan terapéutico. Desde el menú del paciente puedes <a href="#expediente">generar el expediente en PDF</a> según tus permisos.',
     action: 'Crear mi cuenta',
     target: signup,
     more: 'Ver cómo se organiza',
     section: 'Seguimiento clínico',
     subtitle: 'Una persona puede participar en varios procesos',
-    context: 'Lorena participa en tres procesos con Daniel. Tiene sesiones individuales, comparte las familiares con Ana y asiste a un grupo con compañeros de su empresa. Cada proceso conserva sus participantes, sesiones, notas y plan terapéutico.',
+    context: 'Lorena participa en tres procesos con Daniel. Tiene sesiones individuales, comparte las familiares con su hija Ana y asiste a un grupo con compañeros de su empresa. Cada proceso conserva sus participantes, sesiones, notas y plan terapéutico.',
     followUp: 'Compara el proceso individual y el familiar. Antes de <a href="agenda-para-psicologos.html">programar la próxima cita</a>, revisa la última sesión y ajusta los objetivos y las intervenciones según los avances.',
     questions: [
       ['¿Dónde retomo el trabajo de la sesión anterior?', 'En la ficha del paciente, elige el proceso y abre Sesiones. Revisa la fecha de la última atención, si tiene nota y si ya hay otra cita programada. En el plan terapéutico puedes consultar los objetivos de ese proceso.'],
@@ -35,7 +34,7 @@ export const topics = [
     title: 'Agenda digital para psicólogos en Colombia | Verdme',
     description: 'Programa las sesiones de tu consulta en Verdme. Elige el proceso clínico, ajusta el horario y revisa qué procesos siguen sin próxima cita.',
     heading: 'Agenda para psicólogos con cada cita en su proceso',
-    intro: 'Organiza las citas de cada proceso clínico, revisa quién participa en cada sesión y detecta qué procesos siguen sin próxima cita.',
+    intro: 'En la agenda de Verdme puedes organizar las citas por proceso clínico y revisar quién participa en cada sesión. También puedes ver qué procesos siguen sin próxima cita.',
     action: 'Organizar mi agenda',
     target: signup,
     more: 'Ver opciones de cita',
@@ -59,7 +58,7 @@ export const topics = [
     title: 'Software para centros de psicología en Colombia | Verdme',
     description: 'Explora cómo organizar la agenda de un centro de atención psicológica y asignar permisos de citas y pagos a recepción sin darle acceso general a historias clínicas.',
     heading: 'Software para centros de atención psicológica',
-    intro: 'Los permisos que configuras para cada rol determinan qué puede ver y hacer cada persona. Por ejemplo, puedes permitir que recepción agende citas y registre pagos sin darle acceso general a las historias clínicas.',
+    intro: 'En Verdme, los permisos que configuras para cada rol determinan qué puede ver y hacer cada persona. Por ejemplo, puedes permitir que recepción agende citas y registre pagos sin darle acceso general a las historias clínicas.',
     action: 'Pedir una demostración',
     target: whatsapp('Hola, quiero una demostración de la agenda y los permisos de Verdme para mi equipo.'),
     more: 'Conocer los permisos',
@@ -71,11 +70,11 @@ export const topics = [
       ['¿Qué pasa si dos profesionales atienden a la misma persona?', 'Laura atiende a Lorena y Ana en un proceso familiar. Andrés atiende a Lorena en un proceso individual. Cada profesional revisa el plan y registra las notas de su proceso. Atender a Lorena en uno no da acceso automático al otro. Los permisos para consultar, generar y descargar el <a href="historia-clinica-para-psicologos.html#expediente">expediente en PDF</a> se configuran por separado.'],
       ['¿Quién coordina las citas y los pagos?', 'En este ejemplo, Camila busca por nombre o documento, registra pacientes y programa la próxima cita en la agenda compartida. Mateo consulta los saldos autorizados y registra pagos antes o después de la atención. Tu centro puede asignar ambas tareas a recepción sin darle acceso a las notas clínicas.'],
       ['¿Puedo vincular a otro profesional?', 'Con los permisos de administración puedes consultar las licencias contratadas, en uso y disponibles. Para activar a un profesional necesitas una licencia disponible. Desactivarlo libera una licencia. Los permisos de su rol determinan qué información puede consultar o editar.'],
-      ['¿Cómo solicito una cotización?', 'El <a href="index.html#planes">plan Equipos</a> incluye Basic para cada psicólogo, agenda compartida, cobros y pagos centralizados y permisos configurables. Cuéntale a Victoria cuántos profesionales hay en tu centro y cómo distribuyen las tareas para preparar una cotización a medida.'],
+      ['¿Cómo solicito una cotización?', 'El <a href="index.html#planes">plan Equipos</a> incluye Basic para cada psicólogo, agenda compartida, cobros y pagos centralizados y permisos configurables. Cuéntanos por WhatsApp cuántos profesionales hay en tu centro y cómo distribuyen las tareas para preparar una cotización a medida.'],
     ],
     closing: 'Conversemos sobre la forma de trabajar de tu equipo',
-    secondary: victoria,
-    caption: 'Escribir a Victoria',
+    secondary: whatsapp('Hola, quiero cotizar Verdme para mi equipo.'),
+    caption: 'Cotizar para mi equipo',
   },
   {
     file: 'cobros-para-psicologos.html',
@@ -109,8 +108,8 @@ export const topics = [
     description: 'Conoce los datos del paciente y de la consulta externa que puedes registrar en Verdme para el Resumen Digital de Atención (RDA) y los límites de esta función.',
     heading: 'Resumen Digital de Atención (RDA) para psicólogos',
     intro: 'En Verdme puedes registrar datos para el RDA de Paciente y el de Consulta Externa. La ficha reúne los datos de la persona. En la sesión, documentas la atención de cada participante según tu criterio y tus permisos.',
-    action: 'Consultar con Victoria',
-    target: victoria + '?subject=Consulta%20sobre%20datos%20para%20el%20RDA',
+    action: 'Consultar por WhatsApp',
+    target: whatsapp('Hola, quiero conocer el alcance de la captura de datos para el RDA en Verdme.'),
     more: 'Explorar los datos',
     section: 'Registro de información',
     subtitle: 'RDA de paciente',
@@ -121,7 +120,5 @@ export const topics = [
       ['¿Qué puedo revisar después de la sesión?', 'Los registros clínicos estructurados conservan un historial de revisiones. Este historial se limita a esos registros y no reproduce cada cambio de texto de las notas.'],
     ],
     closing: 'Aclara tus dudas sobre el registro en Verdme',
-    secondary: whatsapp('Hola, quiero conocer el alcance de la captura de datos para el RDA en Verdme.'),
-    caption: 'Consultar por WhatsApp',
   },
 ];

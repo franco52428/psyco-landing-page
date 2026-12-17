@@ -30,6 +30,12 @@ function sharedLayout(home) {
   return { style, nav, footer, block };
 }
 
+export const guide = {
+  file: 'como-elegir-software-para-psicologos.html',
+  title: 'Cómo elegir software para psicólogos en Colombia | Verdme',
+  description: 'Compara sistemas con siete preguntas y un caso de consulta. Comprueba procesos clínicos, agenda, permisos, paquetes, RDA, copias de historia y costos.',
+};
+
 function metadata(page) {
   const url = domain + page.file;
   const schema = {
@@ -38,6 +44,12 @@ function metadata(page) {
     isPartOf: { '@id': domain + '#sitio' }, about: { '@id': domain + '#software' },
     publisher: { '@id': domain + '#organizacion' },
   };
+  if (page === guide) {
+    schema.mainEntity = {
+      '@type': 'Article', headline: page.title.split(' | ')[0],
+      author: schema.publisher, inLanguage: schema.inLanguage,
+    };
+  }
   return `<title>${page.title}</title>
     <meta name="description" content="${page.description}">
     ${page.draft ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${url}">`}
@@ -55,6 +67,25 @@ function links(pages, active) {
   return pages.filter(page => page !== active).map(page =>
     `<a href="${page.file}">${page.label}<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>`
   ).join('');
+}
+
+function renderGuide(layout) {
+  return `<!doctype html>
+<html lang="es-CO">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    ${metadata(guide)}
+    ${layout.style}${read('elegir.css')}</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+${layout.nav}
+${read('elegir.html')}
+${layout.footer}
+</body>
+</html>`;
 }
 
 function renderPage(layout, page, pages) {
@@ -154,6 +185,7 @@ export function renderPages(source, review) {
   if (home === source) throw new Error('Falta el espacio de Soluciones en la portada');
   const layout = sharedLayout(home);
   return {
+    [guide.file]: renderGuide(layout),
     'index.html': homeExamples(home, layout.block, pages.find(page => page.example === 'rda')),
     ...Object.fromEntries(pages.map(page => [page.file, renderPage(layout, page, pages)])),
   };

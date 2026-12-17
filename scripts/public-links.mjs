@@ -7,6 +7,7 @@ export const sources = {
   'software-para-centros-de-psicologia.html': 'p4',
   'cobros-para-psicologos.html': 'p5',
   'rda-para-psicologos.html': 'p6',
+  'como-elegir-software-para-psicologos.html': 'p7',
 };
 
 const social = `<meta property="og:image" content="https://verdme.com/verdme-social.png">
@@ -23,8 +24,7 @@ function markLink(tag, href, source) {
     const query = '?utm_source=verdme&amp;utm_medium=web&amp;utm_campaign=registro&amp;utm_content=' + source;
     return tag.replace(href, href + query).replace(/^<a\s+/, '<a data-action="registro" ');
   }
-  if (href.startsWith('mailto:victoria@verdme.com')) return tag.replace(/^<a\s+/, '<a data-action="correo" ');
-  if (href.startsWith('https://wa.me/') && !/ayuda|soporte|Didier/i.test(href)) {
+  if (href.startsWith('https://wa.me/573156269673?') && !/ayuda|soporte/i.test(href)) {
     return tag.replace(/^<a\s+/, '<a data-action="whatsapp" ');
   }
   return tag;
@@ -35,7 +35,7 @@ function countClicks(source) {
   if (location.origin !== 'https://verdme.com' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
   document.addEventListener('click', event => {
     const action = event.target.closest('a[data-action]')?.dataset.action;
-    if (!event.isTrusted || !['registro', 'whatsapp', 'correo'].includes(action)) return;
+    if (!event.isTrusted || !['registro', 'whatsapp'].includes(action)) return;
     fetch('/acciones.json?p=' + source + '&a=' + action, {
       mode: 'same-origin', credentials: 'omit', referrerPolicy: 'no-referrer',
       keepalive: true, cache: 'no-store', redirect: 'error',

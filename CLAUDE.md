@@ -47,14 +47,10 @@ Conservar la distinción entre historia clínica, agenda, gestión de pagos y pa
 
 ### Contacto y soporte · 16 de diciembre de 2026
 
-| Motivo | Destino aprobado | Motivo de la decisión |
-|---|---|---|
-| Soporte y ayuda desde `error.html` | Solo WhatsApp corporativo [+57 315 626 9673](https://wa.me/573156269673) | La línea corporativa solo recibe mensajes. |
-| Información general y planes | WhatsApp corporativo o Victoria Sánchez, Ejecutiva Comercial, `victoria@verdme.com` | Permitir una consulta rápida o una conversación comercial directa. |
-| Producto y alianzas | Didier Franco, Founder, `didier@verdme.com` | Separar alianzas y producto de la atención de soporte. |
+**Decisión del 17 de diciembre de 2026.** El único canal público para información, planes, demostraciones, cotizaciones, producto, alianzas y soporte es el [WhatsApp corporativo](https://wa.me/573156269673), solo mensajes. Usar el motivo de consulta en lugar de personas en etiquetas, mensajes, botones y llamadas a la acción. Conservar las acciones de cuenta y legales.
 
 - Usar mensajes iniciales distintos para información, soporte y demostración. El visitante decide si envía. Mantener los mensajes sin datos de pacientes. Los correos genéricos de versiones anteriores dejaron de ser canales de la web.
-- Solo los teléfonos individuales admiten `tel:` y campos de voz en las vCard. No exponer el corporativo como teléfono de voz en HTML, metadatos o JSON-LD. Conservar `format-detection` en contacto para evitar enlaces automáticos de llamada.
+- Conservar nombre, cargo, foto y anclas de los dos perfiles públicos como presentación. Sin enlaces individuales, llamadas, correos, QR de contacto o vCard. Mantener datos privados solo dentro de plantillas data-local-only del original. Conservar format-detection en Contacto. Probar todas las salidas con npm run check.
 - En el pie de la portada conservar «Conoce al equipo» junto a los canales directos. Permite llegar a `contact.html` desde el sitio aunque el visitante no venga de un buscador. Mantener también las acciones de cuenta y los enlaces legales de Basic. Conservar las columnas de marca, Contacto y Verdme, el separador y el copyright, con apilado responsive.
 - Solo Didier y Victoria son públicos. Conservar el perfil de Francisco en la plantilla local. No copiarlo a otros materiales, metadatos, tarjetas o artefactos. Mantener los enlaces de los QR a `/contact.html#didier-franco` y `/contact.html#victoria-sanchez`. Si cambia una ruta, revisar también los QR codificados y enlaces impresos.
 - En `error.html` explicar el problema sin códigos técnicos y ofrecer acceso, regreso a la portada y ayuda por WhatsApp. Conservar `noindex`.
@@ -254,6 +250,11 @@ Todo cambio debe diseñarse y validarse para móvil, tablet y escritorio desde e
 - No usar movimiento continuo ni animaciones que bloqueen la lectura.
 
 ## SEO y metadatos
+
+### Guía de compra y GEO · 17 de diciembre de 2026
+
+Mantener la comparación en `pages/elegir.html` como recurso editorial independiente de las cinco soluciones. Conservar la navegación y el pie compartidos, las siete preguntas con enlaces a sus ejemplos y la separación entre condiciones de suscripción y cobros a pacientes. La guía usa p7. Mantener «Guía de compra» después de Soluciones en escritorio y como acceso separado de las cinco soluciones en la navegación compacta por debajo de 1080 px. En Planes usar un enlace de texto junto al título, sin competir con las acciones de cada plan. Verificar menú de una línea y enlace visible con las pruebas de navegador. Mantener estables los códigos previos. Al añadir otra URL actualizar mapa, navegación, medición, inventario de S3 y controles en `npm run check` y `npm run check:browser`. Verificar en producción con `npm run geo:live`. No equiparar acceso de rastreadores, indexación, citas y clientes. Mantener la medición de referentes en agregados fuera del navegador.
+
 
 ### Páginas especializadas · 16 de diciembre de 2026
 

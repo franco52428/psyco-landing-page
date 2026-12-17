@@ -16,6 +16,15 @@ async function layout(page, file, width, height) {
   await page.evaluate(() => document.fonts.ready);
   await settle(page);
   const label = file + ' · ' + width;
+  const nav = page.locator('.site-nav');
+  if (await nav.count()) {
+    assert.ok((await nav.boundingBox()).height <= 71, label + ' · navegación en dos líneas');
+    const selector = 'a[href="como-elegir-software-para-psicologos.html"]';
+    if (width < 1080) await nav.locator('summary').click();
+    assert.equal(await nav.locator(selector + ':visible').count(), 1, label + ' · guía en menú');
+    if (width < 1080) await nav.locator('summary').click();
+    if (file === 'index.html') assert.ok(await page.locator('#planes ' + selector).isVisible());
+  }
   const sizes = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - innerWidth,
     tall: [...document.querySelectorAll('#contenido > :is(header,section)')]
@@ -137,7 +146,7 @@ async function measurement() {
     assert.deepEqual(hits.pop(), ['?p=' + source + '&a=' + action, undefined]);
   }
   assert.equal(hits.length, 0);
-  console.log('Atribución de las siete páginas verificada con solicitudes interceptadas.');
+  console.log('Atribución de las ocho páginas verificada con solicitudes interceptadas.');
   await page.close();
 }
 
@@ -145,7 +154,7 @@ try {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   page.setDefaultTimeout(4000);
   page.on('pageerror', e => errors.push(e.message));
-  for (const [w, h] of [[320,640],[360,740],[390,844],[768,1024],[920,900],[921,900],[1024,768],[1280,720],[1366,768]]) {
+  for (const [w, h] of [[320,640],[360,740],[390,844],[768,1024],[920,900],[921,900],[1024,768],[1080,768],[1120,768],[1280,720],[1366,768],[1440,900]]) {
     let views = 0;
     for (const file of files) {
       await layout(page, file, w, h);
@@ -160,7 +169,8 @@ try {
   for (const file of files) {
     await offline.goto(pathToFileURL('dist/' + file).href);
     assert.equal(await offline.locator('.cycle-play:visible, .practice-chips:visible, .clinical-network .node:visible:not([inert] *):is(button,[role=button])').count(), 0, file);
-    if (file.includes('-')) assert.ok(await offline.locator('.clinical-network summary').isVisible());
+    if (file.startsWith('como-elegir-')) assert.equal(await offline.locator('.comparison li').count(), 7);
+    else if (file.includes('-')) assert.ok(await offline.locator('.clinical-network summary').isVisible());
   }
   await offline.close();
   assert.deepEqual(errors, []);

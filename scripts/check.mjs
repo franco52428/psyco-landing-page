@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { guide } from './pages.mjs';
 import { topics } from '../pages/topics.mjs';
 import { tours } from '../pages/tours.mjs';
 import { checkCoverage } from './coverage.mjs';
@@ -7,7 +8,7 @@ import { checkCoverage } from './coverage.mjs';
 const read = file => readFileSync('dist/' + file, 'utf8');
 const domain = 'https://verdme.com/';
 const files = topics.filter(page => !page.draft).map(page => page.file);
-const html = ['index.html', 'contact.html', 'error.html', ...files];
+const html = ['index.html', 'contact.html', 'error.html', guide.file, ...files];
 const assets = ['favicon.ico', 'robots.txt', 'sitemap.xml', 'verdme-social.png', 'acciones.json'];
 assert.deepEqual(readdirSync('dist').sort(), [...assets, ...html].sort());
 checkCoverage(Object.fromEntries(html.map(file => [file, read(file)])), false);
@@ -16,7 +17,7 @@ assert.equal(socialImage.readUInt32BE(16), 1200);
 assert.equal(socialImage.readUInt32BE(20), 630);
 assert.deepEqual(JSON.parse(read('acciones.json')), {});
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-assert.deepEqual(sitemap.sort(), [domain, ...['contact.html', ...files].map(file => domain + file)].sort());
+assert.deepEqual(sitemap.sort(), [domain, ...['contact.html', guide.file, ...files].map(file => domain + file)].sort());
 
 for (const file of html) {
   const page = read(file);
@@ -42,6 +43,7 @@ for (const file of html) {
       file + ' · falta la descripción de una solución');
     assert.doesNotMatch(nav, /En la portada|href="(?:index\.html)?#(?:procesos|centros|pacientes|finanzas|datos-rda)"/i);
   }
+  if (file !== 'error.html') checkIdentity(file, page);
   if (!files.includes(file)) continue;
   const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length, file + ' · identificadores duplicados');
@@ -85,6 +87,40 @@ for (const file of html) {
 }
 function schemas(page) {
   return [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+}
+function checkIdentity(file, page) {
+  const url = domain + (file === 'index.html' ? '' : file);
+  assert.deepEqual([...page.matchAll(/rel="canonical" href="([^"]+)"/g)].map(m => m[1]), [url], file);
+  assert.doesNotMatch(page, /<meta[^>]+noindex/i);
+  const blocks = schemas(page);
+  const org = domain + '#organizacion';
+  const software = domain + '#software';
+  const site = domain + '#sitio';
+  if (file === 'index.html') {
+    assert.deepEqual(blocks.map(b => b['@id']), [org, site, software]);
+    const [, website, app] = blocks;
+    assert.equal(website.about['@id'], software);
+    assert.equal(website.publisher['@id'], org);
+    assert.equal(app.publisher['@id'], org);
+    assert.equal(app.offers.url, domain + '#planes');
+    const price = Number(app.offers.price).toLocaleString('es-CO');
+    assert.ok(page.includes('$' + price + '</strong><span>' + app.offers.priceCurrency + ' / mes'));
+    assert.ok(page.includes('href="' + guide.file + '"'));
+    return;
+  }
+  const [node] = blocks;
+  const contact = file === 'contact.html';
+  assert.equal(node['@type'], contact ? 'ContactPage' : 'WebPage');
+  assert.equal(node.url, url);
+  assert.equal(node.about['@id'], contact ? org : software);
+  assert.equal(node.isPartOf['@id'], site);
+  assert.equal(node.publisher['@id'], org);
+  if (file === guide.file) {
+    assert.equal(node.mainEntity.author['@id'], org);
+    const article = page.split('<article class="shell comparison"')[1].split('</article>')[0];
+    for (const target of files) assert.ok(article.includes('href="' + target), target);
+    assert.equal((article.match(/<li>/g) || []).length, 7);
+  }
 }
 const home = read('index.html');
 for (const type of ['Organization', 'WebSite', 'SoftwareApplication']) {

@@ -67,6 +67,7 @@
     "offers": {
         "@type": "Offer",
         "name": "Verdme Basic",
+        "url": "https://verdme.com/#planes",
         "description": "Suscripción mensual para psicólogos independientes.",
         "price": "99000",
         "priceCurrency": "COP"
@@ -277,15 +278,15 @@
         .nav-group .menu-link:is(:hover,:focus-visible) span { text-decoration: underline; }
         .nav-shortcuts, .nav-support { border-top: 1px solid var(--line-soft); margin-top: .4rem; padding-top: .4rem; }
         .menu-link { display: flex; justify-content: flex-start; border-radius: 6px; padding: .55rem .8rem; }
-        @container (width > 920px) {
+        @container (width >= 1080px) {
             .nav-mobile-panel { left: -.8rem; right: auto; }
             .nav-shortcuts, .menu-link.has-desktop-shortcut { display: none; }
         }
-        @container (920px < width < 1024px) {
+        @container (1080px <= width < 1120px) {
             .nav-shell { gap: .8rem; }
-            .account-link { padding-left: .8rem; }
+            .nav-shell .account-link { padding-left: .8rem; }
         }
-        @container (width <= 920px) {
+        @container (width < 1080px) {
             .desktop-link { display: none; }
             .nav-mobile { position: static; }
             .nav-mobile-panel { right: var(--gutter); }
@@ -624,10 +625,11 @@
             background:var(--app-background);
         }
         .pricing-shell { width:min(100%,1080px); margin:0 auto; }
-        .pricing-heading { max-width:730px; margin:0 0 1.75rem; }
+        .pricing-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.55rem 1.5rem; margin:0 0 1.75rem; }
         .pricing-heading .section-kicker { margin-bottom:.75rem; }
         .pricing-heading h2 { margin:0; color:var(--ink-900); font-size:clamp(1.85rem,3vw,2.35rem); font-weight:600; letter-spacing:-.035em; line-height:1.12; }
-        .pricing-heading > p:last-child { margin:.75rem 0 0; color:var(--ink-700); font-size:1rem; line-height:1.6; }
+        .pricing-heading p { margin:0; color:var(--ink-700); font-size:.95rem; }
+        .pricing-heading a { color:var(--sage-900); font-weight:500; text-decoration:underline; text-underline-offset:.22em; }
         .pricing-plans { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:20px; }
         .pricing-card {
             --plan-surface:var(--surface);
@@ -1806,6 +1808,7 @@ body:has(.tour-dialog[open]) .tour-pager .billing-nav { visibility:hidden; }
                     <!-- enlaces de soluciones -->
                 </div>
                 <div class="nav-shortcuts">
+                    <a class="menu-link" href="como-elegir-software-para-psicologos.html">Guía de compra</a>
                     <a class="menu-link" href="#seguridad">Seguridad</a>
                     <a class="menu-link" href="#planes">Planes</a>
                     <a class="menu-link" href="#preguntas">Preguntas frecuentes</a>
@@ -1814,14 +1817,15 @@ body:has(.tour-dialog[open]) .tour-pager .billing-nav { visibility:hidden; }
                     <a class="menu-link has-desktop-shortcut" href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a>
                     <a
                         class="menu-link"
-                        href="https://wa.me/573156269673?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20para%20conocer%20Verdme%20y%20resolver%20algunas%20dudas."
+                        href="https://wa.me/573156269673?text=Hola%2C%20quiero%20conocer%20Verdme%20y%20resolver%20algunas%20dudas."
                         target="_blank"
                         rel="noopener noreferrer"
-                        >Hablar con un asesor</a
+                        >Consultar por WhatsApp</a
                     >
                 </div>
             </div>
         </details>
+        <a class="desktop-link" href="como-elegir-software-para-psicologos.html">Guía de compra</a>
         <a class="desktop-link" href="#seguridad">Seguridad</a>
         <a class="desktop-link" href="#planes">Planes</a>
         <a class="desktop-link" href="#preguntas">Preguntas frecuentes</a>
@@ -2501,6 +2505,7 @@ body:has(.tour-dialog[open]) .tour-pager .billing-nav { visibility:hidden; }
         <div class="pricing-shell">
             <div class="pricing-heading">
                 <h2 id="pricing-title">Elige cómo empezar.</h2>
+                <p>¿Estás comparando opciones? <a href="como-elegir-software-para-psicologos.html">Conoce qué evaluar antes de elegir un software.</a></p>
             </div>
 
             <nav class="section-jumps" aria-label="Ir al plan">
@@ -2827,13 +2832,14 @@ SOFTWARE.
                     <ul>
                         <li><a href="contact.html">Conoce al equipo</a></li>
                         <li><a href="https://wa.me/573156269673?text=Hola%2C%20quisiera%20informaci%C3%B3n%20general%20sobre%20Verdme." target="_blank" rel="noopener noreferrer">Información por WhatsApp</a></li>
-                        <li><a href="https://wa.me/573116436966?text=Hola%20Victoria%2C%20me%20gustar%C3%ADa%20conocer%20Verdme%20y%20resolver%20algunas%20dudas%20sobre%20los%20planes." target="_blank" rel="noopener noreferrer">Consultar planes con Victoria</a></li>
+                        <li><a href="https://wa.me/573156269673?text=Hola%2C%20quiero%20consultar%20los%20planes%20de%20Verdme." target="_blank" rel="noopener noreferrer">Consultar planes</a></li>
                         <li><a href="https://wa.me/573156269673?text=Hola%2C%20soy%20usuario%20de%20Verdme%20y%20necesito%20ayuda%20con%20la%20plataforma." target="_blank" rel="noopener noreferrer">Soporte por WhatsApp</a></li>
                     </ul>
                 </div>
                 <div>
                     <h2><span class="verdme-wordmark">Verd<span>me</span></span></h2>
                     <ul>
+                        <li><a href="como-elegir-software-para-psicologos.html">Cómo elegir software para psicólogos</a></li>
                         <li><a href="https://app.verdme.com/signup" class="btn-create-account" data-login-link>Crear cuenta</a></li>
                         <li><a href="https://app.verdme.com/login" data-login-link>Iniciar sesión</a></li>
                         <li><a href="https://app.verdme.com/legal/subscriptions/v5/terms">Términos de la suscripción</a></li>

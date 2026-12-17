@@ -15,6 +15,12 @@ Si tu herramienta no lee instrucciones del repositorio, dale este punto de parti
 
 La landing se sirve desde S3 a través de CloudFront y Cloudflare. Cada HTML lleva sus recursos críticos incrustados. Los originales de portada, contacto y error están en la raíz. Las páginas especializadas se editan en [pages/](pages/). Regenerar los archivos de salida antes de utilizarlos.
 
+### Guía de compra y medición GEO · 17 de diciembre de 2026
+
+La [guía editorial](pages/elegir.html) se genera desde [pages.mjs](scripts/pages.mjs) con navegación, metadatos y pie compartidos. Tiene código p7 y se abre desde «Guía de compra» en la navegación compartida, la cabecera de Planes y el pie. En revisión local, abrir [la guía de compra](revision/como-elegir-software-para-psicologos.html). La entrega propone ocho URL indexables y una página de error. Antes de publicar, el [procedimiento externo](../psyco-publicidad/publicidad/configuracion-geo-verdme.html) separa las pruebas locales de los pasos con cuenta.
+
+Después de publicar, ejecutar `npm run geo:live` con Node 22 o posterior y la misma carpeta dist. Compara sin seguir redirecciones la portada, siete páginas, sitemap y robots. Verifica señales de versión, título, encabezados, canónica y JSON-LD. No demuestra la indexación. Para registros W3C disponibles, usar `gzip -dc /ruta/privada/registro.gz | npm run --silent geo:referrals`. Requiere date, cs-method, cs-uri-stem, sc-status y cs-uri-query o cs(Referer). Cuenta GET 200 de páginas por día UTC y origen conocido. Prioriza utm_source frente al referente. Solo resume solicitudes, incluyendo posibles bots o etiquetas falsas. La caché y la política de privacidad pueden ocultar visitas. Nunca unir registros personales ni activar nuevos registros sin revisar costo y retención.
+
 ### Revisar las páginas especializadas · 16 de diciembre de 2026
 
 Ejecutar `npm run review` y abrir [Historia clínica](revision/historia-clinica-para-psicologos.html). El menú y los enlaces de «Explora Verdme» permiten revisar las cinco páginas. **No publicar la carpeta de revisión.** Las cinco páginas, incluida [RDA](dist/rda-para-psicologos.html), se generan en `dist/` con canónica propia y sin `noindex`. El sitemap contiene siete URL con la portada y Contacto.
@@ -44,7 +50,7 @@ Decisiones del 16 de diciembre de 2026 a partir de la [auditoría inicial](../ps
 | La portada carecía de un camino directo al equipo. | Probar «Conoce al equipo» desde el pie, las dos anclas de perfil, las acciones de WhatsApp y el regreso a la portada. |
 | La oferta duplicaba el precio en un objeto que Google rechazó. | Leer el JSON-LD generado. Comparar la oferta mensual de Basic con la tarjeta visible. Mantener Equipos por cotización. Probar la URL publicada en [Resultados enriquecidos](https://search.google.com/test/rich-results). Nunca inventar reseñas para quitar un aviso. |
 | Seis controles del diagrama tenían nombres incompletos. | Mantener los identificadores de textos SVG, su separación y `aria-labelledby`. El título breve de la guía usa `data-guide-title`. Probar Tab, Enter, espacio, Escape y el retorno del foco. |
-| Las fotos de contacto también viajan dentro de las vCard. | Partir del original al cambiar una foto. JPEG de referencia de 288 px de ancho, proporción original y sin metadatos personales. El recorte circular pertenece al CSS. Abrir ambas vCard y revisar foto, nombre, cargo, correo y teléfono personal. |
+| Canal único · 17 de diciembre de 2026 | Verificar que todos los enlaces de atención abran el WhatsApp corporativo con mensaje por motivo, sin nombres personales. Los perfiles conservan solo foto, nombre y cargo. Los datos individuales y el perfil oculto están excluidos de dist y revision. |
 | La minificación ahorra transferencia y las lecturas de tamaños agrupadas evitan recalcular el diseño en cada vista. | Mantener fuentes legibles. El compilador procesa los bloques simples `<style>` y `<script>` y conserva el CSS desde el comentario `/* Checkout ilustrativo aprobado */`. Si cambia la estructura, revisar el compilador. Probar también tras redimensionar las vistas de Pacientes y Finanzas. |
 | Bricolage Grotesque Variable se repetía completa en cada página. | Mantener WOFF2 incrustado, pesos 200–800 y licencia SIL OFL 1.1 en sus metadatos. Para nuevos caracteres, regenerar el subconjunto desde `psyco-web/public/fonts/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2` con FontTools y Brotli. Incluir el español, signos y textos de todas las páginas, también los que genera JavaScript. Verificar los glifos, tildes, ñ, cifras y saltos de línea. |
 
@@ -74,11 +80,11 @@ Probar `dist/index.html` en frío a 1350 × 940 con barra de desplazamiento clá
 
 Usar `npm run build && npm run check && npm run review && npm run check:browser` tras instalar las dependencias con `npm ci`. La prueba de navegador utiliza Chrome instalado, Playwright y axe-core. Revisa nueve anchos, el alto útil de portátil, los pasos en móvil, las leyendas, el acercamiento y los clics simulados. La tarjeta común de 1200 × 630 se genera con `npm run social` cuando cambia la marca. Mantener el PNG generado en la raíz y regenerar la salida. El navegador no necesita descargar esa tarjeta para mostrar la portada.
 
-El paquete contiene 13 objetos. Publicar primero los recursos y las guías, comprobar sus respuestas y después actualizar la portada y el sitemap. Revisar los archivos nuevos con `git status --short` para incluir los originales de páginas, scripts y recursos en la próxima versión. Los informes internos, el ZIP y las carpetas de pruebas quedan fuera del sitio.
+El paquete contiene 14 objetos. Publicar primero los recursos y las guías, comprobar sus respuestas y después actualizar la portada y el sitemap. Revisar los archivos nuevos con `git status --short` para incluir los originales de páginas, scripts y recursos en la próxima versión. Los informes internos, el ZIP y las carpetas de pruebas quedan fuera del sitio.
 
 #### Medición de clics comerciales
 
-Los enlaces de alta añaden un origen fijo de [public-links.mjs](scripts/public-links.mjs). `utm_content` distingue la página de salida. La versión de producción solicita `/acciones.json` al hacer clic en registro, WhatsApp comercial o correo de Victoria. El objeto solo contiene `{}`. Los dos parámetros son un código de página y una acción de una lista cerrada. Se omiten cookies, referente y parámetros recibidos. No se hacen solicitudes de medición en revisión, en local ni con Do Not Track o Global Privacy Control activos.
+Los enlaces de alta añaden un origen fijo de [public-links.mjs](scripts/public-links.mjs). `utm_content` distingue la página de salida. La versión de producción solicita `/acciones.json` al hacer clic en registro o WhatsApp comercial. El objeto solo contiene `{}`. Los dos parámetros son un código de página y una acción de una lista cerrada. Se omiten cookies, referente y parámetros recibidos. No se hacen solicitudes de medición en revisión, en local ni con Do Not Track o Global Privacy Control activos.
 
 Para contar clics hay que disponer de registros de peticiones del CDN. Antes de activar registros adicionales, revisar coste, acceso y retención. Los registros de infraestructura pueden incluir IP y otros datos técnicos. Si Cloudflare sirve `/acciones.json` desde caché, excluir esa ruta de la caché de Cloudflare o usar registros de la capa que recibe al visitante. Comprobar una petición de prueba de extremo a extremo. No confundir el conteo con visitantes únicos, conversaciones enviadas, registros de cuenta o suscripciones.
 
@@ -101,7 +107,7 @@ node --input-type=module <<'JS'
 import { readdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = name => readFileSync('dist/' + name, 'utf8')
-const files = ['acciones.json', 'agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html', 'verdme-social.png']
+const files = ['acciones.json', 'agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'como-elegir-software-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html', 'verdme-social.png']
 assert.deepEqual(readdirSync('dist').sort(), files)
 for (const file of files.filter(name => name.endsWith('.html'))) {
   const page = read(file)
@@ -130,6 +136,7 @@ Entregar los archivos verificados de `dist/` en la raíz de S3. Si se prepara un
 
 | Objeto en S3 | Tipo de contenido | Ruta a invalidar en CloudFront si cambia |
 |---|---|---|
+| `como-elegir-software-para-psicologos.html` | `text/html` | `/como-elegir-software-para-psicologos.html` antes del pie compartido |
 | `index.html` | `text/html` | `/` y `/index.html` |
 | `historia-clinica-para-psicologos.html`, `agenda-para-psicologos.html`, `software-para-centros-de-psicologia.html`, `cobros-para-psicologos.html`, `rda-para-psicologos.html` | `text/html` | La ruta exacta de cada archivo actualizado. Subir los cinco antes de actualizar portada y sitemap. |
 | `contact.html`, `error.html` | `text/html` | `/contact.html`, `/error.html`, según corresponda |
@@ -139,7 +146,7 @@ Entregar los archivos verificados de `dist/` en la raíz de S3. Si se prepara un
 | `robots.txt` | `text/plain` | `/robots.txt` |
 | `sitemap.xml` | `application/xml` o `text/xml` | `/sitemap.xml` |
 
-- Comprobar la respuesta pública y el contenido tras invalidar las rutas afectadas. Si Cloudflare responde `CF-Cache-Status: DYNAMIC`, revisar primero CloudFront y el origen. Si sirve una copia antigua en caché, purgar solo las URL correspondientes. La protección de correo de Cloudflare puede modificar el HTML de contacto. Comparar enlaces, destinatarios y ausencia de datos internos.
+- Comprobar la respuesta pública y el contenido tras invalidar las rutas afectadas. Si Cloudflare responde `CF-Cache-Status: DYNAMIC`, revisar primero CloudFront y el origen. Si sirve una copia antigua en caché, purgar solo las URL correspondientes. Verificar el número de WhatsApp y la ausencia de correos, teléfonos personales y datos internos en el HTML de Contacto.
 - Probar `http://www.verdme.com/contact.html?utm_source=prueba` y su variante HTTPS. Ambas deben devolver 301 hacia `https://verdme.com/contact.html?utm_source=prueba`. El destino debe responder 200. La regla solo cubre `www` y conserva ruta y parámetros. No extenderla a `app.verdme.com`.
 - En Search Console distinguir mapa leído, URL descubierta, último rastreo, canónica elegida e indexación. Verificar que el rastreo sea posterior a la publicación antes de atribuirlo a esta versión. No reenviar repetidamente una solicitud ya en cola.
 - Registrar qué se verificó y qué queda pendiente en el [seguimiento de posicionamiento](../psyco-publicidad/README.md). Si cambia una regla, corregir su fuente y los ejemplos afectados en la misma iteración. Conservar el historial de mediciones.
