@@ -33,7 +33,7 @@ function sharedLayout(home) {
 export const guide = {
   file: 'como-elegir-software-para-psicologos.html',
   title: 'Cómo elegir software para psicólogos en Colombia | Verdme',
-  description: 'Compara sistemas con siete preguntas y un caso de consulta. Comprueba procesos clínicos, agenda, permisos, paquetes, RDA, copias de historia y costos.',
+  description: 'Compara software para psicólogos con 14 preguntas sobre historia clínica, consentimiento, RDA, permisos, recepción de pagos y costos en Colombia.',
 };
 
 function metadata(page) {

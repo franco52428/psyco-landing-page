@@ -169,7 +169,14 @@ try {
   for (const file of files) {
     await offline.goto(pathToFileURL('dist/' + file).href);
     assert.equal(await offline.locator('.cycle-play:visible, .practice-chips:visible, .clinical-network .node:visible:not([inert] *):is(button,[role=button])').count(), 0, file);
-    if (file.startsWith('como-elegir-')) assert.equal(await offline.locator('.comparison li').count(), 7);
+    if (file.startsWith('como-elegir-')) {
+      assert.equal(await offline.locator('.comparison li:visible').count(), 14);
+      for (const link of await offline.locator('.guide-index a').all()) {
+        await link.click();
+        const section = await link.getAttribute('href');
+        assert.equal(await offline.locator(section + ' h3').textContent(), await link.textContent());
+      }
+    }
     else if (file.includes('-')) assert.ok(await offline.locator('.clinical-network summary').isVisible());
   }
   await offline.close();

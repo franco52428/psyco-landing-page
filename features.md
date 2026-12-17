@@ -165,6 +165,12 @@ Evidencia principal:
 
 Regla comercial: describir el dictado como una forma de escribir o capturar notas con la voz. No decir que la aplicación interpreta la sesión, redacta historias clínicas, resume, diagnostica o genera documentación mediante inteligencia artificial.
 
+### Orientación al registrar información · 17 de diciembre de 2026
+
+- En campos de la ficha con ayuda de historia clínica, el ícono de información explica por qué se registra el dato y enlaza la referencia. Por ejemplo, fecha de nacimiento y edad. Las etiquetas HC y RDA pueden combinarse. «RDA si aplica» identifica un dato condicional. Las marcas del RDA por sí solas no implican una cita normativa por campo.
+- Según el caso, Verdme puede sugerir consentimientos y explicar el motivo. Al registrar un tipo, muestra quién lo otorga y permite consultar contenido y referencias, diferenciando texto normativo, interpretación y orientación. Las sugerencias no validan formatos, firmas ni cumplimiento.
+- [Matriz de evidencia y límites de la guía de compra](pages/evidencia.md#guía-de-compra).
+
 ### Consentimientos
 
 - Registro de consentimientos mediante carga de archivo.

@@ -9,36 +9,93 @@
     <aside aria-label="Caso para la demostración">
       <h2>Una prueba para cada proveedor</h2>
       <p>Imagina que una paciente viene el lunes a terapia individual y vuelve el viernes con su familia. Tiene un paquete para las sesiones individuales. En recepción necesitan agendar ambas citas.</p>
-      <p><strong>¿Puedes ver qué sesión se descontó, dónde quedó cada nota y quién tiene acceso?</strong></p>
-      <a href="#comparar">Ir a las siete preguntas</a>
+      <p><strong>¿Quién recibe el pago? ¿Dónde queda cada nota? ¿Cómo sabes qué datos registrar y por qué?</strong></p>
+      <a href="#comparar">Ir a las 14 preguntas</a>
     </aside>
   </header>
   <article class="shell comparison" id="comparar" aria-labelledby="compare-title">
-    <h2 id="compare-title">Siete preguntas para comparar opciones</h2>
+    <h2 id="compare-title">14 preguntas para comparar opciones</h2>
     <p>Anota por cada proveedor si pudiste comprobar la función, si cuesta más o si quedó pendiente. Los ejemplos de Verdme explican cómo hacemos esta prueba en nuestra plataforma.</p>
-    <ol>
-      <li><h3>¿Cómo separo dos procesos de un mismo paciente?</h3>
-      <p>Pide abrir la sesión familiar y luego retomar el plan individual. Comprueba en qué proceso queda la nota de cada encuentro y quiénes aparecen como participantes.</p>
-      <p>En Verdme, cada <a href="historia-clinica-para-psicologos.html">proceso clínico</a> conserva sus sesiones, notas y plan terapéutico. Una persona puede participar en más de uno.</p></li>
-      <li><h3>¿Cómo encuentro a quien quedó sin próxima cita?</h3>
-      <p>Deja agendada solo la cita familiar. Pregunta cómo detectar que el proceso individual sigue pendiente de seguimiento.</p>
-      <p>En Verdme puedes <a href="agenda-para-psicologos.html">consultar los procesos sin próxima cita</a> y programar la sesión en el proceso que corresponde.</p></li>
-      <li><h3>¿Qué ve cada integrante del equipo?</h3>
-      <p>Pide repetir la prueba desde el perfil de recepción y desde el del profesional. Comprueba si recepción puede agendar sin abrir las notas clínicas.</p>
-      <p>En Verdme puedes trabajar en tu consulta independiente y en un centro. El espacio activo y los <a href="software-para-centros-de-psicologia.html">permisos configurados para cada rol</a> determinan el acceso.</p></li>
-      <li><h3>¿Cuántas sesiones quedan y cuánto falta por pagar?</h3>
-      <p>Prueba un paquete de cinco sesiones por $500.000 COP. Tras usar dos y abonar $250.000 deben quedar tres sesiones y $250.000 por pagar. Abona el saldo y revisa que sigan quedando tres.</p>
-      <p>Verdme permite <a href="cobros-para-psicologos.html">gestionar sesiones y cuotas por separado</a>. Para cobrar en línea puedes conectar tu propia cuenta de Wompi y compartir el enlace de pago.</p></li>
-      <li><h3>¿Qué datos de la atención puedo registrar?</h3>
-      <p>Pide distinguir los datos generales del paciente de los hallazgos de la consulta. Si necesitas transmitir información a otro sistema, solicita una demostración específica de ese envío.</p>
-      <p>Verdme permite <a href="rda-para-psicologos.html">registrar datos para el RDA de Paciente y de Consulta Externa</a>. Este alcance describe la captura de información y no acredita transmisión ni aceptación oficial.</p></li>
-      <li><h3>¿Cómo obtengo una copia de la historia clínica?</h3>
-      <p>Pregunta quién puede solicitar, generar y descargar una copia, qué procesos se incluyen y cómo se protege el archivo. Comprueba también qué opciones tendrás al terminar el servicio.</p>
-      <p>En Verdme, un usuario autorizado puede <a href="historia-clinica-para-psicologos.html#expediente">generar el expediente en PDF</a> desde el menú del paciente. Consulta, generación y descarga dependen de los permisos.</p></li>
-      <li><h3>¿Cuánto cuesta operar mi consulta?</h3>
-      <p>Compara por escrito el costo mensual para el mismo número de profesionales, las condiciones de cancelación, el soporte y los cargos de terceros por pagos en línea. Distingue la suscripción del dinero que te pagan los pacientes.</p>
-      <p>Verdme ofrece <a href="index.html#planes">Basic para independientes y Equipos bajo cotización</a>. El canal de <a href="contact.html">soporte es WhatsApp</a>.</p></li>
-    </ol>
+    <nav aria-label="Temas de la guía" class="guide-index">
+      <a href="#consulta">Agenda y equipo</a>
+      <a href="#historia">Historia clínica</a>
+      <a href="#consentimientos">Consentimientos</a>
+      <a href="#rda">Resumen Digital de Atención</a>
+      <a href="#pagos">Cobros y recepción de pagos</a>
+      <a href="#costos">Costo y soporte</a>
+    </nav>
+    <section id="consulta" aria-labelledby="consulta-title">
+      <h3 id="consulta-title">Agenda y equipo</h3>
+      <ol start="1">
+        <li><h4>¿Cómo separo dos procesos de un mismo paciente?</h4>
+        <p>Pide abrir la sesión familiar y luego retomar el plan individual. Comprueba en qué proceso queda la nota de cada encuentro y quiénes aparecen como participantes.</p>
+        <p>En Verdme, cada <a href="historia-clinica-para-psicologos.html">proceso clínico</a> conserva sus sesiones, notas y plan terapéutico. Una persona puede participar en más de uno.</p></li>
+        <li><h4>¿Cómo encuentro a quien quedó sin próxima cita?</h4>
+        <p>Deja agendada solo la cita familiar. Pregunta cómo detectar que el proceso individual sigue pendiente de seguimiento.</p>
+        <p>En Verdme puedes <a href="agenda-para-psicologos.html">consultar los procesos sin próxima cita</a> y programar la sesión en el proceso que corresponde.</p></li>
+        <li><h4>¿Qué ve cada integrante del equipo?</h4>
+        <p>Pide repetir la prueba desde el perfil de recepción y desde el del profesional. Comprueba si recepción puede agendar sin abrir las notas clínicas.</p>
+        <p>En Verdme puedes trabajar en tu consulta independiente y en un centro. El espacio activo y los <a href="software-para-centros-de-psicologia.html">permisos configurados para cada rol</a> determinan el acceso.</p></li>
+      </ol>
+    </section>
+    <section id="historia" aria-labelledby="historia-title">
+      <h3 id="historia-title">Historia clínica</h3>
+      <ol start="4">
+        <li><h4>¿El sistema me explica por qué pide cada dato?</h4>
+        <p>Abre la ficha de ejemplo y busca la fecha de nacimiento. Pide que te muestren para qué se usa ese dato y si puedes consultar la fuente desde el mismo formulario.</p>
+        <p>En Verdme, el ícono de información de este campo explica cómo se obtiene la edad y enlaza al <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/DIJ/Resoluci%C3%B3n_1995_de_1999.pdf#page=3" target="_blank" rel="noopener noreferrer">artículo 9 de la Resolución 1995 de 1999</a>. La marca <strong>HC</strong> identifica campos de la historia clínica.</p></li>
+        <li><h4>¿Cómo retomo el plan de la última sesión?</h4>
+        <p>Vuelve a la consulta individual del lunes. Pide localizar la nota de ese día, revisar el objetivo que estaban trabajando y encontrar el acuerdo para la próxima sesión.</p>
+        <p>En Verdme puedes abrir las sesiones y las notas del proceso elegido. El plan terapéutico reúne los objetivos y el historial de seguimientos que hayas registrado. El acceso depende de los permisos del usuario.</p></li>
+        <li><h4>¿Cómo obtengo una copia de la historia clínica?</h4>
+        <p>Pregunta quién puede solicitar, generar y descargar una copia, qué procesos se incluyen y cómo se protege el archivo. Comprueba también qué opciones tendrás al terminar el servicio.</p>
+        <p>En Verdme, un usuario autorizado puede <a href="historia-clinica-para-psicologos.html#expediente">generar el expediente en PDF</a> desde el menú del paciente. Consulta, generación y descarga dependen de los permisos.</p></li>
+      </ol>
+    </section>
+    <section id="consentimientos" aria-labelledby="consentimientos-title">
+      <h3 id="consentimientos-title">Consentimientos</h3>
+      <ol start="7">
+        <li><h4>¿Cómo sé qué consentimiento revisar en cada caso?</h4>
+        <p>Compara una consulta presencial con una por telesalud. Pide ver si el sistema distingue el consentimiento para la atención de la autorización para tratar datos personales.</p>
+        <p>Según los datos de la ficha, los procesos y los documentos vigentes, Verdme puede sugerir qué consentimiento revisar y explicar el motivo. Por ejemplo, puede sugerir el de telesalud para un proceso con sesiones de telemedicina que aún no esté cubierto.</p></li>
+        <li><h4>¿Puedo consultar qué debe contener el documento y de dónde sale cada indicación?</h4>
+        <p>Al registrar el consentimiento para la atención psicológica, abre <strong>Ver qué debe contener</strong>. Busca quién lo otorga y qué información revisar sobre la intervención y sus posibles riesgos.</p>
+        <p>Verdme muestra referencias como la <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=66205" target="_blank" rel="noopener noreferrer">Ley 1090 de 2006</a>. Distingue lo que dice la norma, lo que se desprende de ella y las pautas de documentos orientadores. Puedes adjuntar el archivo firmado y asociarlo a los procesos correspondientes. La ayuda no sustituye la revisión jurídica de tu formato.</p></li>
+      </ol>
+    </section>
+    <section id="rda" aria-labelledby="rda-title">
+      <h3 id="rda-title">Resumen Digital de Atención</h3>
+      <ol start="9">
+        <li><h4>¿Qué información sirve para la historia clínica y cuál para el RDA?</h4>
+        <p>En Información general, compara el número de documento con los datos de aseguramiento. Pregunta qué significa cada marca, qué información depende del caso y si puedes guardar avances.</p>
+        <p>En Verdme, <strong>RDA · HC</strong> indica que el dato se usa para ambos propósitos. <strong>RDA si aplica</strong> señala un dato que depende del caso. Puedes guardar la ficha y completar información después. Las marcas orientan el registro y no certifican que esté completo.</p></li>
+        <li><h4>¿Qué puedo registrar en la ficha y qué corresponde a la atención?</h4>
+        <p>Pide abrir una consulta familiar y cambiar de participante. Comprueba dónde se documentan los hallazgos de cada persona. Si necesitas enviar información a otro sistema, pide ver el envío y su confirmación.</p>
+        <p>Verdme permite <a href="rda-para-psicologos.html">registrar datos para el RDA de Paciente y de Consulta Externa</a> en la ficha y en la sesión, según tus permisos. Para contrastar el alcance, consulta la <a href="https://www.minsalud.gov.co/ihce/rda/Paginas/inicio.aspx" target="_blank" rel="noopener noreferrer">información de MinSalud sobre el RDA</a>. Guardar los datos no acredita su transmisión ni su aceptación oficial.</p></li>
+      </ol>
+    </section>
+    <section id="pagos" aria-labelledby="pagos-title">
+      <h3 id="pagos-title">Cobros y recepción de pagos</h3>
+      <ol start="11">
+        <li><h4>¿A qué cuenta llega el dinero del paciente?</h4>
+        <p>Pide que te muestren quién figura como comercio, qué medios de pago puede elegir el paciente y dónde consultar las comisiones y los tiempos de abono.</p>
+        <p>Con Verdme conectas tu propia cuenta de Wompi. El pago se procesa en esa cuenta y Verdme no recibe ni custodia el dinero. Los medios disponibles dependen de la configuración del comercio. Consulta con Wompi las condiciones de tu cuenta.</p></li>
+        <li><h4>¿Cómo distingo un enlace enviado de un pago aprobado?</h4>
+        <p>Genera un enlace de ejemplo para una cita y deja el pago pendiente. Pide comparar lo que aparece en Finanzas antes y después de la aprobación. Luego prueba cómo registrar un pago recibido directamente.</p>
+        <p>En Verdme puedes compartir el enlace por WhatsApp. Tú decides cuándo enviarlo. Con la integración configurada, Verdme registra el abono cuando Wompi informa la aprobación. Si recibes el pago por fuera de la pasarela, puedes registrarlo manualmente según tus permisos.</p></li>
+        <li><h4>¿Cuántas sesiones quedan y cuánto falta por pagar?</h4>
+        <p>Prueba un paquete de cinco sesiones por $500.000 COP. Tras usar dos y abonar $250.000 deben quedar tres sesiones y $250.000 por pagar. Abona el saldo y revisa que sigan quedando tres.</p>
+        <p>Verdme permite <a href="cobros-para-psicologos.html">gestionar sesiones y cuotas por separado</a>. Al agendar, puedes elegir si la sesión se cobra por separado, se descuenta de un paquete o se deja sin cobro.</p></li>
+      </ol>
+    </section>
+    <section id="costos" aria-labelledby="costos-title">
+      <h3 id="costos-title">Costo y soporte</h3>
+      <ol start="14">
+        <li><h4>¿Cuánto cuesta operar mi consulta?</h4>
+        <p>Compara por escrito el costo mensual para el mismo número de profesionales, las condiciones de cancelación, el soporte y los cargos de terceros por pagos en línea. Distingue la suscripción del dinero que te pagan los pacientes.</p>
+        <p>Verdme ofrece <a href="index.html#planes">Basic para independientes y Equipos bajo cotización</a>. El canal de <a href="contact.html">soporte es WhatsApp</a>.</p></li>
+      </ol>
+    </section>
   </article>
   <div class="story-closing">
     <h2>¿Qué necesitas comprobar en tu consulta?</h2>

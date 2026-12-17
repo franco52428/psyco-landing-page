@@ -72,3 +72,12 @@ Se sirvió `dist/` sin compresión en `http://127.0.0.1:8834/`. En una ejecució
 | Portada | Móvil | 1,68 s | 0,00033 | 0 ms |
 
 Se probaron los 38 pasos, la lectura sin JavaScript, los controles por teclado, el movimiento reducido y el enlace de la portada a RDA. El resultado corresponde al sitio local. La respuesta del CDN y la indexación de las cinco rutas se comprueban tras publicar.
+
+## Guía de compra
+
+Ampliación del 17 de diciembre de 2026 sobre las tres versiones indicadas al inicio. Contraste de código y catálogo. La comprobación en navegador corresponde a la guía estática.
+
+- **Ficha e historia clínica.** [Correspondencia entre campos y requisitos](../../psyco-web/components/patient-detail/patient-hc-requirements.ts), [etiqueta de campo](../../psyco-web/components/ui/psyco-field-label.tsx), [ayuda con citas](../../psyco-web/components/ui/psyco-legal-info.tsx) y [catálogo](../../psyco-web/lib/legal-norms/legal-norms.json). La ayuda de patient.birthDate cita el artículo 9 de la Resolución 1995 de 1999. Ver la sección 1 de esta matriz para el acceso y el PDF.
+- **RDA.** [Campos demográficos](../../psyco-web/components/patient-detail/patient-demographic-fields.tsx) y [composición de las marcas](../../psyco-web/lib/legal-norms/legal-norm-catalog.ts). Distinguir los indicadores de captura de la orientación de HC. El enlace a MinSalud en la guía es una referencia editorial, sin atribuir una norma por cada campo del RDA. Ver sección 5 para la API.
+- **Consentimientos.** [Formulario](../../psyco-web/components/consent/register-consent-form.tsx), [ayuda por tipo](../../psyco-web/components/consent/consent-requirement-card.tsx), [elementos y referencias](../../psyco-web/lib/legal-norms/consent-requirements.json) y [política de sugerencias](../../psyco-api/src/consent/use-cases/consent-suggestions/consent-suggestions.policy.ts). CI_ATENCION identifica referencias de la Ley 1090 de 2006. La sugerencia CI_TELESALUD depende de sesiones de telemedicina y cobertura registrada. El [contexto del producto](../../psyco-normatividad-legal/PROJECT_CONTEXT.md) delimita la responsabilidad del profesional. No se promete revisión jurídica ni firma por la plataforma.
+- **Cobros.** Sección 4 de la matriz. La prueba de compra separa cuenta del comercio, envío de enlace, confirmación del proveedor, registro manual y consumo de sesiones. No se atribuyen plazos ni tarifas a la pasarela.

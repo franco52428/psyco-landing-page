@@ -2,17 +2,22 @@
 .decision { display: grid; gap: clamp(2rem,5vw,5rem); align-items: center; }
 .decision aside { padding: clamp(1.4rem,3vw,2.4rem); border-radius: 1.5rem; background: var(--surface); border: 1px solid var(--line-soft); }
 .decision .byline { font-size: .92rem; color: var(--sage-700); margin-top: 1.5rem; }
-.decision aside h2, .comparison h3 { color: var(--sage-900); font-size: 1.45rem; line-height: 1.2; letter-spacing: -.035em; }
+.decision aside h2, .comparison h4 { color: var(--sage-900); font-size: 1.45rem; line-height: 1.2; letter-spacing: -.035em; }
 .decision aside p, .comparison p { margin: .8rem 0; line-height: 1.6; color: var(--sage-700); font-size: 1.08rem; max-width: 69ch; }
 .decision aside a, .comparison a { color: var(--sage-900); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
 .comparison { padding-bottom: 3rem; scroll-margin-top: 6rem; }
-.comparison ol { margin-top: 2rem; list-style: decimal-leading-zero; padding-inline-start: 2.2rem; }
+.guide-index { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 1.25rem 0; }
+.guide-index a { display: inline-flex; align-items: center; min-height: 44px; }
+.comparison section { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+.comparison h3 { color: var(--sage-900); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; letter-spacing: -.035em; }
+.comparison h4 { font-weight: 600; }
+.comparison ol { margin-top: 1rem; list-style: decimal-leading-zero; padding-inline-start: 2.6rem; }
 .comparison li { border-top: 1px solid var(--line-strong); padding: 1.75rem 0 1.25rem .6rem; }
 .comparison li::marker { color: var(--sage-700); font-weight: 600; }
 @media(min-width: 921px) {
   #contenido > header.decision { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); padding-block: 2rem; }
   .comparison li { display: list-item; }
-  .comparison li h3 { float:left; width: 32%; }
+  .comparison li h4 { float:left; width: 32%; }
   .comparison li p { margin-left: 38%; }
   .comparison li p:first-of-type { margin-top: 0; }
   .comparison li::after { content: ""; clear: both; display: block; }

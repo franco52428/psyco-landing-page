@@ -119,7 +119,11 @@ function checkIdentity(file, page) {
     assert.equal(node.mainEntity.author['@id'], org);
     const article = page.split('<article class="shell comparison"')[1].split('</article>')[0];
     for (const target of files) assert.ok(article.includes('href="' + target), target);
-    assert.equal((article.match(/<li>/g) || []).length, 7);
+    assert.equal((article.match(/<li><h4>/g) || []).length, 14);
+    for (const term of ['RDA · HC', 'RDA si aplica', 'Ver qué debe contener', 'Ley 1090 de 2006',
+      'Resolución 1995 de 1999', 'no recibe ni custodia', 'Wompi informa la aprobación']) {
+      assert.ok(article.includes(term), 'Falta en la guía: ' + term);
+    }
   }
 }
 const home = read('index.html');
