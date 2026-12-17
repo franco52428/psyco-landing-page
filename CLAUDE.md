@@ -344,3 +344,11 @@ Para cambios exclusivamente documentales, validar enlaces, instrucciones y coher
   legales/financieros, documentación o contenido gráfico. Preservar migraciones
   históricas, originales aprobados, artefactos autocontenidos y controles locales.
   Un archivo grande declarativo no autoriza fragmentarlo ni reescribirlo.
+
+## IndexNow · 17 de diciembre de 2026
+
+Conservar la clave pública estable en la raíz y en dist. El paquete contiene 16 objetos. Seguir el procedimiento de IndexNow del README tras publicar e invalidar. Para evitar anunciar versiones antiguas, ejecutar la vista previa y usar --send solo para rutas canónicas modificadas y publicadas. Mantener la clave fuera del sitemap. Probar con npm run check y registrar por separado recepción e indexación. No enviar al compilar, al visitar la página ni en pruebas.
+
+## Metadatos de las ocho páginas · 17 de diciembre de 2026
+
+Publicar verdme-logo.svg generado del símbolo de portada antes del HTML. Mantener alineados título, descripción, Open Graph y X. Conservar la ruta directa desde inicio en BreadcrumbList y la fecha visible del artículo. Las prestaciones descritas deben ser visibles y estar documentadas en features.md. Validar npm run check antes y npm run geo:live después del despliegue. No añadir perfiles, valoraciones o certificaciones sin evidencia.

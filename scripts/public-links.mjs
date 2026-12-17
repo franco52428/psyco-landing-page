@@ -47,8 +47,21 @@ export function publicLinks(file, html, review) {
   if (file === 'error.html') return html;
   const source = sources[file];
   if (!source) throw new Error('Falta el código de origen de ' + file);
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  const cards = social + `
+    <meta name="twitter:title" content="${title}">
+    <meta name="twitter:description" content="${description}">`;
+  // La navegación real es directa desde la portada, sin una URL para el menú Soluciones.
+  const breadcrumb = file === 'index.html' ? '' : `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Verdme', item: 'https://verdme.com/' },
+      { '@type': 'ListItem', position: 2, name: title.split(' | ')[0], item: 'https://verdme.com/' + file },
+    ],
+  })}</script>`;
   const tagged = html.replace(/<meta name="twitter:card"[^>]*>/, '')
-    .replace('</head>', social + '\n</head>')
+    .replace('</head>', cards + breadcrumb + '\n</head>')
     .replace(/<a\s[^>]*?href="([^"]+)"[^>]*>/g, (tag, href) => markLink(tag, href, source));
   return review ? tagged : tagged.replace('</body>', `<script>(${countClicks})('${source}')</script></body>`);
 }

@@ -80,7 +80,7 @@ Probar `dist/index.html` en frío a 1350 × 940 con barra de desplazamiento clá
 
 Usar `npm run build && npm run check && npm run review && npm run check:browser` tras instalar las dependencias con `npm ci`. La prueba de navegador utiliza Chrome instalado, Playwright y axe-core. Revisa nueve anchos, el alto útil de portátil, los pasos en móvil, las leyendas, el acercamiento y los clics simulados. La tarjeta común de 1200 × 630 se genera con `npm run social` cuando cambia la marca. Mantener el PNG generado en la raíz y regenerar la salida. El navegador no necesita descargar esa tarjeta para mostrar la portada.
 
-El paquete contiene 14 objetos. Publicar primero los recursos y las guías, comprobar sus respuestas y después actualizar la portada y el sitemap. Revisar los archivos nuevos con `git status --short` para incluir los originales de páginas, scripts y recursos en la próxima versión. Los informes internos, el ZIP y las carpetas de pruebas quedan fuera del sitio.
+El paquete contiene 16 objetos. Publicar primero los recursos y las guías, comprobar sus respuestas y después actualizar la portada y el sitemap. Revisar los archivos nuevos con `git status --short` para incluir los originales de páginas, scripts y recursos en la próxima versión. Los informes internos, el ZIP y las carpetas de pruebas quedan fuera del sitio.
 
 #### Medición de clics comerciales
 
@@ -107,7 +107,7 @@ node --input-type=module <<'JS'
 import { readdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const read = name => readFileSync('dist/' + name, 'utf8')
-const files = ['acciones.json', 'agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'como-elegir-software-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html', 'verdme-social.png']
+const files = ['0f0c80fd3c38156ae0a577f957a33e2e.txt', 'acciones.json', 'agenda-para-psicologos.html', 'cobros-para-psicologos.html', 'como-elegir-software-para-psicologos.html', 'contact.html', 'error.html', 'favicon.ico', 'historia-clinica-para-psicologos.html', 'index.html', 'rda-para-psicologos.html', 'robots.txt', 'sitemap.xml', 'software-para-centros-de-psicologia.html', 'verdme-logo.svg', 'verdme-social.png']
 assert.deepEqual(readdirSync('dist').sort(), files)
 for (const file of files.filter(name => name.endsWith('.html'))) {
   const page = read(file)
@@ -140,9 +140,11 @@ Entregar los archivos verificados de `dist/` en la raíz de S3. Si se prepara un
 | `index.html` | `text/html` | `/` y `/index.html` |
 | `historia-clinica-para-psicologos.html`, `agenda-para-psicologos.html`, `software-para-centros-de-psicologia.html`, `cobros-para-psicologos.html`, `rda-para-psicologos.html` | `text/html` | La ruta exacta de cada archivo actualizado. Subir los cinco antes de actualizar portada y sitemap. |
 | `contact.html`, `error.html` | `text/html` | `/contact.html`, `/error.html`, según corresponda |
+| `verdme-logo.svg` | `image/svg+xml` | `/verdme-logo.svg` |
 | `verdme-social.png` | `image/png` | `/verdme-social.png` |
 | `acciones.json` | `application/json` | `/acciones.json*` |
 | `favicon.ico` | `image/x-icon` | `/favicon.ico` |
+| `0f0c80fd3c38156ae0a577f957a33e2e.txt` | `text/plain` | `/0f0c80fd3c38156ae0a577f957a33e2e.txt` |
 | `robots.txt` | `text/plain` | `/robots.txt` |
 | `sitemap.xml` | `application/xml` o `text/xml` | `/sitemap.xml` |
 
@@ -164,3 +166,14 @@ Entregar los archivos verificados de `dist/` en la raíz de S3. Si se prepara un
 La propuesta sigue siendo un HTML autocontenido. Sus estilos de composición están en `verdme-v2-professional`; conserva los estilos de origen de las vistas y del checkout para mantener esos ejemplos sin cambios. La fuente de verdad comercial sigue siendo `features.md`.
 
 Validación de la propuesta: 360, 390, 768, 1280 y 1440 px, incluida una ventana de 1280 × 640 y zoom al 200 %. Sin desbordes ni textos recortados; menú, anclas, foco por teclado y ejemplo desplegable comprobados. El checkout conserva el mismo HTML y los mismos estilos internos al compararlo con igual escala exterior. Revisión independiente de diseño y copy aprobada.
+
+## IndexNow después de publicar · 17 de diciembre de 2026
+
+Desde la raíz de psyco-landing-page, con Node 22 o posterior, ejecutar `npm run build && npm run check`. La clave pública se copia sin modificaciones. Para la primera activación subir solo `dist/0f0c80fd3c38156ae0a577f957a33e2e.txt` a la raíz de S3 como text/plain. Invalidar en CloudFront la ruta del archivo indicada en la tabla y esperar la finalización. Comprobar que [la clave pública](https://verdme.com/0f0c80fd3c38156ae0a577f957a33e2e.txt) devuelve 200 y contiene exclusivamente el nombre sin extensión. Mantenerla publicada. Si persiste un 404, comprobar el objeto, el origen y la caché de esa ruta.
+
+1. Ejecutar `npm run indexnow`. Solo lee producción. Comprueba sitemap, las ocho páginas y la clave. Debe imprimir «Clave, sitemap y páginas verificados». Para limitar la prueba, indicar rutas después de `--`.
+2. En cada despliegue esperar la invalidación y comprobar la versión publicada. Notificar únicamente las páginas nuevas o modificadas. Si la última novedad fue la guía, ejecutar una vez `npm run indexnow -- --send /como-elegir-software-para-psicologos.html`. Si cambió también la portada, incluir `/` en el mismo comando. Publicar la clave por sí sola no requiere otro aviso. Las bajas quedan fuera de este flujo basado en el sitemap vigente.
+3. El comando repite la comprobación antes del POST. Guardar fecha, rutas y respuesta. HTTP 200 indica recepción y 202 indica validación de clave pendiente. Revisar la actividad en Bing Webmaster Tools y luego URL Inspection. No repetir avisos por falta de indexación.
+4. Ante 400 revisar el formato, 403 la clave pública, 422 el dominio y alcance de las rutas, 429 esperar antes de reintentar. Si hay un timeout tras enviar, comprobar primero el historial. Ver [protocolo IndexNow](https://www.indexnow.org/documentation).
+
+El envío es manual tras la publicación en AWS. No hay avisos desde el navegador del visitante, el build ni los tests.

@@ -7,6 +7,7 @@
     "check": "node scripts/check.mjs && node --test scripts/*.test.mjs",
     "check:browser": "node scripts/browser.mjs",
     "social": "node scripts/social-card.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "geo:live": "node scripts/geo-live.mjs",
     "geo:referrals": "node scripts/geo-referrals.mjs",
     "clicks": "node scripts/clicks.mjs"

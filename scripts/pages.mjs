@@ -39,7 +39,7 @@ export const guide = {
 function metadata(page) {
   const url = domain + page.file;
   const schema = {
-    '@context': 'https://schema.org', '@type': 'WebPage', url, name: page.title,
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#pagina', url, name: page.title,
     description: page.description, inLanguage: 'es-CO',
     isPartOf: { '@id': domain + '#sitio' }, about: { '@id': domain + '#software' },
     publisher: { '@id': domain + '#organizacion' },
@@ -47,13 +47,17 @@ function metadata(page) {
   if (page === guide) {
     schema.mainEntity = {
       '@type': 'Article', headline: page.title.split(' | ')[0],
-      author: schema.publisher, inLanguage: schema.inLanguage,
+      '@id': url + '#articulo', mainEntityOfPage: { '@id': schema['@id'] },
+      author: { ...schema.publisher, '@type': 'Organization', name: 'Verdme', url: domain },
+      publisher: schema.publisher, inLanguage: schema.inLanguage,
+      datePublished: read('elegir.html').match(/<time datetime="([^"]+)"/)[1],
+      description: page.description, image: domain + 'verdme-social.png',
     };
   }
   return `<title>${page.title}</title>
     <meta name="description" content="${page.description}">
     ${page.draft ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${url}">`}
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="${page === guide ? 'article' : 'website'}">
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="Verdme">
     <meta property="og:title" content="${page.title}">

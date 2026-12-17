@@ -52,9 +52,14 @@ for (const [file, source] of Object.entries(pages)) {
 }
 checkCoverage(compiled, review);
 mkdirSync(output, { recursive: true });
+// Extraer el símbolo de la cabecera para no mantener dos versiones de la marca.
+const symbol = home.match(/<svg class="logo-icon"[^>]*viewBox="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/);
+if (!symbol) throw Error('Falta el símbolo de Verdme');
+writeFileSync(output + '/verdme-logo.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="${symbol[1]}"><title>Verdme</title>${symbol[2]}</svg>`);
 for (const [file, html] of Object.entries(compiled)) {
   writeFileSync(output + '/' + file, html);
 }
-for (const asset of ['favicon.ico', 'robots.txt', 'sitemap.xml', 'verdme-social.png', 'acciones.json']) {
+for (const asset of ['favicon.ico', 'robots.txt', 'sitemap.xml', 'verdme-social.png', 'acciones.json', '0f0c80fd3c38156ae0a577f957a33e2e.txt']) {
   copyFileSync(asset, output + '/' + asset);
 }
